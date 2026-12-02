@@ -8,6 +8,8 @@ Sistema web acadêmico desenvolvido em equipe como TCC de Informática para Inte
 
 [Execução local](docs/desenvolvimento-local-rapido.md) · [Regras da ETEC](docs/regras-etec.md) · [Testes e build](#testes-e-build)
 
+> **Direitos reservados — © 2026 Court Time.** Repositório público para consulta, demonstração e avaliação acadêmica. A publicação não concede autorização adicional para cópia, redistribuição, adaptação ou exploração comercial do material original protegido, respeitados os Termos de Serviço do GitHub, as exceções legais e os direitos de terceiros. Consulte [LICENSE](LICENSE) e [autoria e direitos autorais](COPYRIGHT.md).
+
 ## Visão geral
 
 | Perfil | Participação no processo |
