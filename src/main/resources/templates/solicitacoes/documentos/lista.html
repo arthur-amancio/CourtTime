@@ -48,10 +48,13 @@
                 </div>
                 <form class="painel__corpo pilha pilha--compacta" method="post"
                       th:action="@{/solicitacoes/{id}/formulario-oficial(id=${solicitacao.id})}">
-                    <p>Gere o formulário oficial da ETEC com os dados da solicitação e dos participantes. Após a assinatura pelo gov.br, envie o documento em PDF.</p>
-                    <div class="alerta alerta--aviso" role="note">
-                        <svg th:replace="~{fragments/icones :: icone('alerta')}"></svg>
-                        <p>Observação: O Court Time considera o mínimo de dez participantes. O formulário institucional menciona dez alunos. Em caso de divergência, consulte a Secretaria.</p>
+                    <p>O formulário oficial da ETEC é preenchido automaticamente com os dados da solicitação e dos participantes.</p>
+                    <div class="alerta alerta--neutro" role="note">
+                        <svg th:replace="~{fragments/icones :: icone('info')}"></svg>
+                        <div>
+                            <p><strong>Orientações para emissão do formulário</strong></p>
+                            <p>Confira se a lista contém pelo menos dez participantes. Preencha os campos abaixo, gere o formulário e, após assiná-lo pelo gov.br, envie o PDF para conferência.</p>
+                        </div>
                     </div>
                     <div class="campos-linha formulario-oficial__campos">
                         <div class="campo">
