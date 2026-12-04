@@ -27,7 +27,7 @@ As referências acrescentadas são a Lei Geral de Proteção de Dados Pessoais, 
 
 ## Versão técnica e modelagem
 
-O modelo documenta a publicação demonstrativa de 6 de novembro, vinculada ao commit `ffe12a29f5dc71a60f73432f44268480765ef52a`. O código confirma 13 classes mapeadas como entidades, incluindo BloqueioSemanalQuadra. O modelo relacional foi conferido contra o esquema inicial e o script de criação dos bloqueios semanais, com 27 chaves estrangeiras no conjunto. A contagem diz respeito a esse esquema, conforme registrado no projeto. [Publicação no GitHub](https://github.com/arthur-amancio/CourtTime/pull/97)
+A modelagem foi conferida contra a publicação demonstrativa documentada em 6 de novembro, vinculada ao commit `ffe12a29f5dc71a60f73432f44268480765ef52a`. Esse identificador registra a referência técnica dos diagramas. O código confirma 13 classes mapeadas como entidades, incluindo BloqueioSemanalQuadra. O modelo relacional foi conferido contra o esquema inicial e o script de criação dos bloqueios semanais, com 27 chaves estrangeiras no conjunto. A contagem diz respeito a esse esquema, conforme registrado no projeto. [Publicação no GitHub](https://github.com/arthur-amancio/CourtTime/pull/97)
 
 Foram substituídas as Figuras 12 a 17, 34, 37 e 38, com fontes Graphviz e exportações SVG. A Figura 12 apresenta atores sem generalização. A Figura 14 apresenta inclusão da verificação de disponibilidade. A Figura 15 incorpora a verificação para liberação e mostra o acréscimo condicional de participantes. As Figuras 16 e 17 têm operações existentes nas classes Java, e a vista de serviços separa as operações de negócio da persistência. A Figura 34 apresenta os componentes executados. As Figuras 37 e 38 mostram vistas do modelo relacional. O DER integral editável acompanha os arquivos-fonte.
 
@@ -41,10 +41,10 @@ O **Apêndice E** passou a reunir as fontes das marcas, preservando as atribuiç
 
 O manual da Etec orientou as margens, os títulos, o rodapé e os líderes pontilhados. As listas e o sumário usam referências de página nativas no Word. O PDF foi exportado em ambiente compatível com DOCX, com verificação de **130 entradas**: 38 figuras, 16 gráficos, nove quadros, uma tabela e 66 títulos do sumário. Os blocos de títulos, imagens e fontes foram ajustados em conjunto. As capturas móveis foram agrupadas em pares, conservando os dados fictícios e a identidade da interface. [Manual da Etec](https://etecfernandopolis.com.br/site/regulamentos/arquivo/Manual%20de%20TCC%20e%20Metodologias_2024.pdf)
 
-## Pendências para confirmação humana
+## Confirmações do grupo
 
-- **Versão exibida na banca.** O roteiro indica a demonstração hospedada e o GitHub comprova duas publicações distintas. A revisão técnica citada corresponde à publicação comprovada de 6 de novembro. A confirmação de que essa foi a revisão usada presencialmente cabe ao grupo.
-- **Mínimo de participantes.** O formulário institucional reproduz “10 (dez) alunos”. O código contabiliza dez pessoas elegíveis, somando Aluno e Outro. O texto registra a diferença e a confirmação institucional necessária antes de adoção.
+- **Versão exibida na banca.** Na banca, foi demonstrada a versão hospedada no Render, conforme confirmação do grupo. O histórico do repositório registra publicações em 4 e 6 de novembro. O roteiro e os slides consultados não identificam o deploy usado durante a apresentação. O commit exato da demonstração não foi confirmado. [Publicação de 4 de novembro](https://github.com/arthur-amancio/CourtTime/pull/94) e [registro de 6 de novembro](https://github.com/arthur-amancio/CourtTime/blob/1fb3cf7/docs/evidencias-bloqueios-semanais/publicacao-20261106.json).
+- **Mínimo de participantes.** O grupo confirmou a regra implementada. A formalização exige pelo menos dez pessoas elegíveis no total, somadas as categorias Aluno e Outro. O trecho “10 (dez) alunos” foi reproduzido do formulário original da Etec, cuja redação foi preservada. Uma alteração formal do formulário dependeria de aprovação da escola. [Regra R02 do projeto](https://github.com/arthur-amancio/CourtTime/blob/ffe12a29f5dc71a60f73432f44268480765ef52a/docs/regras-etec.md#r02--quantidade-de-participantes).
 - **Conclusão.** A redação abaixo está pronta para a avaliação dos integrantes. A pesquisa com 28 respostas é tratada como exploratória e a adoção institucional permanece uma possibilidade.
 
 ## Considerações finais
