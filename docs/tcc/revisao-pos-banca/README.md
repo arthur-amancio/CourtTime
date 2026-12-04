@@ -1,0 +1,12 @@
+# Court Time — revisão da monografia após a banca
+
+A revisão utiliza o DOCX SPRINT 4 do Drive como base. Os arquivos ficam disponíveis para avaliação dos autores e dos professores.
+
+- [Monografia em DOCX](monografia-final-revisada.docx)
+- [Monografia em PDF](monografia-final-revisada.pdf)
+- [Relatório de correções e redação das considerações finais](relatorio-correcoes-da-banca.pdf)
+- [Matriz de atendimento e conferência das páginas](matriz-de-atendimento.xlsx)
+- [Evidências da validação bibliográfica](evidencias-bibliograficas.pdf)
+- [Arquivos-fonte dos diagramas](arquivos-fonte-dos-diagramas.zip)
+
+O relatório, a matriz e as evidências também estão disponíveis em [texto](RELATORIO-CORRECOES.md), [tabela](MATRIZ-ATENDIMENTO.md) e [caderno de fontes](EVIDENCIAS-BIBLIOGRAFICAS.md). O relatório registra a revisão demonstrativa adotada na modelagem e as confirmações pendentes.
