@@ -126,6 +126,9 @@ class DocumentoReservaControllerTest {
                         "não comprova nem valida a assinatura")))
                 .andExpect(content().string(containsString(
                         "Use o formulário oficial da ETEC")))
+                .andExpect(content().string(containsString("Orientações para emissão do formulário")))
+                .andExpect(content().string(containsString("Confira se a lista contém pelo menos dez participantes")))
+                .andExpect(content().string(not(containsString("Em caso de divergência, consulte a Secretaria"))))
                 .andExpect(content().string(not(containsString("Assinatura validada"))));
     }
 

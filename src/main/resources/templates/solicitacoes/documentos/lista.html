@@ -48,12 +48,15 @@
                 </div>
                 <form class="painel__corpo pilha pilha--compacta" method="post"
                       th:action="@{/solicitacoes/{id}/formulario-oficial(id=${solicitacao.id})}">
-                    <p>O CourtTime preenche o formulário original da ETEC com a data, o horário e os participantes cadastrados. Baixe, assine pelo gov.br e envie o PDF assinado logo abaixo.</p>
-                    <div class="alerta alerta--aviso" role="note">
-                        <svg th:replace="~{fragments/icones :: icone('alerta')}"></svg>
-                        <p>A regra atual do CourtTime exige dez participantes no total, contando Aluno e Outro. O modelo oficial disponível ainda menciona dez alunos. Confirme essa divergência com a secretaria antes de assinar ou enviar o formulário.</p>
+                    <p>O formulário oficial da ETEC é preenchido automaticamente com os dados da solicitação e dos participantes.</p>
+                    <div class="alerta alerta--neutro" role="note">
+                        <svg th:replace="~{fragments/icones :: icone('info')}"></svg>
+                        <div>
+                            <p><strong>Orientações para emissão do formulário</strong></p>
+                            <p>Confira se a lista contém pelo menos dez participantes. Preencha os campos abaixo, gere o formulário e, após assiná-lo pelo gov.br, envie o PDF para conferência.</p>
+                        </div>
                     </div>
-                    <div class="campos-linha">
+                    <div class="campos-linha formulario-oficial__campos">
                         <div class="campo">
                             <label for="cpf">CPF do solicitante</label>
                             <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
@@ -65,8 +68,8 @@
                                    aria-describedby="dados-pessoais-ajuda">
                         </div>
                     </div>
-                    <p id="dados-pessoais-ajuda" class="campo__ajuda">CPF e curso entram somente no PDF gerado e não ficam gravados no sistema.</p>
-                    <p class="campo__ajuda">Assinaturas, presença, nome do vigilante e data de aprovação ficam em branco: são preenchidos à mão por quem tem essa responsabilidade.</p>
+                    <p id="dados-pessoais-ajuda" class="campo__ajuda">O CPF e o curso são utilizados no preenchimento do PDF e não são armazenados separadamente no banco de dados.</p>
+                    <p class="campo__ajuda">Os campos de assinatura, presença, identificação do vigilante e data de aprovação são preenchidos pelos respectivos responsáveis.</p>
                     <div class="grupo-botoes">
                         <button class="botao botao--secundario" type="submit">Gerar formulário preenchido</button>
                     </div>
