@@ -7,7 +7,8 @@ A revisão utiliza o DOCX SPRINT 4 do Drive como base. Os arquivos ficam dispon�
 - [Relatório de correções e redação das considerações finais](relatorio-correcoes-da-banca.pdf)
 - [Matriz de atendimento e conferência das páginas](matriz-de-atendimento.xlsx)
 - [Evidências da validação bibliográfica](evidencias-bibliograficas.pdf)
-- [Arquivos-fonte dos diagramas](arquivos-fonte-dos-diagramas.zip)
+- [Modelo editável multipágina no diagrams.net](courttime-diagramas.drawio)
+- [Modelo, exportações SVG e DER integral em ZIP](arquivos-fonte-dos-diagramas.zip)
 - [Comparativo visual de classes e casos de uso](comparativo-visual-diagramas.pdf)
 - [Inventário e verificação dos diagramas](INVENTARIO-DIAGRAMAS.md)
 

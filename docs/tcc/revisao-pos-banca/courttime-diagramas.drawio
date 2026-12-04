@@ -1,0 +1,1435 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" version="32.8.0" type="device" compressed="false">
+  <diagram id="12-atores" name="12 A · Papéis autenticados">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="530" pageHeight="104" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aluno" value="Aluno" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="39" y="9" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="secretaria" value="Secretaria" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="162" y="9" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Administrador" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="305" y="9" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="vig" value="Vigilante" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="452" y="9" width="28" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="12b-acesso-publico" name="12 B · Acesso público">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="476" pageHeight="196" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fronteira" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;fillColor=#FFFFFF;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="7" width="328" height="181" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-fronteira" value="Court Time" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="156" y="13" width="296" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="inicio" value="Consultar página pública" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="187.13150000000002" y="39.6263" width="239.737" height="52.7474" as="geometry" />
+        </mxCell>
+        <mxCell id="entrar" value="Entrar no sistema" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="213.6934" y="110.9387" width="186.6132" height="42.1226" as="geometry" />
+        </mxCell>
+        <mxCell id="visitante" value="Visitante" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="56" y="81.0" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="visitante" target="inicio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="100.0" />
+              <mxPoint x="150" y="66" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="visitante" target="entrar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="100.0" />
+              <mxPoint x="150" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="13-aluno" name="13 · Aluno">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="680" pageHeight="526" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fronteira" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;fillColor=#FFFFFF;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="7" width="532" height="511" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-fronteira" value="Court Time" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="156" y="13" width="500" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="consulta" value="Consultar horários" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="203.4528" y="44.4906" width="191.0944" height="43.0188" as="geometry" />
+        </mxCell>
+        <mxCell id="rascunho" value="Salvar rascunho" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="211.4471" y="112.0894" width="175.1058" height="39.8212" as="geometry" />
+        </mxCell>
+        <mxCell id="pessoas" value="Gerenciar participantes" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="184.27190000000002" y="172.6544" width="229.4562" height="50.6912" as="geometry" />
+        </mxCell>
+        <mxCell id="formulario" value="Gerar formulário" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="209.7114" y="243.7423" width="178.5772" height="40.5154" as="geometry" />
+        </mxCell>
+        <mxCell id="pdf" value="Enviar PDF assinado" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="196.4072" y="307.0814" width="205.1856" height="45.8372" as="geometry" />
+        </mxCell>
+        <mxCell id="acompanhar" value="Acompanhar solicitação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="182.84820000000002" y="370.3696" width="232.3036" height="51.2608" as="geometry" />
+        </mxCell>
+        <mxCell id="remarcar" value="Solicitar remarcação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="195.2523" y="438.8505" width="207.4954" height="46.299" as="geometry" />
+        </mxCell>
+        <mxCell id="conferir" value="Verificar&#10;disponibilidade" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="477.6421" y="235.3216" width="172.7158" height="57.3568" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="Aluno" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="56" y="246.0" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="formulario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="consulta">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="66" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="rascunho">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="pessoas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="pdf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-6" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="acompanhar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="396" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-7" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="remarcar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="265.0" />
+              <mxPoint x="150" y="462" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-8" value="«include»" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.2961762084363496;entryY=0.04343033172075733;entryPerimeter=0;fontSize=15;dashed=1;dashPattern=4 3;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="rascunho" target="conferir">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-9" value="«include»" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.369462801330926;entryY=0.9826593413201807;entryPerimeter=0;fontSize=15;dashed=1;dashPattern=4 3;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="remarcar" target="conferir">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="4" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="14a-secretaria" name="14 A · Secretaria">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="476" pageHeight="416" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fronteira" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;fillColor=#FFFFFF;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="7" width="328" height="401" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-fronteira" value="Court Time" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="156" y="13" width="296" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="doc" value="Conferir documento" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="205.75130000000001" y="43.350300000000004" width="202.4974" height="45.2994" as="geometry" />
+        </mxCell>
+        <mxCell id="registro" value="Registrar contribuição" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="197.572" y="107.7144" width="218.856" height="48.5712" as="geometry" />
+        </mxCell>
+        <mxCell id="ajuste" value="Ajustar contribuição" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="205.29919999999998" y="175.25979999999998" width="203.4016" height="45.4804" as="geometry" />
+        </mxCell>
+        <mxCell id="extra" value="Registrar pagamento adicional" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="163.9202" y="232.984" width="286.1596" height="62.032" as="geometry" />
+        </mxCell>
+        <mxCell id="repasse" value="Confirmar repasse da portaria" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="166.6073" y="321.5215" width="280.7854" height="60.957" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="Secretaria" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="56" y="180.0" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="s" target="ajuste">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="s" target="doc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="66" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="s" target="registro">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="s" target="extra">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="s" target="repasse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="352" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="14b-administracao" name="14 B · Administração">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="680" pageHeight="460" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fronteira" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;fillColor=#FFFFFF;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="7" width="532" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-fronteira" value="Court Time" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="156" y="13" width="500" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="analisar" value="Analisar solicitação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="200.2502" y="43.85" width="197.4996" height="44.3" as="geometry" />
+        </mxCell>
+        <mxCell id="aprovar" value="Aprovar solicitação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="200.7862" y="109.9572" width="196.4276" height="44.0856" as="geometry" />
+        </mxCell>
+        <mxCell id="rejeitar" value="Rejeitar solicitação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="201.2256" y="176.0451" width="195.5488" height="43.9098" as="geometry" />
+        </mxCell>
+        <mxCell id="cancelar" value="Cancelar reserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="208.3803" y="243.4761" width="181.2394" height="41.0478" as="geometry" />
+        </mxCell>
+        <mxCell id="agenda" value="Gerenciar agenda" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="205.15449999999998" y="308.8309" width="187.691" height="42.3382" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios" value="Gerenciar usuários" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="201.71359999999999" y="374.1427" width="194.5728" height="43.7146" as="geometry" />
+        </mxCell>
+        <mxCell id="verificar" value="Revalidar&#10;disponibilidade" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="476.7771" y="103.0551" width="174.4458" height="57.8898" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="Administrador" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="56" y="213.0" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="rejeitar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="232.0" />
+              <mxPoint x="150" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="analisar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="232.0" />
+              <mxPoint x="150" y="66" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="aprovar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="232.0" />
+              <mxPoint x="150" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="cancelar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="232.0" />
+              <mxPoint x="150" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="agenda">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="232.0" />
+              <mxPoint x="150" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-6" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="a" target="usuarios">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="232.0" />
+              <mxPoint x="150" y="396" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-7" value="«include»" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=1;dashPattern=4 3;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="aprovar" target="verificar">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-3" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="15-vigilante" name="15 · Vigilante">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="680" pageHeight="394" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fronteira" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;fillColor=#FFFFFF;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="7" width="532" height="379" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-fronteira" value="Court Time" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="156" y="13" width="500" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lista" value="Consultar reservas&#10;autorizadas" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="191.20999999999998" y="37.073" width="215.58" height="57.854" as="geometry" />
+        </mxCell>
+        <mxCell id="presenca" value="Registrar presenças" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="197.6258" y="109.3252" width="202.7484" height="45.3496" as="geometry" />
+        </mxCell>
+        <mxCell id="adicional" value="Acrescentar participante" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="179.88299999999998" y="171.7766" width="238.234" height="52.4468" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamento" value="Registrar pagamento&#10;adicional" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="180.7929" y="235.7224" width="236.4142" height="56.5552" as="geometry" />
+        </mxCell>
+        <mxCell id="liberar" value="Liberar quadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="216.1227" y="311.0245" width="165.7546" height="37.951" as="geometry" />
+        </mxCell>
+        <mxCell id="verificar" value="Verificar condições&#10;de liberação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;ellipse;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="443.1494" y="300.9616" width="218.8506" height="58.0768" as="geometry" />
+        </mxCell>
+        <mxCell id="v" value="Vigilante" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=umlActor;fillColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=17;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="56" y="180.0" width="28" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="v" target="adicional">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="v" target="lista">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="66" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="v" target="presenca">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="v" target="pagamento">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.34545454545454546;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="v" target="liberar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="199.0" />
+              <mxPoint x="150" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-6" value="«include»" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=1;dashPattern=4 3;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="liberar" target="verificar">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-3" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="16a-reservas" name="16 A · Reservas e participantes">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="585" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Usuario" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="15" width="171.125" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Usuario-texto-1" value="Usuario" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="Usuario">
+          <mxGeometry x="0" y="3.8516000000000012" width="171.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Usuario-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Usuario">
+          <mxGeometry x="0.4" y="28.125" width="170.325" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Usuario-texto-3" value="-nome : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Usuario">
+          <mxGeometry x="6" y="31.476599999999998" width="159.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Usuario-texto-4" value="-perfil : Perfil" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Usuario">
+          <mxGeometry x="6" y="50.101600000000005" width="159.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Usuario-divisoria-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Usuario">
+          <mxGeometry x="0.4" y="73.375" width="170.325" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Usuario-texto-6" value="+isAtivo() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Usuario">
+          <mxGeometry x="6" y="76.7266" width="159.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="184" y="190" width="227.2813" height="175.0" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-1" value="Reserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="Reserva">
+          <mxGeometry x="0" y="3.8515999999999906" width="227.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Reserva">
+          <mxGeometry x="0.4" y="28.125" width="226.48129999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-3" value="-dataUtilizacao : LocalDate" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="31.47659999999999" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-4" value="-horarioInicio : LocalTime" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="50.10159999999999" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-5" value="-horarioFim : LocalTime" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="68.72659999999999" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-6" value="-status : StatusReserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="87.35159999999999" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-7" value="-rascunho : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="105.97660000000002" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-divisoria-8" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Reserva">
+          <mxGeometry x="0.4" y="129.25" width="226.48129999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-9" value="+isRascunho() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="132.60160000000002" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-10" value="+isLiberada() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="151.22660000000002" width="215.2813" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="358" y="25" width="171.1406" height="81.875" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-texto-1" value="Quadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="Quadra">
+          <mxGeometry x="0" y="3.8515999999999977" width="171.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Quadra">
+          <mxGeometry x="0.4" y="28.125" width="170.3406" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-texto-3" value="-nome : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Quadra">
+          <mxGeometry x="6" y="31.476599999999998" width="159.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Quadra">
+          <mxGeometry x="0.4" y="54.75" width="170.3406" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-texto-5" value="+isAtiva() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Quadra">
+          <mxGeometry x="6" y="58.101600000000005" width="159.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="138" y="450" width="303.3672" height="119.125" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-texto-1" value="ParticipanteReserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="0" y="3.851600000000019" width="303.3672" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="0.4" y="28.125" width="302.5672" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-texto-3" value="-nomeCompleto : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="6" y="31.47660000000002" width="291.3672" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-texto-4" value="-categoria : CategoriaParticipante" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="6" y="50.10160000000002" width="291.3672" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-texto-5" value="-presenca : PresencaParticipante" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="6" y="68.72660000000002" width="291.3672" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-divisoria-6" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="0.4" y="92.0" width="302.5672" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ParticipanteReserva-texto-7" value="+isAdicionadoNaPortaria() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ParticipanteReserva">
+          <mxGeometry x="6" y="95.35160000000002" width="291.3672" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.23;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Usuario" target="Reserva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.82;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Quadra" target="Reserva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.52;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Reserva" target="ParticipanteReserva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.25;exitPerimeter=0;entryX=1;entryY=0.68;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Reserva" target="Reserva">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460.2813" y="233.75" />
+              <mxPoint x="460.2813" y="309.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="94.91" y="117.02000000000001" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="167.93" y="168.48" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="440.35" y="111.88" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="393.59" y="164.99" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="245.2" y="375.0" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="244.2" y="420.0" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-6" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="414.28" y="210.75" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-7" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="414.28" y="312.0" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-8" value="remarcação" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="467.28" y="261.38" width="128.72000000000003" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="16b-agenda" name="16 B · Agenda e bloqueios">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="606" pageHeight="472" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Quadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="29" y="199" width="137.1016" height="73.875" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-texto-1" value="Quadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="Quadra">
+          <mxGeometry x="0" y="3.8515999999999977" width="137.1016" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Quadra">
+          <mxGeometry x="0.4" y="28.125" width="136.30159999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-texto-3" value="-nome : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Quadra">
+          <mxGeometry x="6" y="31.476600000000005" width="125.10159999999999" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Quadra-texto-4" value="-ativa : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Quadra">
+          <mxGeometry x="6" y="50.101600000000005" width="125.10159999999999" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="258" y="12" width="250.8516" height="119.125" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-texto-1" value="DisponibilidadeQuadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="0" y="3.8515999999999906" width="250.8516" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="0.4" y="28.125" width="250.05159999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-texto-3" value="-diaSemana : DiaSemana" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="6" y="31.47659999999999" width="238.8516" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-texto-4" value="-horarioInicio : LocalTime" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="6" y="50.10159999999999" width="238.8516" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-texto-5" value="-horarioFim : LocalTime" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="6" y="68.72659999999999" width="238.8516" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-divisoria-6" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="0.4" y="92.0" width="250.05159999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DisponibilidadeQuadra-texto-7" value="+isIntervaloValido() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DisponibilidadeQuadra">
+          <mxGeometry x="6" y="95.35159999999999" width="238.8516" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="258" y="181" width="171.125" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra-texto-1" value="BloqueioQuadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="BloqueioQuadra">
+          <mxGeometry x="0" y="3.8516000000000012" width="171.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="BloqueioQuadra">
+          <mxGeometry x="0.4" y="28.125" width="170.325" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra-texto-3" value="-data : LocalDate" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioQuadra">
+          <mxGeometry x="6" y="31.476599999999998" width="159.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra-texto-4" value="-motivo : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioQuadra">
+          <mxGeometry x="6" y="50.101600000000005" width="159.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra-divisoria-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="BloqueioQuadra">
+          <mxGeometry x="0.4" y="73.375" width="170.325" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioQuadra-texto-6" value="+isAtivo() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioQuadra">
+          <mxGeometry x="6" y="76.7266" width="159.125" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="258" y="337" width="326.0859" height="119.125" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-texto-1" value="BloqueioSemanalQuadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="0" y="3.8515999999999906" width="326.0859" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="0.4" y="28.125" width="325.28589999999997" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-texto-3" value="-diaSemana : DiaSemana" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="6" y="31.47659999999999" width="314.0859" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-texto-4" value="-vigenciaInicio : LocalDate" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="6" y="50.10159999999999" width="314.0859" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-texto-5" value="-vigenciaFim : LocalDate" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="6" y="68.72659999999999" width="314.0859" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-divisoria-6" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="0.4" y="92.0" width="325.28589999999997" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BloqueioSemanalQuadra-texto-7" value="+ocorreEm(data : LocalDate) : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="BloqueioSemanalQuadra">
+          <mxGeometry x="6" y="95.35159999999999" width="314.0859" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.22;exitPerimeter=0;entryX=0;entryY=0.53;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Quadra" target="DisponibilidadeQuadra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.49;exitPerimeter=0;entryX=0;entryY=0.52;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Quadra" target="BloqueioQuadra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.78;exitPerimeter=0;entryX=0;entryY=0.55;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Quadra" target="BloqueioSemanalQuadra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="179.1" y="191.25" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="206.0" y="51.14" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="179.1" y="211.2" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="206.0" y="209.26" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="179.1" y="259.62" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="206.0" y="405.52" width="42" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="17a-documentacao" name="17 A · Documentação">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="651" pageHeight="501" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Reserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="12" width="198.4766" height="55.25" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-1" value="Reserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="Reserva">
+          <mxGeometry x="0" y="3.8516000000000012" width="198.4766" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Reserva">
+          <mxGeometry x="0.4" y="28.125" width="197.67659999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-3" value="-status : StatusReserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="31.476599999999998" width="186.4766" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DocumentoReserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="24" y="155" width="217.0078" height="92.5" as="geometry" />
+        </mxCell>
+        <mxCell id="DocumentoReserva-texto-1" value="DocumentoReserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="DocumentoReserva">
+          <mxGeometry x="0" y="3.8515999999999906" width="217.0078" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DocumentoReserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="DocumentoReserva">
+          <mxGeometry x="0.4" y="28.125" width="216.2078" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DocumentoReserva-texto-3" value="-versao : int" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DocumentoReserva">
+          <mxGeometry x="6" y="31.47659999999999" width="205.0078" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DocumentoReserva-texto-4" value="-revisaoParticipantes : int" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DocumentoReserva">
+          <mxGeometry x="6" y="50.10159999999999" width="205.0078" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DocumentoReserva-texto-5" value="-nomeOriginal : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="DocumentoReserva">
+          <mxGeometry x="6" y="68.72659999999999" width="205.0078" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ConferenciaDocumento" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="138" y="390" width="377.4766" height="92.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ConferenciaDocumento-texto-1" value="ConferenciaDocumento" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="ConferenciaDocumento">
+          <mxGeometry x="0" y="3.851600000000019" width="377.4766" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ConferenciaDocumento-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ConferenciaDocumento">
+          <mxGeometry x="0.4" y="28.125" width="376.6766" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ConferenciaDocumento-texto-3" value="-resultado : ResultadoConferenciaDocumento" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ConferenciaDocumento">
+          <mxGeometry x="6" y="31.47660000000002" width="365.4766" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ConferenciaDocumento-texto-4" value="-assinaturaGovBrConferida : Boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ConferenciaDocumento">
+          <mxGeometry x="6" y="50.10160000000002" width="365.4766" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ConferenciaDocumento-texto-5" value="-justificativa : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ConferenciaDocumento">
+          <mxGeometry x="6" y="68.72660000000002" width="365.4766" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="375" y="160" width="248.5781" height="73.875" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-1" value="ContribuicaoApm" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="0" y="3.851600000000005" width="248.5781" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="0.4" y="28.125" width="247.7781" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-3" value="-valor : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="6" y="31.476600000000005" width="236.5781" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-4" value="-creditoAplicado : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="6" y="50.10159999999999" width="236.5781" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.24;exitY=1;exitPerimeter=0;entryX=0.67;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Reserva" target="DocumentoReserva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.61;exitY=1;exitPerimeter=0;entryX=0.24;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="DocumentoReserva" target="ConferenciaDocumento">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.79;exitY=1;exitPerimeter=0;entryX=0.37;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Reserva" target="ContribuicaoApm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.31;exitY=1;exitPerimeter=0;entryX=0.81;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="ContribuicaoApm" target="ConferenciaDocumento">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="210.1" y="69.85" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="132.93" y="132.4" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="113.41999999999999" y="255.33999999999997" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="167.55" y="362.16" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="409.88" y="72.38" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="463.89" y="134.87" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-6" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="461.0" y="243.85000000000002" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-7" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="454.82" y="360.03" width="42" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="17b-contribuicao-portaria" name="17 B · Contribuição e portaria">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="674" pageHeight="445" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Reserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="99" y="17" width="199.9063" height="81.875" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-1" value="Reserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="Reserva">
+          <mxGeometry x="0" y="3.8516000000000012" width="199.9063" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Reserva">
+          <mxGeometry x="0.4" y="28.125" width="199.10629999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-3" value="-liberadaEm : Instant" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="31.476599999999998" width="187.9063" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="Reserva">
+          <mxGeometry x="0.4" y="54.75" width="199.10629999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Reserva-texto-5" value="+isLiberada() : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="Reserva">
+          <mxGeometry x="6" y="58.101600000000005" width="187.9063" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="28" y="173" width="358.7734" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-1" value="ContribuicaoApm" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="0" y="3.8515999999999906" width="358.7734" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="0.4" y="28.125" width="357.97339999999997" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-3" value="-valor : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="6" y="31.47659999999999" width="346.7734" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-4" value="-valorDevido : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="6" y="50.10159999999999" width="346.7734" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-divisoria-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="0.4" y="73.375" width="357.97339999999997" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ContribuicaoApm-texto-6" value="+getValorEfetivamentePago() : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ContribuicaoApm">
+          <mxGeometry x="6" y="76.72659999999999" width="346.7734" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="AjusteContribuicaoApm" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="338" width="228.8359" height="92.5" as="geometry" />
+        </mxCell>
+        <mxCell id="AjusteContribuicaoApm-texto-1" value="AjusteContribuicaoApm" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="AjusteContribuicaoApm">
+          <mxGeometry x="0" y="3.851600000000019" width="228.8359" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="AjusteContribuicaoApm-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="AjusteContribuicaoApm">
+          <mxGeometry x="0.4" y="28.125" width="228.0359" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AjusteContribuicaoApm-texto-3" value="-valorAnterior : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="AjusteContribuicaoApm">
+          <mxGeometry x="6" y="31.47660000000002" width="216.8359" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="AjusteContribuicaoApm-texto-4" value="-valorNovo : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="AjusteContribuicaoApm">
+          <mxGeometry x="6" y="50.10160000000002" width="216.8359" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="AjusteContribuicaoApm-texto-5" value="-motivo : String" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="AjusteContribuicaoApm">
+          <mxGeometry x="6" y="68.72660000000002" width="216.8359" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PagamentoAdicional" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="385" y="12" width="270.7109" height="92.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PagamentoAdicional-texto-1" value="PagamentoAdicional" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="PagamentoAdicional">
+          <mxGeometry x="0" y="3.8516000000000012" width="270.7109" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PagamentoAdicional-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="PagamentoAdicional">
+          <mxGeometry x="0.4" y="28.125" width="269.91089999999997" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PagamentoAdicional-texto-3" value="-quantidadePessoas : int" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="PagamentoAdicional">
+          <mxGeometry x="6" y="31.476599999999998" width="258.7109" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PagamentoAdicional-texto-4" value="-valor : BigDecimal" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="PagamentoAdicional">
+          <mxGeometry x="6" y="50.101600000000005" width="258.7109" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PagamentoAdicional-texto-5" value="-repasseConfirmadoEm : Instant" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="PagamentoAdicional">
+          <mxGeometry x="6" y="68.7266" width="258.7109" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.48;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Reserva" target="ContribuicaoApm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.47;exitPerimeter=0;entryX=0;entryY=0.47;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="Reserva" target="PagamentoAdicional">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.52;exitY=1;exitPerimeter=0;entryX=0.52;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="ContribuicaoApm" target="AjusteContribuicaoApm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.22;exitPerimeter=0;entryX=1;entryY=0.72;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="ContribuicaoApm" target="ContribuicaoApm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="435.7734" y="195.11" />
+              <mxPoint x="435.7734" y="245.36" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="147.29" y="108.87" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="147.87" y="143.0" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="311.91" y="31.479999999999997" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="333.0" y="31.47" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="160.84" y="283.43" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="158.71" y="308.07" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-6" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="389.77" y="172.11" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-7" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="389.77" y="248.36" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-8" value="origem do crédito" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="442.77" y="210.24" width="150" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="34-arquitetura" name="34 · Arquitetura">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="596" pageHeight="513" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fronteira" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;fillColor=#FFFFFF;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="7.0" y="105.0" width="579.0" height="298.0" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-fronteira" value="Court Time · Spring Boot" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="181.0" y="111.0" width="389.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Páginas HTML&#10;Spring MVC e Thymeleaf" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="23.0" y="143.0" width="249.52" height="69.5781" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Autenticação e permissões&#10;Spring Security" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="300.0" y="143.0" width="269.8403" height="69.5781" as="geometry" />
+        </mxCell>
+        <mxCell id="servicos" value="Regras de negócio" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="49.0" y="240.0" width="198.2793" height="49.7891" as="geometry" />
+        </mxCell>
+        <mxCell id="jpa" value="Acesso a dados&#10;Spring Data JPA" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="38.5" y="317.0" width="173.1528" height="69.5781" as="geometry" />
+        </mxCell>
+        <mxCell id="pdf" value="Armazenamento de PDF" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="239.0" y="327.0" width="246.208" height="49.7891" as="geometry" />
+        </mxCell>
+        <mxCell id="navegador" value="Navegador" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="81.5" y="7.0" width="133.0435" height="49.7891" as="geometry" />
+        </mxCell>
+        <mxCell id="banco" value="PostgreSQL" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;shape=cylinder3;boundedLbl=1;size=10;" vertex="1" parent="1">
+          <mxGeometry x="66" y="443.5" width="118" height="48.8" as="geometry" />
+        </mxCell>
+        <mxCell id="dados" value="Armazenamento privado&#10;Local ou compatível com S3" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="222.5" y="433.0" width="279.2119" height="69.5781" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="HTTP(S)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="navegador" target="web">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="auth" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="web" target="servicos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0.46;exitY=1;exitPerimeter=0;entryX=0.54;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="servicos" target="jpa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-5" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0.82;exitY=1;exitPerimeter=0;entryX=0.29;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="servicos" target="pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-6" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="jpa" target="banco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-7" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="pdf" target="dados">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="37a-der-reservas" name="37 A · DER de reservas">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="580" pageHeight="470" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="usuarios" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="100" y="15" width="125.4922" height="55.25" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios-texto-1" value="usuarios" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="usuarios">
+          <mxGeometry x="0" y="3.8516000000000012" width="125.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="usuarios">
+          <mxGeometry x="0.4" y="28.125" width="124.6922" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="usuarios">
+          <mxGeometry x="6" y="31.476599999999998" width="113.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="353" y="15" width="125.4922" height="55.25" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras-texto-1" value="quadras" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="quadras">
+          <mxGeometry x="0" y="3.8516000000000012" width="125.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="quadras">
+          <mxGeometry x="0.4" y="28.125" width="124.6922" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="quadras">
+          <mxGeometry x="6" y="31.476599999999998" width="113.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="110" y="140" width="354.6328" height="156.375" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-1" value="reservas" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="reservas">
+          <mxGeometry x="0" y="3.851600000000005" width="354.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="reservas">
+          <mxGeometry x="0.4" y="28.125" width="353.83279999999996" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="31.47659999999999" width="342.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="reservas">
+          <mxGeometry x="0.4" y="54.75" width="353.83279999999996" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-5" value="solicitante_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="58.10159999999999" width="342.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-6" value="quadra_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="76.72659999999999" width="342.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-7" value="remarcacao_de_id : bigint [FK, única, nula]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="95.35159999999999" width="342.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-8" value="data_utilizacao : date" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="113.97659999999999" width="342.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-9" value="rascunho : boolean" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="132.6016" width="342.6328" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="183" y="355" width="202.1406" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva-texto-1" value="participantes_reserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="participantes_reserva">
+          <mxGeometry x="0" y="3.851600000000019" width="202.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="participantes_reserva">
+          <mxGeometry x="0.4" y="28.125" width="201.3406" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="participantes_reserva">
+          <mxGeometry x="6" y="31.47660000000002" width="190.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="participantes_reserva">
+          <mxGeometry x="0.4" y="54.75" width="201.3406" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva-texto-5" value="reserva_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="participantes_reserva">
+          <mxGeometry x="6" y="58.10160000000002" width="190.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="participantes_reserva-texto-6" value="categoria : varchar(10)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="participantes_reserva">
+          <mxGeometry x="6" y="76.72660000000002" width="190.1406" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.22;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="usuarios" target="reservas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.78;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="quadras" target="reservas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.52;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="reservas" target="participantes_reserva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="117.56" y="79.05" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="129.21" y="111.2" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="418.04" y="78.7" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="404.32" y="111.55" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="235.58999999999997" y="306.37" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="235.83999999999997" y="325.0" width="42" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="37b-der-agenda" name="37 B · DER da agenda">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="558" pageHeight="476" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="quadras" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="37" y="199" width="125.4922" height="55.25" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras-texto-1" value="quadras" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="quadras">
+          <mxGeometry x="0" y="3.8515999999999977" width="125.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="quadras">
+          <mxGeometry x="0.4" y="28.125" width="124.6922" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quadras-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="quadras">
+          <mxGeometry x="6" y="31.476600000000005" width="113.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="253" y="14" width="225.5469" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra-texto-1" value="disponibilidades_quadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="disponibilidades_quadra">
+          <mxGeometry x="0" y="3.8515999999999906" width="225.5469" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="disponibilidades_quadra">
+          <mxGeometry x="0.4" y="28.125" width="224.74689999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="disponibilidades_quadra">
+          <mxGeometry x="6" y="31.47659999999999" width="213.5469" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="disponibilidades_quadra">
+          <mxGeometry x="0.4" y="54.75" width="224.74689999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra-texto-5" value="quadra_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="disponibilidades_quadra">
+          <mxGeometry x="6" y="58.10159999999999" width="213.5469" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="disponibilidades_quadra-texto-6" value="dia_semana : varchar(10)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="disponibilidades_quadra">
+          <mxGeometry x="6" y="76.72659999999999" width="213.5469" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="253" y="180" width="189.6875" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra-texto-1" value="bloqueios_quadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="bloqueios_quadra">
+          <mxGeometry x="0" y="3.8516000000000012" width="189.6875" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="bloqueios_quadra">
+          <mxGeometry x="0.4" y="28.125" width="188.8875" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_quadra">
+          <mxGeometry x="6" y="31.476599999999998" width="177.6875" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="bloqueios_quadra">
+          <mxGeometry x="0.4" y="54.75" width="188.8875" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra-texto-5" value="quadra_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_quadra">
+          <mxGeometry x="6" y="58.101600000000005" width="177.6875" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_quadra-texto-6" value="data : date" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_quadra">
+          <mxGeometry x="6" y="76.7266" width="177.6875" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="253" y="320" width="258.4453" height="137.75" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-texto-1" value="bloqueios_semanais_quadra" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="0" y="3.8515999999999906" width="258.4453" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="0.4" y="28.125" width="257.64529999999996" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="6" y="31.47659999999999" width="246.44529999999997" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="0.4" y="54.75" width="257.64529999999996" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-texto-5" value="quadra_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="6" y="58.10159999999999" width="246.44529999999997" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-texto-6" value="dia_semana : varchar(10)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="6" y="76.72659999999999" width="246.44529999999997" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-texto-7" value="vigencia_inicio : date" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="6" y="95.35159999999999" width="246.44529999999997" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bloqueios_semanais_quadra-texto-8" value="vigencia_fim : date" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="bloqueios_semanais_quadra">
+          <mxGeometry x="6" y="113.97660000000002" width="246.44529999999997" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.19;exitPerimeter=0;entryX=0;entryY=0.51;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="quadras" target="disponibilidades_quadra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.49;exitPerimeter=0;entryX=0;entryY=0.53;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="quadras" target="bloqueios_quadra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.8;exitPerimeter=0;entryX=0;entryY=0.49;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="quadras" target="bloqueios_semanais_quadra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="175.49" y="185.5" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="201.0" y="41.25" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="175.49" y="202.07" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="201.0" y="209.26" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="175.49" y="246.2" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="201.0" y="390.5" width="42" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="38a-der-documentos" name="38 A · DER documental">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="600" pageHeight="453" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="reservas" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="226" y="12" width="125.4922" height="55.25" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-1" value="reservas" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="reservas">
+          <mxGeometry x="0" y="3.8516000000000012" width="125.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="reservas">
+          <mxGeometry x="0.4" y="28.125" width="124.6922" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="31.476599999999998" width="113.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="27" y="134" width="193.5" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva-texto-1" value="documentos_reserva" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="documentos_reserva">
+          <mxGeometry x="0" y="3.851600000000005" width="193.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="documentos_reserva">
+          <mxGeometry x="0.4" y="28.125" width="192.7" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="documentos_reserva">
+          <mxGeometry x="6" y="31.47659999999999" width="181.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="documentos_reserva">
+          <mxGeometry x="0.4" y="54.75" width="192.7" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva-texto-5" value="reserva_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="documentos_reserva">
+          <mxGeometry x="6" y="58.10159999999999" width="181.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="documentos_reserva-texto-6" value="versao : integer" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="documentos_reserva">
+          <mxGeometry x="6" y="76.72659999999999" width="181.5" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="conferencias_documento" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="130" y="353" width="277.0625" height="81.875" as="geometry" />
+        </mxCell>
+        <mxCell id="conferencias_documento-texto-1" value="conferencias_documento" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="conferencias_documento">
+          <mxGeometry x="0" y="3.8515999999999906" width="277.0625" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="conferencias_documento-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="conferencias_documento">
+          <mxGeometry x="0.4" y="28.125" width="276.2625" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conferencias_documento-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="conferencias_documento">
+          <mxGeometry x="6" y="31.47660000000002" width="265.0625" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="conferencias_documento-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="conferencias_documento">
+          <mxGeometry x="0.4" y="54.75" width="276.2625" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conferencias_documento-texto-5" value="documento_id : bigint [FK, única]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="conferencias_documento">
+          <mxGeometry x="6" y="58.10160000000002" width="265.0625" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="124" width="247.0" height="119.125" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-1" value="contribuicoes_apm" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="0" y="3.851600000000005" width="247.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="0.4" y="28.125" width="246.2" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="31.47659999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="0.4" y="54.75" width="246.2" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-5" value="reserva_id : bigint [FK, única]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="58.10159999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-6" value="conferencia_documento_id" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="76.72659999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-7" value="(bigint; FK única)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="95.35159999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.17;exitY=1;exitPerimeter=0;entryX=0.65;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="reservas" target="documentos_reserva">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.6;exitY=1;exitPerimeter=0;entryX=0.23;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="documentos_reserva" target="conferencias_documento">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.81;exitY=1;exitPerimeter=0;entryX=0.38;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="reservas" target="contribuicoes_apm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.3;exitY=1;exitPerimeter=0;entryX=0.77;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="contribuicoes_apm" target="conferencias_documento">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="178.99" y="68.78" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="117.11000000000001" y="112.47" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="98.96000000000001" y="242.89" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="133.87" y="324.61" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="354.63" y="67.82" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="411.88" y="103.43" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-6" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="400.05" y="250.95999999999998" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-7" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="362.39" y="325.17" width="42" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="38b-der-financeiro" name="38 B · DER financeiro">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="623" pageHeight="488" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="reservas" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="139" y="31" width="125.4922" height="55.25" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-1" value="reservas" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="reservas">
+          <mxGeometry x="0" y="3.8515999999999977" width="125.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="reservas">
+          <mxGeometry x="0.4" y="28.125" width="124.6922" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reservas-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="reservas">
+          <mxGeometry x="6" y="31.476600000000005" width="113.4922" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="65" y="171" width="247.0" height="119.125" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-1" value="contribuicoes_apm" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="0" y="3.8515999999999906" width="247.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="0.4" y="28.125" width="246.2" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="31.47659999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="0.4" y="54.75" width="246.2" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-5" value="reserva_id : bigint [FK, única]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="58.10159999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-6" value="contribuicao_origem_id" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="76.72659999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="contribuicoes_apm-texto-7" value="(bigint; FK nula)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="contribuicoes_apm">
+          <mxGeometry x="6" y="95.35159999999999" width="235.0" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="62" y="351" width="252.7422" height="119.125" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-texto-1" value="ajustes_contribuicao_apm" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="0" y="3.851600000000019" width="252.7422" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="0.4" y="28.125" width="251.94219999999999" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="6" y="31.47660000000002" width="240.7422" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="0.4" y="54.75" width="251.94219999999999" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-texto-5" value="contribuicao_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="6" y="58.10160000000002" width="240.7422" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-texto-6" value="valor_anterior : numeric(12,2)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="6" y="76.72660000000002" width="240.7422" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ajustes_contribuicao_apm-texto-7" value="valor_novo : numeric(12,2)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="ajustes_contribuicao_apm">
+          <mxGeometry x="6" y="95.35160000000002" width="240.7422" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;rounded=0;fillColor=#FFF4C2;strokeColor=#222222;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="385" y="15" width="216.4688" height="100.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais-texto-1" value="pagamentos_adicionais" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=middle;fontSize=16.0;fontStyle=1;" vertex="1" parent="pagamentos_adicionais">
+          <mxGeometry x="0" y="3.8516000000000012" width="216.4688" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais-divisoria-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="pagamentos_adicionais">
+          <mxGeometry x="0.4" y="28.125" width="215.66879999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais-texto-3" value="id : bigint [PK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="pagamentos_adicionais">
+          <mxGeometry x="6" y="31.476599999999998" width="204.4688" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais-divisoria-4" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;shape=line;strokeColor=#222222;strokeWidth=.8;" vertex="1" parent="pagamentos_adicionais">
+          <mxGeometry x="0.4" y="54.75" width="215.66879999999998" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais-texto-5" value="reserva_id : bigint [FK]" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="pagamentos_adicionais">
+          <mxGeometry x="6" y="58.101600000000005" width="204.4688" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pagamentos_adicionais-texto-6" value="valor : numeric(12,2)" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=16.0;fontStyle=0;" vertex="1" parent="pagamentos_adicionais">
+          <mxGeometry x="6" y="76.7266" width="204.4688" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-1" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.57;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="reservas" target="contribuicoes_apm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-2" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=1;exitY=0.45;exitPerimeter=0;entryX=0;entryY=0.42;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="reservas" target="pagamentos_adicionais">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ligacao-3" value="" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=0;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontSize=15;dashed=0;" edge="1" parent="1" source="contribuicoes_apm" target="ajustes_contribuicao_apm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-0" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="150.7" y="96.23" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-1" value="0..1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="152.84" y="141.02" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-2" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="277.49" y="31.86" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-3" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="333.0" y="33.21" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-4" value="1" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="136.46" y="300.12" width="42" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rotulo-5" value="0..*" style="html=0;fontFamily=DejaVu Sans;fontColor=#222222;fontSize=16;shadow=0;text;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=middle;fontSize=15;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="136.41" y="321.0" width="42" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
