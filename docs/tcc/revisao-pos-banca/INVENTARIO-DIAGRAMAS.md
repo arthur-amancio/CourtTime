@@ -1,0 +1,33 @@
+# Inventário e verificação dos diagramas
+
+A base editorial foi o commit [4b9b542](https://github.com/arthur-amancio/CourtTime/commit/4b9b542c862209705a3cc9cb7da64ba67537f3fb). A referência técnica foi [ffe12a29](https://github.com/arthur-amancio/CourtTime/tree/ffe12a29f5dc71a60f73432f44268480765ef52a). Na banca, o grupo demonstrou a versão hospedada no Render. O commit exato apresentado continua sem confirmação.
+
+## Acervo encontrado e ferramenta usada
+
+O ZIP de base continha 11 fontes DOT, 11 SVG e um arquivo de leitura. A monografia tinha nove figuras técnicas numeradas e uma imagem complementar de serviços. O histórico do Git também contém um arquivo combinado e nove arquivos individuais no formato Draw.io. A busca por projetos Astah nos arquivos locais, no histórico Git e no Drive conectado não encontrou um .asta ou .jude do grupo. [Modelos históricos](https://github.com/arthur-amancio/CourtTime/tree/c456d6f020c611a36c6d43d37f02a4ec86f5cda3/docs/tcc/modelagem-profissional/fontes)
+
+O instalador oficial do Astah UML 12 para Linux foi baixado e extraído em um diretório isolado. O exportador oficial, testado com o projeto de exemplo do fabricante, exigiu Java 25.0.3 ou posterior. A sessão tinha Java 21.0.13 e nenhuma licença do grupo disponível. O guia da API exige uma instalação do Astah UML ou Professional. Os termos de avaliação do pacote limitam a distribuição dos resultados à própria avaliação. A revisão usou **PlantUML 1.2025.10 local**, com ajustes de posição de rótulos e ligações nos SVG. O uso histórico do Astah foi mantido na seção 7.2. [API oficial](https://astah.net/support/astah-api/) · [Instalador e termos oficiais](https://astah.net/downloads/)
+
+## Conferência por figura
+
+| Figura e painel | Alteração de leitura | Evidência consultada na referência técnica |
+| --- | --- | --- |
+| 12 A — Perfis autenticados | Quatro atores UML independentes. | Enumeração Perfil e autorização de perfis em SecurityConfig. |
+| 12 B — Acesso público | Ator Visitante fora da fronteira. Consulta pública e entrada no sistema. | InicioController, configuração de autenticação em SecurityConfig e testes de navegação inicial. |
+| 13 — Aluno | Uma coluna de ações. A verificação de disponibilidade recebe as duas dependências de inclusão. | QuadraController, ReservaService.criarSolicitacao e criarRemarcacao, ParticipanteReservaController, FormularioOficialController e DocumentoReservaController. Testes SolicitacaoReservaControllerTest, ParticipanteReservaServiceTest e DocumentoReservaControllerTest. |
+| 14 A — Secretaria | Conferência, contribuição, ajuste, recebimento adicional e repasse em ações distintas. | SecretariaDocumentoController, SecretariaContribuicaoController, testes dos dois controladores e ContribuicaoApmPostgreSqlIntegrationTest. |
+| 14 B — Administração | Análise, decisões, agenda e usuários em ações próprias. Aprovar inclui revalidar disponibilidade. | AdminSolicitacaoController, AdminQuadraController, AdminUsuarioController e ReservaService.aprovar. Testes ReservaPostgreSqlIntegrationTest e AdministracaoQuadraPostgreSqlIntegrationTest. |
+| 15 — Portaria | Um ator e cinco ações. Liberar inclui verificar condições. Registrar presenças e acrescentar participante são ações independentes. | SegurancaReservaController, ConsultaSegurancaService e PortariaService.liberarQuadra. Testes SegurancaReservaControllerTest e PortariaPostgreSqlIntegrationTest. |
+| 16 A — Núcleo do domínio | Reserva conecta solicitante, quadra e participantes. A remarcação aparece como autorrelação. | Usuario, Quadra, Reserva e ParticipanteReserva. Solicitante e quadra obrigatórios. Zero a muitos participantes. A autorrelação de remarcação é opcional e única em ambos os sentidos. |
+| 16 B — Agenda | Relações com a quadra agrupadas por disponibilidade, bloqueio pontual e semanal. | DisponibilidadeQuadra, BloqueioQuadra e BloqueioSemanalQuadra, cada uma com quadra obrigatória. CalendarioDisponibilidadeServiceTest. |
+| 17 A — Documentação | Caminho da reserva e das versões do documento à conferência e à contribuição. | DocumentoReserva, ConferenciaDocumento e ContribuicaoApm. Até uma conferência por versão e uma contribuição por reserva. Conferência obrigatória para a contribuição. |
+| 17 B — Contribuição e portaria | Ajustes, pagamentos adicionais e crédito em recorte próprio. | A associação contribuicaoOrigem em ContribuicaoApm é ManyToOne e opcional. AjusteContribuicaoApm exige contribuição. PagamentoAdicional exige reserva. Testes de contribuição e portaria. |
+| 34 — Arquitetura | Fronteira Spring Boot, com acesso web, serviços, persistência e arquivos separados. | Configuração Spring, DocumentoS3Config, DocumentoStorageLocal, DocumentoStorageS3 e DocumentoReservaPostgreSqlIntegrationTest. |
+| 37 A — DER de reservas | PKs e FKs de solicitante, quadra, participantes e remarcação. | schema-inicial-demo.sql e entidades Reserva e ParticipanteReserva. Remarcação com FK opcional e única. |
+| 37 B — DER da agenda | Três tabelas vinculadas à quadra, com vigência do bloqueio semanal. | schema-inicial-demo.sql, 20261105-bloqueios-semanais.sql e teste de integração da administração da quadra. |
+| 38 A — DER de documentos | FKs únicas de conferência e contribuição. | Unicidade de documento_id em conferencias_documento e restrições uk_contribuicoes_apm_reserva e uk_contribuicoes_apm_conferencia. |
+| 38 B — DER financeiro | Crédito com referência que aceita nulo, histórico de ajustes e adicionais vinculados à reserva. | Esquema SQL, mapeamento JPA e testes de integração de contribuição e portaria. |
+
+A formalização requer pelo menos dez pessoas elegíveis no total, somadas as categorias Aluno e Outro. A multiplicidade de zero a muitos participantes representa o que pode ser persistido, inclusive um rascunho. O mínimo de dez presentes na portaria pertence à validação de liberação. As classes mostram entidades do domínio e mantêm os serviços descritos no texto. O Apêndice F e o DER integral preservam a consulta aos demais campos e vínculos, incluindo a auditoria de usuários. [Entidades e mapeamento](https://github.com/arthur-amancio/CourtTime/tree/ffe12a29f5dc71a60f73432f44268480765ef52a/src/main/java/br/com/courttime/entity) · [Testes da referência](https://github.com/arthur-amancio/CourtTime/tree/ffe12a29f5dc71a60f73432f44268480765ef52a/src/test/java/br/com/courttime)
+
+As figuras 1 a 11, 18 a 33, 35 e 36, os 16 gráficos e as imagens originais do Anexo A foram preservados. O DER integral em DOT e SVG continua no ZIP.

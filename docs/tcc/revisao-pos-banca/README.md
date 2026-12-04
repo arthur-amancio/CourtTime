@@ -8,5 +8,7 @@ A revisão utiliza o DOCX SPRINT 4 do Drive como base. Os arquivos ficam dispon�
 - [Matriz de atendimento e conferência das páginas](matriz-de-atendimento.xlsx)
 - [Evidências da validação bibliográfica](evidencias-bibliograficas.pdf)
 - [Arquivos-fonte dos diagramas](arquivos-fonte-dos-diagramas.zip)
+- [Comparativo visual de classes e casos de uso](comparativo-visual-diagramas.pdf)
+- [Inventário e verificação dos diagramas](INVENTARIO-DIAGRAMAS.md)
 
 O relatório, a matriz e as evidências também estão disponíveis em [texto](RELATORIO-CORRECOES.md), [tabela](MATRIZ-ATENDIMENTO.md) e [caderno de fontes](EVIDENCIAS-BIBLIOGRAFICAS.md). O relatório registra a confirmação do grupo sobre a demonstração hospedada no Render, o limite da verificação do commit histórico e a regra de participantes aplicada pelo sistema.

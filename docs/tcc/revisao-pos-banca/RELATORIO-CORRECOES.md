@@ -10,14 +10,14 @@ O arquivo-base de 120 páginas foi preservado integralmente na área de trabalho
 
 | Elemento | SPRINT 4 | Revisão |
 | --- | ---: | ---: |
-| Páginas físicas em PDF | 120 | 114 |
+| Páginas físicas em PDF | 120 | 118 |
 | Figuras numeradas | 38 | 38 |
 | Gráficos numerados | 16 | 16 |
 | Quadros | 9 | 9 |
 | Tabelas numeradas | 0 | 1 |
 | Referências bibliográficas | 26 | 29 |
 
-O conjunto revisado inclui 38 figuras numeradas, uma vista complementar à Figura 17 e duas folhas do formulário em branco no Anexo A. A tabela de frequências da pesquisa passou de Quadro 7 a Tabela 1 por ter conteúdo predominantemente numérico. O Quadro 7 atual descreve os marcos do desenvolvimento.
+O conjunto revisado inclui 38 figuras numeradas. Nove figuras técnicas, distribuídas em quinze painéis, foram redesenhadas para leitura em A4. O Anexo A contém as duas folhas do formulário em branco. A tabela de frequências da pesquisa passou de Quadro 7 a Tabela 1 por ter conteúdo predominantemente numérico. O Quadro 7 atual descreve os marcos do desenvolvimento.
 
 ## Referências bibliográficas
 
@@ -29,7 +29,7 @@ As referências acrescentadas são a Lei Geral de Proteção de Dados Pessoais, 
 
 A modelagem foi conferida contra a publicação demonstrativa documentada em 6 de novembro, vinculada ao commit `ffe12a29f5dc71a60f73432f44268480765ef52a`. Esse identificador registra a referência técnica dos diagramas. O código confirma 13 classes mapeadas como entidades, incluindo BloqueioSemanalQuadra. O modelo relacional foi conferido contra o esquema inicial e o script de criação dos bloqueios semanais, com 27 chaves estrangeiras no conjunto. A contagem diz respeito a esse esquema, conforme registrado no projeto. [Publicação no GitHub](https://github.com/arthur-amancio/CourtTime/pull/97)
 
-Foram substituídas as Figuras 12 a 17, 34, 37 e 38, com fontes Graphviz e exportações SVG. A Figura 12 apresenta atores sem generalização. A Figura 14 apresenta inclusão da verificação de disponibilidade. A Figura 15 incorpora a verificação para liberação e mostra o acréscimo condicional de participantes. As Figuras 16 e 17 têm operações existentes nas classes Java, e a vista de serviços separa as operações de negócio da persistência. A Figura 34 apresenta os componentes executados. As Figuras 37 e 38 mostram vistas do modelo relacional. O DER integral editável acompanha os arquivos-fonte.
+As Figuras 12 a 17, 34, 37 e 38 foram redesenhadas em PlantUML local e exportadas como SVG. Os casos de uso foram separados por perfil. As vistas de classes trazem entidades do domínio em recortes de reservas, agenda, documentação e registros financeiros. O modelo relacional foi dividido nos recortes correspondentes. O DER integral continua no acervo editável. O inventário registra as fontes verificadas e o teste do instalador oficial do Astah.
 
 O código de ContribuicaoApmService, o mapeamento e o esquema de AjusteContribuicaoApm e os testes correspondentes sustentam a explicação do registro anterior e novo, da autoria, do instante e da justificativa. A reserva, o crédito e o adicional mantêm funções próprias no texto. [Implementação Java](https://github.com/arthur-amancio/CourtTime/blob/ffe12a29f5dc71a60f73432f44268480765ef52a/src/main/java/br/com/courttime/service/ContribuicaoApmService.java)
 
@@ -40,6 +40,8 @@ A revisão padronizou Etec e Vigilante, explicou o identificador SEGURANCA e man
 O **Apêndice E** passou a reunir as fontes das marcas, preservando as atribuições necessárias. As evidências técnicas relevantes passaram para a seção 7.6. Os registros detalhados continuam vinculados a seus commits, propostas de integração e execuções no repositório.
 
 O manual da Etec orientou as margens, os títulos, o rodapé e os líderes pontilhados. As listas e o sumário usam referências de página nativas no Word. O PDF foi exportado em ambiente compatível com DOCX, com verificação de **130 entradas**: 38 figuras, 16 gráficos, nove quadros, uma tabela e 66 títulos do sumário. Os blocos de títulos, imagens e fontes foram ajustados em conjunto. As capturas móveis foram agrupadas em pares, conservando os dados fictícios e a identidade da interface. [Manual da Etec](https://etecfernandopolis.com.br/site/regulamentos/arquivo/Manual%20de%20TCC%20e%20Metodologias_2024.pdf)
+
+A revisão de legibilidade partiu do PDF de 114 páginas. O PDF final tem 118 páginas. As nove figuras técnicas começam nas páginas 43, 46, 47, 48, 52, 54, 72, 86, 88, conforme o rodapé. As figuras numeradas com mais de um painel mantêm uma entrada na lista. A conclusão, as confirmações do grupo, as capturas e os gráficos foram preservados.
 
 ## Confirmações do grupo
 
