@@ -76,9 +76,9 @@ for path in git("ls-tree", "-r", "--name-only", SHA, PACOTE).splitlines():
             expected[node.name, sig, path, m.position.line] += 1
 
 assert matrix == expected, (expected - matrix, matrix - expected)
-pages = fitz.open(BASE / "monografia-final-revisada.pdf")
+pages = fitz.open(BASE / "Monografia CourtTime.pdf")
 page_texts = [page.get_text() for page in pages]
-with ZipFile(BASE / "arquivos-fonte-dos-diagramas.zip") as bundle, ZipFile(BASE / "monografia-final-revisada.docx") as word:
+with ZipFile(BASE / "arquivos-fonte-dos-diagramas.zip") as bundle, ZipFile(BASE / "Monografia CourtTime.docx") as word:
     assert bundle.read("courttime-diagramas.drawio") == (BASE / "courttime-diagramas.drawio").read_bytes()
     for name, tab in tabs.items():
         svg = bundle.read(f"svg/{name}.svg")

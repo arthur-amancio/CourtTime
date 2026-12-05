@@ -171,18 +171,18 @@ ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.ja
 ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,142,+ getPresenca() : PresencaParticipante,,F-ParticipanteReserva-2,128,
 ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,146,+ getPresencaRegistradaPor() : Usuario,,F-ParticipanteReserva-2,128,
 ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,150,+ getPresencaRegistradaEm() : Instant,,F-ParticipanteReserva-2,128,
-ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,155,+ isAdicionadoNaPortaria() : boolean,,F-ParticipanteReserva-2,128,
+ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,155,+ isAdicionadoNaPortaria() : boolean,,F-ParticipanteReserva-2,128,16a-reservas
 ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,159,+ getAdicionadoPor() : Usuario,,F-ParticipanteReserva-2,128,
 ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,163,+ getAdicionadoEm() : Instant,,F-ParticipanteReserva-2,128,
-ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,168,"+ marcarAdicionadoNaPortaria(seguranca : Usuario, instante : Instant) : void",,F-ParticipanteReserva-2,128,16a-reservas
-ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,175,"+ registrarPresenca(presenca : PresencaParticipante, seguranca : Usuario, instante : Instant) : void",,F-ParticipanteReserva-2,128,16a-reservas
+ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,168,"+ marcarAdicionadoNaPortaria(seguranca : Usuario, instante : Instant) : void",,F-ParticipanteReserva-2,128,
+ParticipanteReserva,src/main/java/br/com/courttime/entity/ParticipanteReserva.java,175,"+ registrarPresenca(presenca : PresencaParticipante, seguranca : Usuario, instante : Instant) : void",,F-ParticipanteReserva-2,128,
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,31,+ getId() : Long,,F-Quadra-1,129,
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,35,+ setId(id : Long) : void,,F-Quadra-1,129,
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,39,+ getNome() : String,,F-Quadra-1,129,
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,43,+ setNome(nome : String) : void,,F-Quadra-1,129,
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,47,+ getDescricao() : String,,F-Quadra-1,129,
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,51,+ setDescricao(descricao : String) : void,,F-Quadra-1,129,
-Quadra,src/main/java/br/com/courttime/entity/Quadra.java,55,+ isAtiva() : boolean,,F-Quadra-1,129,"16b-agenda, 16b-agenda, 16b-agenda"
+Quadra,src/main/java/br/com/courttime/entity/Quadra.java,55,+ isAtiva() : boolean,,F-Quadra-1,129,"16a-reservas, 16b-agenda"
 Quadra,src/main/java/br/com/courttime/entity/Quadra.java,59,+ setAtiva(ativa : boolean) : void,,F-Quadra-1,129,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,127,~ prePersist() : void,PrePersist,F-Reserva-1,130,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,134,~ preUpdate() : void,PreUpdate,F-Reserva-2,131,
@@ -203,7 +203,7 @@ Reserva,src/main/java/br/com/courttime/entity/Reserva.java,194,+ getFinalidade()
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,198,+ setFinalidade(finalidade : String) : void,,F-Reserva-2,131,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,202,+ getStatus() : StatusReserva,,F-Reserva-2,131,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,206,+ setStatus(status : StatusReserva) : void,,F-Reserva-2,131,
-Reserva,src/main/java/br/com/courttime/entity/Reserva.java,210,+ isRascunho() : boolean,,F-Reserva-2,131,16a-reservas
+Reserva,src/main/java/br/com/courttime/entity/Reserva.java,210,+ isRascunho() : boolean,,F-Reserva-2,131,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,214,+ setRascunho(rascunho : boolean) : void,,F-Reserva-2,131,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,218,+ getRevisaoParticipantes() : int,,F-Reserva-2,131,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,222,+ setRevisaoParticipantes(revisaoParticipantes : int) : void,,F-Reserva-2,131,
@@ -226,8 +226,8 @@ Reserva,src/main/java/br/com/courttime/entity/Reserva.java,289,+ getCanceladaEm(
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,293,+ setCanceladaEm(canceladaEm : Instant) : void,,F-Reserva-3,132,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,297,+ getLiberadaPor() : Usuario,,F-Reserva-3,132,
 Reserva,src/main/java/br/com/courttime/entity/Reserva.java,301,+ getLiberadaEm() : Instant,,F-Reserva-3,132,
-Reserva,src/main/java/br/com/courttime/entity/Reserva.java,305,+ isLiberada() : boolean,,F-Reserva-3,132,"16a-reservas, 17c-portaria"
-Reserva,src/main/java/br/com/courttime/entity/Reserva.java,309,"+ registrarLiberacao(seguranca : Usuario, instante : Instant) : void",,F-Reserva-3,132,16a-reservas
+Reserva,src/main/java/br/com/courttime/entity/Reserva.java,305,+ isLiberada() : boolean,,F-Reserva-3,132,17c-portaria
+Reserva,src/main/java/br/com/courttime/entity/Reserva.java,309,"+ registrarLiberacao(seguranca : Usuario, instante : Instant) : void",,F-Reserva-3,132,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,43,+ getId() : Long,,F-Usuario-1,133,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,47,+ setId(id : Long) : void,,F-Usuario-1,133,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,51,+ getNome() : String,,F-Usuario-1,133,
@@ -238,7 +238,7 @@ Usuario,src/main/java/br/com/courttime/entity/Usuario.java,67,+ getSenha() : Str
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,71,+ setSenha(senha : String) : void,,F-Usuario-1,133,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,75,+ getPerfil() : Perfil,,F-Usuario-1,133,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,79,+ setPerfil(perfil : Perfil) : void,,F-Usuario-1,133,
-Usuario,src/main/java/br/com/courttime/entity/Usuario.java,83,+ isAtivo() : boolean,,F-Usuario-1,133,
+Usuario,src/main/java/br/com/courttime/entity/Usuario.java,83,+ isAtivo() : boolean,,F-Usuario-1,133,16a-reservas
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,87,+ setAtivo(ativo : boolean) : void,,F-Usuario-1,133,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,91,+ getVersaoAcesso() : long,,F-Usuario-1,133,
 Usuario,src/main/java/br/com/courttime/entity/Usuario.java,95,+ incrementarVersaoAcesso() : void,,F-Usuario-1,133,16c-identidade

@@ -1,5 +1,17 @@
 # Auditoria pré-entrega da monografia Court Time
 
+## Conferência da edição Monografia CourtTime
+
+A edição de entrega parte da revisão documental `ba5a1183bd73e8cac2d4b72f254f35f5de2a6995`. O modelo Draw.io reúne 35 painéis. Os 31 painéis UML foram exportados no diagrams.net Desktop com o visual do exemplo oficial do Astah. Os quatro painéis do DER conservaram a exportação anterior. O mesmo Word gerou o PDF final. [Exemplo de classe do Astah](https://astah.net/wp-content/uploads/2019/12/Class-sample.png) · [Comparativo dos rodapés 52 e 53](comparativo-visual-diagramas.pdf)
+
+No rodapé 52, Reserva aparece ao centro, entre Usuario, Quadra e ParticipanteReserva. Os três conectores mantêm as multiplicidades 1 e 0..*. A figura tem legenda e fonte acadêmicas. A seção 4.5 documenta as condições distintas para formalizar e liberar a quadra. A matriz registra quais operações aparecem em cada recorte e o painel integral de cada declaração.
+
+Na comparação com `ba5a118`, 29 páginas apresentaram diferenças visuais, nos rodapés 43, 46–48, 52–57, 74 e 116–133. As demais 108 páginas coincidiram na renderização a 96 dpi. A conferência do Word encontrou como única exclusão de texto o parágrafo que repetia a regra sob a Figura 16A. O PDF conserva as 137 páginas A4 e os 130 destinos das listas e do sumário. O verificador confirmou 243/243 métodos e 121/121 campos nos 18 painéis do Apêndice F. O modelo foi reaberto no editor; os SVG do ZIP coincidem com os incorporados no Word. O ZIP inclui também o PNG final da Figura 16A.
+
+## Registro da auditoria de base
+
+Os achados detalhados a seguir se referem à revisão pré-entrega publicada em `ba5a118`. A conferência acima registra as alterações posteriores na edição de entrega.
+
 **Parecer documental.** O Word e o PDF de 137 páginas estão prontos para entrega documental. A conferência cobre a monografia do início ao fim e identifica abaixo o alcance de cada verificação. A avaliação e a assinatura acadêmicas cabem aos responsáveis.
 
 A referência editorial é a PR #105 em `8f3383e3170c7f2a4ad34255932aaf865a2ca701`, derivada do SPRINT 4. A referência Java e SQL é `ffe12a29f5dc71a60f73432f44268480765ef52a`. A versão apresentada na banca foi a versão hospedada no Render, conforme confirmação do grupo. O commit exato daquela apresentação continua sem confirmação.
