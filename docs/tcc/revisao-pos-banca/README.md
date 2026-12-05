@@ -2,6 +2,9 @@
 
 A revisão utiliza o DOCX SPRINT 4 do Drive como base. Os arquivos ficam disponíveis para avaliação dos autores e dos professores.
 
+- [Auditoria pré-entrega, cobertura por página e limites](AUDITORIA-PRE-ENTREGA.md)
+- [Matriz das assinaturas](matriz-metodos.csv) e [relações JPA e SQL](associacoes.csv)
+- [Verificador de cobertura](verificar-modelo.py)
 - [Monografia em DOCX](monografia-final-revisada.docx)
 - [Monografia em PDF](monografia-final-revisada.pdf)
 - [Relatório de correções e redação das considerações finais](relatorio-correcoes-da-banca.pdf)

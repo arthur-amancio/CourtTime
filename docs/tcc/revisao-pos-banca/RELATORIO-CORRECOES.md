@@ -10,14 +10,14 @@ O arquivo-base de 120 páginas foi preservado integralmente na área de trabalho
 
 | Elemento | SPRINT 4 | Revisão |
 | --- | ---: | ---: |
-| Páginas físicas em PDF | 120 | 118 |
+| Páginas físicas em PDF | 120 | 137 |
 | Figuras numeradas | 38 | 38 |
 | Gráficos numerados | 16 | 16 |
 | Quadros | 9 | 9 |
 | Tabelas numeradas | 0 | 1 |
 | Referências bibliográficas | 26 | 29 |
 
-O conjunto revisado inclui 38 figuras numeradas. Nove figuras técnicas, distribuídas em quinze painéis, foram redesenhadas para leitura em A4. O Anexo A contém as duas folhas do formulário em branco. A tabela de frequências da pesquisa passou de Quadro 7 a Tabela 1 por ter conteúdo predominantemente numérico. O Quadro 7 atual descreve os marcos do desenvolvimento.
+O conjunto revisado inclui 38 figuras numeradas. Nove figuras técnicas, distribuídas em 17 painéis, foram redesenhadas para leitura em A4. O Anexo A contém as duas folhas do formulário em branco. A tabela de frequências da pesquisa passou de Quadro 7 a Tabela 1 por ter conteúdo predominantemente numérico. O Quadro 7 atual descreve os marcos do desenvolvimento.
 
 ## Referências bibliográficas
 
@@ -29,7 +29,7 @@ As referências acrescentadas são a Lei Geral de Proteção de Dados Pessoais, 
 
 A modelagem foi conferida contra a publicação demonstrativa documentada em 6 de novembro, vinculada ao commit `ffe12a29f5dc71a60f73432f44268480765ef52a`. Esse identificador registra a referência técnica dos diagramas. O código confirma 13 classes mapeadas como entidades, incluindo BloqueioSemanalQuadra. O modelo relacional foi conferido contra o esquema inicial e o script de criação dos bloqueios semanais, com 27 chaves estrangeiras no conjunto. A contagem diz respeito a esse esquema, conforme registrado no projeto. [Publicação no GitHub](https://github.com/arthur-amancio/CourtTime/pull/97)
 
-As Figuras 12 a 17, 34, 37 e 38 têm acabamento UML clássico no diagrams.net Desktop, com fundo branco, preenchimento amarelo-claro e contornos escuros. Os quinze painéis preservam os recortes por perfil e por domínio. A Figura 14 dá mais espaço entre o pagamento adicional e a confirmação de repasse. A nota da Figura 16 explica que 0..* inclui rascunhos e que a formalização exige no mínimo 10 pessoas elegíveis no total entre Aluno e Outro. O arquivo multipágina contém caixas, textos e conectores editáveis. Os SVG foram exportados localmente, e o DER integral continua no acervo editável.
+As Figuras 12 a 17, 34, 37 e 38 têm acabamento UML clássico no diagrams.net Desktop, com fundo branco, preenchimento amarelo-claro e contornos escuros. O modelo reúne 17 painéis das figuras numeradas e 18 painéis de classes no Apêndice F. A Figura 14 dá mais espaço entre o pagamento adicional e a confirmação de repasse. A nota da Figura 16 explica que 0..* inclui rascunhos e que a formalização exige no mínimo 10 pessoas elegíveis no total entre Aluno e Outro. O arquivo multipágina contém caixas, textos e conectores editáveis. Os SVG foram exportados localmente, e o DER integral continua no acervo editável.
 
 O código de ContribuicaoApmService, o mapeamento e o esquema de AjusteContribuicaoApm e os testes correspondentes sustentam a explicação do registro anterior e novo, da autoria, do instante e da justificativa. A reserva, o crédito e o adicional mantêm funções próprias no texto. [Implementação Java](https://github.com/arthur-amancio/CourtTime/blob/ffe12a29f5dc71a60f73432f44268480765ef52a/src/main/java/br/com/courttime/service/ContribuicaoApmService.java)
 
@@ -41,7 +41,7 @@ O **Apêndice E** passou a reunir as fontes das marcas, preservando as atribuiç
 
 O manual da Etec orientou as margens, os títulos, o rodapé e os líderes pontilhados. As listas e o sumário usam referências de página nativas no Word. O PDF foi exportado em ambiente compatível com DOCX, com verificação de **130 entradas**: 38 figuras, 16 gráficos, nove quadros, uma tabela e 66 títulos do sumário. Os blocos de títulos, imagens e fontes foram ajustados em conjunto. As capturas móveis foram agrupadas em pares, conservando os dados fictícios e a identidade da interface. [Manual da Etec](https://etecfernandopolis.com.br/site/regulamentos/arquivo/Manual%20de%20TCC%20e%20Metodologias_2024.pdf)
 
-A rodada de acabamento partiu de 404c23b. O PDF mantém 118 páginas e 130 entradas conferidas nas listas e no sumário. Os painéis revisados ficam nas páginas 43, 46–48, 52–55, 72 e 86–89, conforme o rodapé. A conferência visual em A4 incluiu a leitura em escala de cinza. A conclusão, as confirmações do grupo, as capturas e os gráficos foram preservados.
+A revisão pré-entrega partiu de 8f3383e. O PDF tem 137 páginas e 130 entradas conferidas nas listas e no sumário. As Figuras 16 e 17 ocupam os rodapés 52–57. Os compartimentos completos do Apêndice F ocupam os rodapés 116–133. A matriz de métodos documenta as 243 declarações Java, com arquivo, linha, assinatura e painel. A conferência visual em A4 incluiu a leitura em escala de cinza. A conclusão, as confirmações do grupo, as capturas e os gráficos foram preservados.
 
 ## Confirmações do grupo
 
