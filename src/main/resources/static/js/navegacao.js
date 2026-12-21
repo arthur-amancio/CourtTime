@@ -1,5 +1,5 @@
 /*
- * CourtTime — menu lateral no celular e no tablet (ate 1024 px).
+ * CourtTime — menu lateral no celular (ate 620 px).
  *
  * Melhoria progressiva: sem este arquivo, o botao "Menu" e um link para
  * #menu-principal e a barra lateral aparece abaixo do conteudo.
@@ -23,7 +23,7 @@
         if (!menu || !botao) {
             return;
         }
-        var movel = window.matchMedia("(max-width: 1024px)");
+        var movel = window.matchMedia("(max-width: 620px)");
         var sombra = document.createElement("div");
         sombra.className = "lateral-sombra";
         sombra.hidden = true;
@@ -46,6 +46,7 @@
         function aberto() { return menu.classList.contains("is-aberta"); }
 
         function abrir() {
+            if (!movel.matches) { return; }
             menu.classList.add("is-aberta");
             sombra.hidden = false;
             botao.setAttribute("aria-expanded", "true");
@@ -100,7 +101,16 @@
                 }
             }
         });
-        var aoMudar = function () { if (!movel.matches) { fecharMenu(false); } };
+        var aoMudar = function () {
+            if (!movel.matches && aberto()) {
+                var focoNoMenu = menu.contains(document.activeElement);
+                fecharMenu(false);
+                if (focoNoMenu) {
+                    var destino = document.querySelector(".topo-app__navegacao a");
+                    if (destino) { destino.focus(); }
+                }
+            }
+        };
         if (movel.addEventListener) {
             movel.addEventListener("change", aoMudar);
         } else if (movel.addListener) {
