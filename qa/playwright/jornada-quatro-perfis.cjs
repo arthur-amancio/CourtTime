@@ -155,7 +155,7 @@ async function addTenParticipants(page, requestId, prefix) {
     }
   }
   const body = await page.locator('body').innerText();
-  assert(body.includes('Mínimo de participantes atendido') && body.includes('8\nAlunos') && body.includes('2\nDemais participantes'), 'mínimo inicial conta dez pessoas de categorias diferentes', `solicitação #${requestId}`);
+  assert(body.includes('Mínimo de participantes atendido') && body.includes('10 participantes') && body.includes('8 na categoria Aluno · 2 na categoria Outro'), 'mínimo inicial conta dez pessoas de categorias diferentes', `solicitação #${requestId}`);
   await page.goto(`${BASE}/solicitacoes/${requestId}`);
   assert((await page.locator('body').innerText()).includes('Pendente de documentação'), 'dez participantes formalizam a solicitação');
 }
