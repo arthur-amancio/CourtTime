@@ -14,6 +14,7 @@ import br.com.courttime.service.QuadraService;
 import br.com.courttime.service.ReservaService;
 import br.com.courttime.service.SolicitacaoAluno;
 import br.com.courttime.service.SituacaoSolicitacao;
+import br.com.courttime.service.SituacaoSolicitacao.ProximaAcao;
 import br.com.courttime.service.SituacaoSolicitacaoService;
 import br.com.courttime.service.SituacaoHorario;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,6 +34,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -97,7 +99,7 @@ class SolicitacaoReservaControllerTest {
                 new SituacaoSolicitacao(
                         "Pendente de documentação",
                         "Revise os participantes e envie o PDF.",
-                        false));
+                        false, ProximaAcao.ORIENTACOES_PDF, null));
         // O @UsuarioAtual busca o usuário da sessão em toda requisição autenticada.
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
                 .thenReturn(Optional.of(aluno));
@@ -305,9 +307,43 @@ class SolicitacaoReservaControllerTest {
                 .andExpect(content().string(containsString("Revisar participantes")))
                 .andExpect(content().string(containsString(
                         "/solicitacoes/30/participantes")))
+                .andExpect(content().string(containsString("21/10/2030 · 08:00 – 09:00")))
+                .andExpect(content().string(containsString("Ver orientações do PDF")))
+                .andExpect(content().string(containsString("/solicitacoes/30/documentos")))
+                .andExpect(result -> assertEquals(1,
+                        result.getResponse().getContentAsString().split("data-proxima-acao=", -1).length - 1));
+    }
+
+    @Test
+    void alunoVeUmaAcaoEOMotivoDaDevolucaoNoDetalhe() throws Exception {
+        Reserva devolvida = reserva(30L, aluno);
+        when(reservaService.obterSolicitacaoDoUsuario(30L, aluno)).thenReturn(devolvida);
+        when(situacaoService.descrever(devolvida)).thenReturn(new SituacaoSolicitacao(
+                "Documento devolvido para correção", "Consulte a justificativa e o prazo.",
+                false, ProximaAcao.CONFERIR_DEVOLUCAO, "Falta a última página."));
+
+        mockMvc.perform(get("/solicitacoes/30").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Motivo da devolução:")))
+                .andExpect(content().string(containsString("Falta a última página.")))
+                .andExpect(content().string(containsString("Ver correção do PDF")))
+                .andExpect(result -> assertEquals(1,
+                        result.getResponse().getContentAsString().split("data-proxima-acao=", -1).length - 1));
+    }
+
+    @Test
+    void alunoAguardandoAnaliseNaoRecebeAcaoArtificial() throws Exception {
+        Reserva aguardando = reserva(30L, aluno);
+        aguardando.setStatus(StatusReserva.PENDENTE_ANALISE);
+        when(reservaService.obterSolicitacaoDoUsuario(30L, aluno)).thenReturn(aguardando);
+        when(situacaoService.descrever(aguardando)).thenReturn(new SituacaoSolicitacao(
+                "Pronta para análise administrativa", "Aguarda decisão da administração.", false));
+
+        mockMvc.perform(get("/solicitacoes/30").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Aguarda decisão da administração.")))
                 .andExpect(content().string(containsString("Documentos enviados")))
-                .andExpect(content().string(containsString(
-                        "/solicitacoes/30/documentos")));
+                .andExpect(content().string(not(containsString("data-proxima-acao="))));
     }
 
     @Test

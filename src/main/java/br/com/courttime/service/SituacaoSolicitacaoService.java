@@ -12,6 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+import static br.com.courttime.service.SituacaoSolicitacao.ProximaAcao.CONFERIR_DEVOLUCAO;
+import static br.com.courttime.service.SituacaoSolicitacao.ProximaAcao.ORIENTACOES_PDF;
+import static br.com.courttime.service.SituacaoSolicitacao.ProximaAcao.PARTICIPANTES;
+
 @Service
 public class SituacaoSolicitacaoService {
 
@@ -42,7 +46,7 @@ public class SituacaoSolicitacaoService {
             return new SituacaoSolicitacao(
                     "Rascunho",
                     "Cadastre ao menos dez participantes, somando Aluno e Outro. Só então a solicitação avança para a documentação.",
-                    false);
+                    false, PARTICIPANTES, null);
         }
         return switch (solicitacao.getStatus()) {
             case APROVADA -> new SituacaoSolicitacao(
@@ -73,7 +77,7 @@ public class SituacaoSolicitacaoService {
             return new SituacaoSolicitacao(
                     "Pendente de documentação",
                     "Revise os participantes e envie o PDF assinado pelo gov.br até o dia anterior ao uso.",
-                    false);
+                    false, ORIENTACOES_PDF, null);
         }
         if (documento.getConferencia() == null) {
             return new SituacaoSolicitacao(
@@ -85,8 +89,8 @@ public class SituacaoSolicitacaoService {
                 == ResultadoConferenciaDocumento.DEVOLVIDO_CORRECAO) {
             return new SituacaoSolicitacao(
                     "Documento devolvido para correção",
-                    "Consulte a justificativa, corrija o documento fora do sistema e envie uma nova versão.",
-                    false);
+                    "Consulte a justificativa e o prazo para enviar uma nova versão.",
+                    false, CONFERIR_DEVOLUCAO, documento.getConferencia().getJustificativa());
         }
         ContribuicaoApm contribuicao = contribuicaoRepository
                 .obterPorReservaId(solicitacao.getId())
