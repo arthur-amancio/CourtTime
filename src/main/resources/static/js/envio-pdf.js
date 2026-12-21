@@ -6,9 +6,9 @@
  * multipart), mas a interface mostra "Selecionar PDF", o nome e o tamanho do
  * arquivo escolhido e avisos em portugues.
  *
- * Os avisos abaixo sao so uma ajuda: o envio nunca e bloqueado pelo script,
- * e o servidor continua sendo quem valida o tipo, o conteudo e o limite de
- * 10 MB (as mensagens dele aparecem depois do envio).
+ * Os avisos abaixo sao so uma ajuda: a validacao do arquivo continua no
+ * servidor. O script apenas evita submits repetidos enquanto um envio esta
+ * em andamento; isso nao substitui a validacao nem garante idempotencia.
  */
 (function () {
     "use strict";
@@ -57,7 +57,7 @@
             }
         }
 
-        // O envio nunca e bloqueado aqui: o servidor valida tipo, conteudo e tamanho.
+        // A validacao fica no servidor; o handler abaixo bloqueia somente repeticao durante o envio.
         input.addEventListener("change", atualizar);
         atualizar();
 
@@ -73,6 +73,7 @@
                     botaoEnviar.disabled = false;
                     botaoEnviar.textContent = textoOriginal;
                 }
+                atualizar();
             }
 
             formulario.addEventListener("submit", function (evento) {
