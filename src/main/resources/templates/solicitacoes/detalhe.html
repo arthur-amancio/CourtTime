@@ -148,12 +148,14 @@
             </section>
 
             <section class="painel" aria-labelledby="acoes-titulo">
-                <div class="painel__cabecalho"><h2 id="acoes-titulo">Participantes e documento</h2></div>
+                <div class="painel__cabecalho"><h2 id="acoes-titulo">Participantes e documentos</h2></div>
                 <div class="painel__corpo pilha pilha--compacta">
-                    <a th:if="${acao != 'PARTICIPANTES'}" th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">
+                    <a class="botao botao--secundario botao--bloco" th:if="${acao != 'PARTICIPANTES'}"
+                       th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">
                         <span th:text="${status == 'PENDENTE_DOCUMENTACAO' and acao == 'ORIENTACOES_PDF'} ? 'Revisar participantes' : 'Ver participantes'">Ver participantes</span>
                     </a>
-                    <a th:if="${acao != 'ORIENTACOES_PDF' and acao != 'CONFERIR_DEVOLUCAO'}"
+                    <a class="botao botao--secundario botao--bloco"
+                       th:if="${acao != 'ORIENTACOES_PDF' and acao != 'CONFERIR_DEVOLUCAO'}"
                        th:href="@{/solicitacoes/{id}/documentos(id=${solicitacao.id})}">Documentos enviados</a>
                 </div>
                 <div class="painel__rodape">
