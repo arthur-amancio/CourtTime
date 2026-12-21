@@ -281,6 +281,22 @@ class SolicitacaoReservaControllerTest {
     }
 
     @Test
+    void emptyStudentRequestListShowsExactlyOneCreateLink() throws Exception {
+        when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
+                .thenReturn(Optional.of(aluno));
+        when(reservaService.listarSolicitacoesDoUsuario(aluno)).thenReturn(List.of());
+        when(situacaoService.descrever(List.of())).thenReturn(List.of());
+
+        mockMvc.perform(get("/solicitacoes")
+                        .with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Nenhuma solicitação")))
+                .andExpect(result -> assertEquals(1,
+                        result.getResponse().getContentAsString()
+                                .split("href=\"/solicitacoes/nova\"", -1).length - 1));
+    }
+
+    @Test
     void studentCannotAccessAnotherStudentsRequest() throws Exception {
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
                 .thenReturn(Optional.of(aluno));
