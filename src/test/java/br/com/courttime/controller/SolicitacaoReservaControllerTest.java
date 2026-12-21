@@ -35,6 +35,7 @@ import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -278,6 +279,27 @@ class SolicitacaoReservaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Treino da turma")))
                 .andExpect(content().string(containsString("Pendente de documentação")));
+    }
+
+    @Test
+    void emptyStudentRequestListShowsExactlyOneCreateLink() throws Exception {
+        when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
+                .thenReturn(Optional.of(aluno));
+        when(reservaService.listarSolicitacoesDoUsuario(aluno)).thenReturn(List.of());
+        when(situacaoService.descrever(List.of())).thenReturn(List.of());
+
+        mockMvc.perform(get("/solicitacoes")
+                        .with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Nenhuma solicitação")))
+                .andExpect(result -> {
+                    String html = result.getResponse().getContentAsString();
+                    int inicioConteudo = html.indexOf("<main id=\"conteudo\"");
+                    int fimConteudo = html.indexOf("</main>", inicioConteudo);
+                    assertTrue(inicioConteudo >= 0 && fimConteudo > inicioConteudo);
+                    String conteudoDaPagina = html.substring(inicioConteudo, fimConteudo);
+                    assertEquals(1, conteudoDaPagina.split("href=\"/solicitacoes/nova\"", -1).length - 1);
+                });
     }
 
     @Test
