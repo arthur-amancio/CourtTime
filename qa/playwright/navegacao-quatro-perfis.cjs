@@ -20,7 +20,7 @@ if (![requestA, requestB, approvedId].every(Number.isInteger)) {
 }
 
 async function verificarLink(page, rota, nome, perfil) {
-  const link = page.locator(`a[href="${rota}"]`).filter({ hasText: nome }).first();
+  const link = page.locator(`a[href="${rota}"]`).filter({ hasText: nome }).filter({ visible: true });
   relatorio.verificar(await link.count() === 1, `${perfil}: navegacao ${rota}`, `link ${nome}`);
 }
 
@@ -70,7 +70,7 @@ async function verificarLogout(page, perfil) {
     contextos.push(aluno.context);
     await aluno.page.goto(`${configuracao.baseUrl}/inicio`);
     await verificarLink(aluno.page, '/quadra', /Acessar|Quadra|Calend/i, 'ALUNO');
-    await verificarLink(aluno.page, '/solicitacoes/nova', /Solicitar|Nova/i, 'ALUNO');
+    await verificarLink(aluno.page, '/solicitacoes/nova', /Criar outra|Solicitar|Nova/i, 'ALUNO');
     await verificarLink(aluno.page, '/solicitacoes', /Consultar|Minhas/i, 'ALUNO');
     await aluno.page.goto(`${configuracao.baseUrl}/solicitacoes/${requestA}`);
     await verificarLink(aluno.page, `/solicitacoes/${requestA}/participantes`, /Participantes/i, 'ALUNO');
