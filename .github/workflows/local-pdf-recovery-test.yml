@@ -1,0 +1,22 @@
+name: Teste de recuperação local de PDF
+
+on:
+  push:
+    branches: [codex/local-pdf-recovery-test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Executar teste dirigido
+        run: ./mvnw -B -Dtest=DocumentoStorageLocalTest test
