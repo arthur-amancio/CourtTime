@@ -1,0 +1,50 @@
+name: Ensaio backup e restauração
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - docs/piloto-ensaio-restauracao
+      - codex/ci-backup-restore
+
+permissions:
+  contents: read
+
+jobs:
+  backup-restore:
+    name: Fixture sintética PostgreSQL 16
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: rehearsal
+          POSTGRES_PASSWORD: rehearsal-only
+        ports:
+          - 127.0.0.1:5433:5432
+        options: >-
+          --health-cmd "pg_isready -U rehearsal -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5433'
+      PGUSER: rehearsal
+      PGPASSWORD: rehearsal-only
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Validar sintaxe do verificador
+        run: bash -n scripts/qa/verify-backup-restore.sh
+      - name: Executar backup e restauração da fixture fictícia
+        run: >-
+          docker run --rm --network host
+          --mount type=bind,src="$GITHUB_WORKSPACE",dst=/work,readonly
+          --mount type=bind,src="$RUNNER_TEMP",dst=/tmp/runner-temp
+          --workdir /work
+          -e PGHOST=127.0.0.1 -e PGPORT=5433
+          -e PGUSER=rehearsal -e PGPASSWORD=rehearsal-only
+          -e RUNNER_TEMP=/tmp/runner-temp
+          postgres:16-alpine bash scripts/qa/verify-backup-restore.sh
