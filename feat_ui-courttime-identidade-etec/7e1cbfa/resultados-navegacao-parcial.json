@@ -1,0 +1,98 @@
+{
+  "suite": "Contratos de navegacao dos quatro perfis",
+  "sha": "7e1cbfa35e3d2c171ece293c41b61cf2af9350b3",
+  "contagem": {
+    "pass": 14,
+    "fail": 2,
+    "pending": 0
+  },
+  "resultados": [
+    {
+      "status": "PASS",
+      "nome": "ALUNO: navegacao /quadra",
+      "detalhe": "link /Acessar|Quadra|Calend/i"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: navegacao /solicitacoes/nova",
+      "detalhe": "link /Criar outra|Solicitar|Nova/i"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: navegacao /solicitacoes",
+      "detalhe": "link /Consultar|Minhas/i"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: navegacao /solicitacoes/2/participantes",
+      "detalhe": "link /Participantes/i"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: navegacao /solicitacoes/2/documentos",
+      "detalhe": "link /Documento/i"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: recurso de outro proprietario ocultado",
+      "detalhe": "HTTP 404"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: backend recusa rota de outro perfil",
+      "detalhe": "/admin -> HTTP 403",
+      "perfil": "ALUNO",
+      "rota": "/admin"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: backend recusa rota de outro perfil",
+      "detalhe": "/secretaria/documentos -> HTTP 403",
+      "perfil": "ALUNO",
+      "rota": "/secretaria/documentos"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: backend recusa rota de outro perfil",
+      "detalhe": "/seguranca/reservas -> HTTP 403",
+      "perfil": "ALUNO",
+      "rota": "/seguranca/reservas"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: logout sem CSRF recusado",
+      "detalhe": "HTTP 403"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: logout por GET nao encerra a sessao",
+      "detalhe": "HTTP 404"
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: sessao preservada apos GET /logout",
+      "detalhe": ""
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: logout POST com token CSRF",
+      "detalhe": ""
+    },
+    {
+      "status": "PASS",
+      "nome": "ALUNO: sessao encerrada nao acessa area autenticada",
+      "detalhe": "http://127.0.0.1:18081/login"
+    },
+    {
+      "status": "FAIL",
+      "nome": "ADMINISTRADOR: navegacao /admin/solicitacoes",
+      "detalhe": "link /solicita/i"
+    },
+    {
+      "status": "FAIL",
+      "nome": "Execucao interrompida",
+      "detalhe": "ADMINISTRADOR: navegacao /admin/solicitacoes: link /solicita/i"
+    }
+  ],
+  "erro": "Error: ADMINISTRADOR: navegacao /admin/solicitacoes: link /solicita/i\n    at Relatorio.verificar (/home/runner/work/CourtTime/CourtTime/qa/playwright/suporte/relatorio.cjs:20:13)\n    at verificarLink (/home/runner/work/CourtTime/CourtTime/qa/playwright/navegacao-quatro-perfis.cjs:24:13)\n    at async /home/runner/work/CourtTime/CourtTime/qa/playwright/navegacao-quatro-perfis.cjs:88:5"
+}
