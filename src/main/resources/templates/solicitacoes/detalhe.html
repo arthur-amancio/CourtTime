@@ -13,7 +13,7 @@
     <aside th:replace="~{fragments/layout :: lateral}"></aside>
 
     <main id="conteudo" class="container app-main"
-          th:with="status=${solicitacao.status.name()},etapa=${solicitacao.rascunho ? 0 : (status == 'PENDENTE_DOCUMENTACAO' ? 1 : (status == 'PENDENTE_ANALISE' ? 2 : 3))}">
+          th:with="status=${solicitacao.status.name()},acao=${situacao.proximaAcao.name()},etapa=${solicitacao.rascunho ? 0 : (status == 'PENDENTE_DOCUMENTACAO' ? 1 : (status == 'PENDENTE_ANALISE' ? 2 : 3))}">
         <nav class="breadcrumb" aria-label="Navegação estrutural">
             <a th:href="@{/inicio}">Início</a>
             <span aria-hidden="true">/</span>
@@ -46,18 +46,53 @@
             <div class="cabecalho-pagina__texto">
                 <p class="sobretitulo" th:text="|Solicitação #${solicitacao.id} · Quadra Poliesportiva|">Solicitação #16</p>
                 <h1>Detalhes da solicitação</h1>
-                <p>A solicitação não representa autorização imediata para utilizar a quadra.</p>
+                <p th:text="|${#temporals.format(solicitacao.dataUtilizacao, 'dd/MM/yyyy')} · ${#temporals.format(solicitacao.horarioInicio, 'HH:mm')} – ${#temporals.format(solicitacao.horarioFim, 'HH:mm')}|">19/10/2026 · 08:00 – 09:00</p>
             </div>
             <span th:replace="~{fragments/situacao :: situacao(${solicitacao.status}, ${situacao})}"></span>
         </header>
 
+        <!-- Situação apresentada: texto calculado pelo SituacaoSolicitacaoService. -->
+        <div class="alerta bloco"
+             th:classappend="${status == 'APROVADA'} ? ' alerta--sucesso' : (${status == 'REJEITADA'} ? ' alerta--perigo' : (${status == 'CANCELADA'} ? ' alerta--neutro' : (${status == 'PENDENTE_ANALISE'} ? ' alerta--info' : ' alerta--aviso')))">
+            <svg th:replace="~{fragments/icones :: icone('info')}"></svg>
+            <div>
+                <p><strong th:text="${situacao.titulo}">Pendente de documentação</strong></p>
+                <p th:text="${situacao.explicacao}">A solicitação aguarda a próxima etapa institucional.</p>
+                <p class="campo__ajuda" th:if="${status == 'PENDENTE_DOCUMENTACAO' or status == 'PENDENTE_ANALISE'}">A solicitação não representa autorização imediata para utilizar a quadra.</p>
+                <p class="bloco-texto" th:if="${situacao.motivoDevolucao != null}">
+                    <strong>Motivo da devolução:</strong>
+                    <span th:text="${situacao.motivoDevolucao}">Motivo informado pela Secretaria.</span>
+                </p>
+                <p class="bloco-texto" th:if="${acao == 'PARTICIPANTES'}">
+                    <a class="botao" data-proxima-acao="participantes" th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">Cadastrar participantes</a>
+                </p>
+                <p class="bloco-texto" th:if="${acao == 'ORIENTACOES_PDF' or acao == 'CONFERIR_DEVOLUCAO'}">
+                    <a class="botao" data-proxima-acao="documentos" th:href="@{/solicitacoes/{id}/documentos(id=${solicitacao.id})}"
+                       th:text="${acao == 'CONFERIR_DEVOLUCAO'} ? 'Ver correção do PDF' : 'Ver orientações do PDF'">Ver orientações do PDF</a>
+                </p>
+                <p class="bloco-texto" th:if="${status == 'REJEITADA' and solicitacao.motivoRejeicao != null}">
+                    <strong>Motivo informado:</strong> <span th:text="${solicitacao.motivoRejeicao}">Motivo informado pela instituição.</span>
+                </p>
+                <th:block th:if="${status == 'CANCELADA'}">
+                    <p class="bloco-texto"><strong>Cancelamento institucional registrado.</strong>
+                        <span th:text="${solicitacao.motivoCancelamentoInstitucional}">Motivo informado pela instituição.</span></p>
+                    <th:block th:if="${remarcacao == null}">
+                        <p>Se quiser, solicite outro horário. A nova solicitação passa por todas as etapas de novo: participantes, PDF assinado, conferência, contribuição e aprovação.</p>
+                        <p><a class="botao" data-proxima-acao="remarcar" th:href="@{/solicitacoes/nova(origem=${solicitacao.id})}">Solicitar outro horário</a></p>
+                    </th:block>
+                    <p th:if="${remarcacao != null}">
+                        Outro horário já foi solicitado a partir desta reserva:
+                        <a th:href="@{/solicitacoes/{id}(id=${remarcacao.id})}"
+                           th:text="|ver a nova solicitação de ${#temporals.format(remarcacao.dataUtilizacao, 'dd/MM/yyyy')}, às ${#temporals.format(remarcacao.horarioInicio, 'HH:mm')}|">ver a nova solicitação</a>.
+                    </p>
+                </th:block>
+            </div>
+        </div>
+
         <!-- Etapas do processo: orientação visual derivada somente do status gravado.
              Não são estados do banco; a situação detalhada vem do SituacaoSolicitacaoService. -->
-        <section class="painel bloco" aria-labelledby="etapas-titulo">
-            <div class="painel__cabecalho">
-                <h2 id="etapas-titulo">Etapas do processo</h2>
-                <p class="campo__ajuda">Caminho até a decisão. O status da solicitação é o indicado no selo acima.</p>
-            </div>
+        <details class="painel bloco">
+            <summary class="painel__cabecalho">Etapas do processo</summary>
             <div class="painel__corpo">
                 <ol class="etapas">
                     <li class="etapa" th:classappend="${etapa == 0} ? ' etapa--atual' : ' etapa--concluida'"
@@ -97,51 +132,13 @@
                     </li>
                 </ol>
             </div>
-        </section>
-
-        <!-- Situação apresentada: texto calculado pelo SituacaoSolicitacaoService. -->
-        <div class="alerta bloco"
-             th:classappend="${status == 'APROVADA'} ? ' alerta--sucesso' : (${status == 'REJEITADA'} ? ' alerta--perigo' : (${status == 'CANCELADA'} ? ' alerta--neutro' : (${status == 'PENDENTE_ANALISE'} ? ' alerta--info' : ' alerta--aviso')))">
-            <svg th:replace="~{fragments/icones :: icone('info')}"></svg>
-            <div>
-                <p><strong th:text="${situacao.titulo}">Pendente de documentação</strong></p>
-                <p th:text="${situacao.explicacao}">A solicitação aguarda a próxima etapa institucional.</p>
-                <p class="bloco-texto" th:if="${status == 'REJEITADA' and solicitacao.motivoRejeicao != null}">
-                    <strong>Motivo informado:</strong> <span th:text="${solicitacao.motivoRejeicao}">Motivo informado pela instituição.</span>
-                </p>
-                <th:block th:if="${status == 'CANCELADA'}">
-                    <p class="bloco-texto"><strong>Cancelamento institucional registrado.</strong>
-                        <span th:text="${solicitacao.motivoCancelamentoInstitucional}">Motivo informado pela instituição.</span></p>
-                    <th:block th:if="${remarcacao == null}">
-                        <p>Se quiser, solicite outro horário. A nova solicitação passa por todas as etapas de novo: participantes, PDF assinado, conferência, contribuição e aprovação.</p>
-                        <p><a class="botao" th:href="@{/solicitacoes/nova(origem=${solicitacao.id})}">Solicitar outro horário</a></p>
-                    </th:block>
-                    <p th:if="${remarcacao != null}">
-                        Outro horário já foi solicitado a partir desta reserva:
-                        <a th:href="@{/solicitacoes/{id}(id=${remarcacao.id})}"
-                           th:text="|ver a nova solicitação de ${#temporals.format(remarcacao.dataUtilizacao, 'dd/MM/yyyy')}, às ${#temporals.format(remarcacao.horarioInicio, 'HH:mm')}|">ver a nova solicitação</a>.
-                    </p>
-                </th:block>
-            </div>
-        </div>
+        </details>
 
         <div class="grade-detalhe">
             <section class="painel" aria-labelledby="dados-titulo">
                 <div class="painel__cabecalho"><h2 id="dados-titulo">Dados da solicitação</h2></div>
                 <div class="painel__corpo">
                     <dl class="dados">
-                        <div>
-                            <dt>Data</dt>
-                            <dd th:text="${#temporals.format(solicitacao.dataUtilizacao, 'dd/MM/yyyy')}">19/10/2026</dd>
-                        </div>
-                        <div>
-                            <dt>Horário</dt>
-                            <dd th:text="|${#temporals.format(solicitacao.horarioInicio, 'HH:mm')} – ${#temporals.format(solicitacao.horarioFim, 'HH:mm')}|">08:00 – 09:00</dd>
-                        </div>
-                        <div>
-                            <dt>Status da solicitação</dt>
-                            <dd th:text="${situacao.titulo}">Pendente de documentação</dd>
-                        </div>
                         <div class="dados__largo">
                             <dt>Finalidade</dt>
                             <dd class="dados__texto" th:text="${solicitacao.finalidade}">Treino da turma</dd>
@@ -153,14 +150,11 @@
             <section class="painel" aria-labelledby="acoes-titulo">
                 <div class="painel__cabecalho"><h2 id="acoes-titulo">Participantes e documento</h2></div>
                 <div class="painel__corpo pilha pilha--compacta">
-                    <a class="acao-rapida" th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('usuarios')}"></svg></span>
-                        <span><strong>Revisar participantes</strong><span>Lista com no mínimo dez pessoas de qualquer categoria</span></span>
+                    <a th:if="${acao != 'PARTICIPANTES'}" th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">
+                        <span th:text="${status == 'PENDENTE_DOCUMENTACAO' and acao == 'ORIENTACOES_PDF'} ? 'Revisar participantes' : 'Ver participantes'">Ver participantes</span>
                     </a>
-                    <a class="acao-rapida" th:href="@{/solicitacoes/{id}/documentos(id=${solicitacao.id})}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('documento')}"></svg></span>
-                        <span><strong>Documentos enviados</strong><span>PDF assinado pelo gov.br</span></span>
-                    </a>
+                    <a th:if="${acao != 'ORIENTACOES_PDF' and acao != 'CONFERIR_DEVOLUCAO'}"
+                       th:href="@{/solicitacoes/{id}/documentos(id=${solicitacao.id})}">Documentos enviados</a>
                 </div>
                 <div class="painel__rodape">
                     <a class="botao botao--fantasma" th:href="@{/solicitacoes}">
