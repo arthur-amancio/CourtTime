@@ -51,7 +51,7 @@ start_app() {
   for ((i=0;i<60;i++)); do
     if ! kill -0 "$app" 2>/dev/null; then tail -60 "$tmp/app.log"; return 1; fi
     http_port=$(sed -nE 's/.*Tomcat started on port ([0-9]+).*/\1/p' "$tmp/app.log" | tail -1)
-    if [[ -n "$http_port" ]] && rg -q 'Started CourtTimeApplication' "$tmp/app.log" &&
+    if [[ -n "$http_port" ]] && grep -Fq 'Started CourtTimeApplication' "$tmp/app.log" &&
       curl -fsS --max-time 2 "http://127.0.0.1:$http_port/login" >/dev/null; then return; fi
     sleep 1
   done
