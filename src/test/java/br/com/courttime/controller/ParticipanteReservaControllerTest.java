@@ -316,6 +316,29 @@ class ParticipanteReservaControllerTest {
     }
 
     @Test
+    void duplicidadeMostraMotivoEPreservaDadosDigitados() throws Exception {
+        prepararAlunoEReserva();
+        when(participanteService.adicionar(
+                20L, aluno, "Beatriz Almeida", "RM-1234", CategoriaParticipante.ALUNO, null))
+                .thenThrow(new IllegalArgumentException(
+                        "Já existe um participante com este RM ou RG na solicitação"));
+
+        mockMvc.perform(post("/solicitacoes/20/participantes")
+                        .with(user(aluno.getEmail()).roles("ALUNO"))
+                        .with(csrf())
+                        .param("nomeCompleto", "Beatriz Almeida")
+                        .param("rmOuRg", "RM-1234")
+                        .param("categoria", "ALUNO"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(
+                        "Já existe um participante com este RM ou RG na solicitação")))
+                .andExpect(content().string(containsString("value=\"Beatriz Almeida\"")))
+                .andExpect(content().string(containsString("value=\"RM-1234\"")))
+                .andExpect(content().string(containsString("value=\"ALUNO\" selected=\"selected\"")))
+                .andExpect(content().string(not(containsString("Participante adicionado à solicitação."))));
+    }
+
+    @Test
     void mutacaoRecusadaPeloServicoMostraErroSemAlegarSucesso() throws Exception {
         prepararAlunoEReserva();
         when(participanteService.adicionar(

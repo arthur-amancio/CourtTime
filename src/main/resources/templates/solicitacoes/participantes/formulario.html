@@ -31,15 +31,17 @@
             </div>
         </header>
 
-        <div class="alerta alerta--perigo bloco" role="alert" th:if="${#fields.hasAnyErrors()}">
-            <svg th:replace="~{fragments/icones :: icone('x-circulo')}"></svg>
-            <div>
-                <p><strong>Revise os dados informados:</strong></p>
-                <ul>
-                    <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}">Erro de validação</li>
-                </ul>
+        <th:block th:object="${form}">
+            <div class="alerta alerta--perigo bloco" role="alert" th:if="${#fields.hasAnyErrors()}">
+                <svg th:replace="~{fragments/icones :: icone('x-circulo')}"></svg>
+                <div>
+                    <p><strong>Revise os dados informados:</strong></p>
+                    <ul>
+                        <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}">Erro de validação</li>
+                    </ul>
+                </div>
             </div>
-        </div>
+        </th:block>
 
         <form class="painel" th:action="${acaoFormulario}" method="post" th:object="${form}">
             <div class="painel__corpo">
