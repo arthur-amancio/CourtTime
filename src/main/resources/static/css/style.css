@@ -1244,3 +1244,40 @@ a.dia:hover { background: var(--cor-primaria-suave); border-color: var(--verde-2
     .portaria-agenda__reserva { grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); padding: var(--esp-4); }
     .portaria-agenda__reserva .botao { width: 100%; }
 }
+
+
+/* Dupla identidade CourtTime + ETEC: verde para a quadra e ações,
+   vinho como detalhe institucional. Mantém os estados semânticos próprios. */
+:root {
+    --verde-50: #eef6f1;
+    --verde-100: #dcece2;
+    --verde-200: #b7d8c3;
+    --verde-500: #2a7d52;
+    --verde-600: #17633f;
+    --verde-700: #114b31;
+    --verde-800: #0c3a26;
+    --verde-900: #082a1b;
+    --accent: #17633f;
+    --accent-dark: #114b31;
+    --accent-soft: #eaf3ed;
+    --page: #f4f6f4;
+    --surface: #ffffff;
+    --text: #262528;
+    --muted: #555158;
+    --border: #d7d3d5;
+    --etec-vinho: #7a1734;
+    --etec-vinho-escuro: #5f1028;
+    --etec-vinho-suave: #f6e9ee;
+    --cor-primaria: var(--accent);
+    --cor-primaria-escura: var(--accent-dark);
+    --cor-primaria-suave: var(--accent-soft);
+}
+/* O filete vinho identifica a instituição; navegação e ações ficam verdes. */
+.topo-app { border-bottom: 4px solid var(--etec-vinho); }
+.topo-app .marca__simbolo { background: var(--accent); color: #fff; }
+.topo-app__navegacao a[aria-current="page"] {
+    box-shadow: inset 0 -2px var(--accent);
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+}
+.pagina-login .login__institucional { border-top: 4px solid var(--etec-vinho); }
