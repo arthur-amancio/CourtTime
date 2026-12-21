@@ -219,8 +219,13 @@ class SolicitacaoReservaControllerTest {
     }
 
     @Test
-    void unavailablePeriodReturnsClearError() throws Exception {
+    void horarioOcupadoMantemDiaEFinalidadeEOfereceOutroHorario() throws Exception {
         prepararFormularioDisponivel();
+        HorarioDisponibilidade reservado = new HorarioDisponibilidade(INICIO, FIM, SituacaoHorario.RESERVADO);
+        HorarioDisponibilidade alternativa = new HorarioDisponibilidade(
+                FIM, FIM.plusHours(1), SituacaoHorario.DISPONIVEL);
+        when(calendarioDisponibilidadeService.consultar(quadra, DATA))
+                .thenReturn(new ConsultaDisponibilidade(DATA, true, List.of(reservado, alternativa)));
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
                 .thenReturn(Optional.of(aluno));
         when(reservaService.criarSolicitacao(any(), any(), any(), any(), any(), any()))
@@ -234,7 +239,12 @@ class SolicitacaoReservaControllerTest {
                         .param("finalidade", "Treino"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString(
-                        "O período selecionado não está disponível")));
+                        "O período selecionado não está disponível")))
+                .andExpect(content().string(containsString("value=\"" + DATA + "\"")))
+                .andExpect(content().string(containsString(">Treino</textarea>")))
+                .andExpect(content().string(containsString(">Reservado<")))
+                .andExpect(content().string(not(containsString("id=\"horarioInicio-0800\""))))
+                .andExpect(content().string(containsString("id=\"horarioInicio-0900\"")));
     }
 
     @Test
