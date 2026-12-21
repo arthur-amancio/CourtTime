@@ -10,7 +10,7 @@ for checkout in "$old" "$new"; do
 done
 
 umask 077
-tmp=$(mktemp -d /workspace/ct-compat.XXXXXX)
+tmp=$(mktemp -d "${RUNNER_TEMP:-/workspace}/ct-compat.XXXXXX")
 container=
 app=
 cleanup() {
