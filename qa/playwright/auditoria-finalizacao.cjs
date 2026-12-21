@@ -253,7 +253,7 @@ async function semRolagemHorizontal(page, rotulo, url) {
       alunoC.getByRole('button', { name: 'Salvar participante' }).click(),
     ]);
     let corpo = await alunoC.locator('body').innerText();
-    check(corpo.includes('11\nTotal'), 'participante da categoria Outro incluído', '10 alunos + 1 outro');
+    check(corpo.includes('11 participantes') && corpo.includes('10 na categoria Aluno · 1 na categoria Outro'), 'participante da categoria Outro incluído', '10 alunos + 1 outro');
     check(corpo.includes('(Pai ou mãe de aluno)'), 'R09: vínculo aparece na lista de participantes');
     await alunoC.getByRole('link', { name: 'Editar Aluno Auditoria 01' }).click();
     await alunoC.locator('#nomeCompleto').fill('Aluna Auditoria Editada');
@@ -269,7 +269,7 @@ async function semRolagemHorizontal(page, rotulo, url) {
       alunoC.getByRole('button', { name: 'Remover Responsável Auditoria Exemplo' }).click(),
     ]);
     corpo = await alunoC.locator('body').innerText();
-    check(!corpo.includes('Responsável Auditoria Exemplo') && corpo.includes('10\nTotal'), 'remoção de participante');
+    check(!corpo.includes('Responsável Auditoria Exemplo') && corpo.includes('10 participantes') && corpo.includes('10 na categoria Aluno · 0 na categoria Outro'), 'remoção de participante');
     await alunoD.goto(`${BASE}/inicio`);
     const intrusao = await postComCsrf(alunoD, `/solicitacoes/${ids.r1}/participantes`, { nomeCompleto: 'Intruso', rmOuRg: 'RM-X', categoria: 'ALUNO' });
     check(intrusao.status === 404, 'aluno não altera participantes de outra pessoa', `HTTP ${intrusao.status}`);
@@ -277,7 +277,7 @@ async function semRolagemHorizontal(page, rotulo, url) {
     // ---------------------------------------------------- formulário oficial
     await alunoC.goto(`${BASE}/solicitacoes/${ids.r1}/documentos`);
     corpo = await alunoC.locator('body').innerText();
-    check(corpo.includes('assine pelo gov.br e envie') && corpo.includes('não ficam gravados'), 'tela explica como gerar, assinar e enviar');
+    check(corpo.includes('gere o formulário e, após assiná-lo pelo gov.br, envie o PDF para conferência') && corpo.includes('não são armazenados separadamente no banco de dados'), 'tela explica como gerar, assinar e enviar');
     const cpf = '123.456.789-09';
     let pdf = await gerarFormulario(alunoC, ids.r1, { cpf, curso: 'Técnico em Informática para Internet' });
     const bytes = Buffer.from(pdf.base64, 'base64');
@@ -372,7 +372,7 @@ async function semRolagemHorizontal(page, rotulo, url) {
     corpo = await alunoC.locator('body').innerText();
     check(corpo.includes('Esta solicitação remarca a reserva de') && corpo.includes('Rascunho'), 'remarcação nasce como rascunho e vinculada', `#${ids.r3}`);
     await alunoC.goto(`${BASE}/solicitacoes/${ids.r3}/participantes`);
-    check((await alunoC.locator('body').innerText()).includes('0\nTotal'), 'sem a opção marcada, nenhum participante é copiado');
+    check((await alunoC.locator('body').innerText()).includes('0 de 10 participantes') && await alunoC.getByText('Nenhum participante', { exact: true }).isVisible(), 'sem a opção marcada, nenhum participante é copiado');
     await alunoC.goto(`${BASE}/solicitacoes/${ids.r3}/documentos`);
     check((await alunoC.locator('body').innerText()).includes('Nenhum PDF enviado'), 'remarcação não reaproveita o PDF');
     await admin.goto(`${BASE}/admin/solicitacoes/${ids.r1}`);
