@@ -7,6 +7,7 @@ import br.com.courttime.entity.PresencaParticipante;
 import br.com.courttime.entity.Usuario;
 import br.com.courttime.entity.VinculoParticipante;
 import br.com.courttime.repository.UsuarioRepository;
+import br.com.courttime.service.CalendarioDisponibilidadeService;
 import br.com.courttime.service.ConsultaSegurancaService;
 import br.com.courttime.service.DetalheReservaAutorizada;
 import br.com.courttime.service.ParticipanteConferencia;
@@ -33,6 +34,7 @@ import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.stringContainsInOrder;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -127,6 +129,60 @@ class SegurancaReservaControllerTest {
                 .andExpect(content().string(not(containsString("Contribuição"))))
                 .andExpect(content().string(not(containsString("Rejeição"))))
                 .andExpect(content().string(not(containsString("Registrar ocorrência"))));
+    }
+
+    @Test
+    void agendaPriorizaHojeEmOrdemDeHorarioComConferenciaPorReserva() throws Exception {
+        prepararSeguranca();
+        LocalDate hoje = LocalDate.now(CalendarioDisponibilidadeService.FUSO_HORARIO);
+        ReservaAutorizadaResumo primeira = new ReservaAutorizadaResumo(
+                21L, hoje, LocalTime.of(7, 0), LocalTime.of(8, 0), "Quadra A", "Primeiro aluno", 10);
+        ReservaAutorizadaResumo segunda = new ReservaAutorizadaResumo(
+                22L, hoje, LocalTime.of(14, 0), LocalTime.of(15, 0), "Quadra B", "Segundo aluno", 12);
+        ReservaAutorizadaResumo futura = new ReservaAutorizadaResumo(
+                23L, hoje.plusDays(1), LocalTime.of(6, 0), LocalTime.of(7, 0), "Quadra A", "Aluno futuro", 11);
+        when(consultaSegurancaService.listarAutorizadas(seguranca))
+                .thenReturn(List.of(primeira, segunda, futura));
+
+        mockMvc.perform(get("/seguranca/reservas")
+                        .with(user(seguranca.getEmail()).roles("SEGURANCA")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(stringContainsInOrder(
+                        "reservas-hoje-title", "2 reservas", "07:00 - 08:00",
+                        "Primeiro aluno", "/seguranca/reservas/21", "Conferir",
+                        "14:00 - 15:00", "Segundo aluno", "/seguranca/reservas/22", "Conferir",
+                        "Próximas datas", "06:00 - 07:00", "Aluno futuro",
+                        "/seguranca/reservas/23", "Conferir")))
+                .andExpect(content().string(containsString("Presença e liberação só podem ser registradas no dia da reserva.")))
+                .andExpect(content().string(not(containsString("Nenhuma reserva autorizada para hoje"))));
+    }
+
+    @Test
+    void agendaSemReservasHojeMantemProximasDatasAcessiveis() throws Exception {
+        prepararSeguranca();
+        when(consultaSegurancaService.listarAutorizadas(seguranca))
+                .thenReturn(List.of(resumo));
+
+        mockMvc.perform(get("/seguranca/reservas")
+                        .with(user(seguranca.getEmail()).roles("SEGURANCA")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(stringContainsInOrder(
+                        "0 reservas", "Nenhuma reserva autorizada para hoje",
+                        "Próximas datas", "/seguranca/reservas/20", "Conferir")));
+    }
+
+    @Test
+    void agendaVaziaTemMensagensParaHojeEFuturo() throws Exception {
+        prepararSeguranca();
+        when(consultaSegurancaService.listarAutorizadas(seguranca))
+                .thenReturn(List.of());
+
+        mockMvc.perform(get("/seguranca/reservas")
+                        .with(user(seguranca.getEmail()).roles("SEGURANCA")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Nenhuma reserva autorizada para hoje")))
+                .andExpect(content().string(containsString("Nenhuma reserva autorizada para próximas datas")))
+                .andExpect(content().string(not(containsString("portaria-agenda__reserva"))));
     }
 
     @Test

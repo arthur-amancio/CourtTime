@@ -22,53 +22,34 @@
         <header class="cabecalho-pagina">
             <div class="cabecalho-pagina__texto">
                 <h1>Reservas autorizadas</h1>
-                <p>Consulte as reservas liberadas para hoje e para as próximas datas.</p>
+                <p>Confira primeiro as reservas autorizadas para hoje.</p>
             </div>
         </header>
 
-        <section class="painel" aria-labelledby="reservas-title">
+        <section class="painel bloco-espaco" aria-labelledby="reservas-hoje-title">
             <div class="painel__cabecalho">
-                <h2 id="reservas-title">Hoje e próximas datas</h2>
-                <span class="badge badge--aprovada" th:unless="${#lists.isEmpty(reservas)}">
-                    <svg th:replace="~{fragments/icones :: icone('escudo')}"></svg>
-                    <span th:text="${#lists.size(reservas) == 1} ? '1 reserva' : |${#lists.size(reservas)} reservas|">2 reservas</span>
-                </span>
+                <h2 id="reservas-hoje-title">Hoje <span th:text="|· ${#temporals.format(hoje, 'dd/MM/yyyy')}|"></span></h2>
+                <span class="badge badge--aprovada" th:text="${#lists.size(reservasHoje) == 1} ? '1 reserva' : |${#lists.size(reservasHoje)} reservas|">2 reservas</span>
             </div>
-            <div class="vazio" th:if="${#lists.isEmpty(reservas)}">
-                <span class="vazio__icone"><svg th:replace="~{fragments/icones :: icone('escudo')}"></svg></span>
-                <strong>Nenhuma reserva para conferir</strong>
-                <p>Não há reservas autorizadas para hoje ou para as próximas datas.</p>
+            <div class="vazio" th:if="${#lists.isEmpty(reservasHoje)}">
+                <strong>Nenhuma reserva autorizada para hoje</strong>
             </div>
-            <div class="tabela-wrapper" th:unless="${#lists.isEmpty(reservas)}">
-                <table class="tabela tabela--cartoes">
-                    <caption class="visually-hidden">Reservas autorizadas disponíveis para conferência</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Data e horário</th>
-                            <th scope="col">Quadra</th>
-                            <th scope="col">Solicitante</th>
-                            <th scope="col">Participantes</th>
-                            <th scope="col"><span class="visually-hidden">Ação</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="reserva : ${reservas}">
-                            <th scope="row" data-label="Data e horário">
-                                <span th:text="${#temporals.format(reserva.dataUtilizacao, 'dd/MM/yyyy')}">19/10/2026</span>
-                                <span class="tabela__secundario" th:text="|${#temporals.format(reserva.horarioInicio, 'HH:mm')} – ${#temporals.format(reserva.horarioFim, 'HH:mm')}|">08:00 – 09:00</span>
-                            </th>
-                            <td data-label="Quadra" th:text="${reserva.quadra}">Quadra Poliesportiva</td>
-                            <td data-label="Solicitante" th:text="${reserva.solicitante}">Ana Souza</td>
-                            <td data-label="Participantes" th:text="${reserva.quantidadeParticipantes}">10</td>
-                            <td class="acoes-celula">
-                                <div class="acoes-tabela">
-                                    <a class="botao botao--sm" th:href="@{/seguranca/reservas/{id}(id=${reserva.id})}">Conferir<span class="visually-hidden" th:text="| a reserva de ${#temporals.format(reserva.dataUtilizacao, 'dd/MM/yyyy')}, ${#temporals.format(reserva.horarioInicio, 'HH:mm')}|"></span></a>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <th:block th:unless="${#lists.isEmpty(reservasHoje)}">
+                <ol th:replace="~{seguranca/reservas/agenda :: lista(${reservasHoje}, true)}"></ol>
+            </th:block>
+        </section>
+
+        <section class="painel" aria-labelledby="reservas-futuras-title">
+            <div class="painel__cabecalho">
+                <h2 id="reservas-futuras-title">Próximas datas</h2>
+                <p class="campo__ajuda">Presença e liberação só podem ser registradas no dia da reserva.</p>
             </div>
+            <div class="vazio" th:if="${#lists.isEmpty(reservasFuturas)}">
+                <strong>Nenhuma reserva autorizada para próximas datas</strong>
+            </div>
+            <th:block th:unless="${#lists.isEmpty(reservasFuturas)}">
+                <ol th:replace="~{seguranca/reservas/agenda :: lista(${reservasFuturas}, false)}"></ol>
+            </th:block>
         </section>
     </main>
 
