@@ -109,6 +109,9 @@ class SecretariaDocumentoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Cache-Control", containsString("no-store")))
                 .andExpect(content().string(containsString("Ana Aluna")))
+                .andExpect(content().string(containsString("para conferir o PDF")))
+                .andExpect(content().string(containsString("uma etapa separada, feita pela Administração")))
+                .andExpect(content().string(containsString("href=\"/secretaria/documentos/30\"")))
                 .andExpect(content().string(containsString(
                         "Documentos aguardando conferência")))
                 .andExpect(content().string(containsString(
