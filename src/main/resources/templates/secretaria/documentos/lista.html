@@ -67,7 +67,7 @@
                                     <span class="tabela__secundario" th:text="|Solicitação #${documento.reserva.id}|">Solicitação #20</span>
                                 </th>
                                 <td data-label="Versão" th:text="|v${documento.versao}|">v1</td>
-                                <td data-label="Enviado em" th:text="${#temporals.format(documento.enviadoEm, 'dd/MM/yyyy HH:mm')}">18/10/2026 10:00</td>
+                                <td data-label="Enviado em" th:text="${#temporals.format(documento.enviadoEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}">18/10/2026 10:00</td>
                                 <td class="acoes-celula">
                                     <div class="acoes-tabela">
                                         <a class="botao botao--sm" th:href="@{/secretaria/documentos/{id}(id=${documento.id})}">Conferir<span class="visually-hidden" th:text="| o documento da solicitação #${documento.reserva.id}|"></span></a>
@@ -114,7 +114,7 @@
                                     <span class="campo__ajuda" th:if="${conferencia.assinaturaGovBrConferida == true}">assinatura gov.br conferida pela secretaria</span>
                                 </td>
                                 <td data-label="Responsável" th:text="${conferencia.conferidoPor.nome}">Secretaria</td>
-                                <td data-label="Data" th:text="${#temporals.format(conferencia.conferidoEm, 'dd/MM/yyyy HH:mm')}">18/10/2026 11:00</td>
+                                <td data-label="Data" th:text="${#temporals.format(conferencia.conferidoEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}">18/10/2026 11:00</td>
                                 <td class="acoes-celula">
                                     <div class="acoes-tabela">
                                         <a class="botao botao--secundario botao--sm" th:href="@{/secretaria/documentos/{id}(id=${conferencia.documento.id})}">Consultar<span class="visually-hidden" th:text="| a conferência da solicitação #${conferencia.documento.reserva.id}, versão ${conferencia.documento.versao}|"></span></a>

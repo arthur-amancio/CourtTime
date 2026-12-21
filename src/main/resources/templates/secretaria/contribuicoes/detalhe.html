@@ -63,7 +63,7 @@
                             <div><dt>Valor recebido</dt><dd th:text="|R$ ${#numbers.formatDecimal(contribuicao.valor, 1, 'POINT', 2, 'COMMA')}|">R$ 22,00</dd></div>
                             <div><dt>Documento conferido</dt><dd th:text="|Versão ${contribuicao.conferenciaDocumento.documento.versao}|">Versão 1</dd></div>
                             <div><dt>Responsável pelo registro</dt><dd th:text="${contribuicao.registradaPor.nome}">Secretaria</dd></div>
-                            <div><dt>Registrado em</dt><dd th:text="${#temporals.format(contribuicao.registradaEm, 'dd/MM/yyyy HH:mm')}">18/10/2026 10:00</dd></div>
+                            <div><dt>Registrado em</dt><dd th:text="${#temporals.format(contribuicao.registradaEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}">18/10/2026 10:00</dd></div>
                             <div class="dados__largo"><dt>Observações atuais</dt><dd class="dados__texto" th:text="${#strings.isEmpty(contribuicao.observacoes) ? 'Sem observações.' : contribuicao.observacoes}">Sem observações.</dd></div>
                         </dl>
                     </div>
@@ -90,7 +90,7 @@
                             </thead>
                             <tbody>
                                 <tr th:each="ajuste : ${detalhe.ajustes}">
-                                    <th scope="row" data-label="Data" th:text="${#temporals.format(ajuste.ajustadaEm, 'dd/MM/yyyy HH:mm')}">18/10/2026 11:00</th>
+                                    <th scope="row" data-label="Data" th:text="${#temporals.format(ajuste.ajustadaEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}">18/10/2026 11:00</th>
                                     <td data-label="Responsável" th:text="${ajuste.ajustadaPor.nome}">Secretaria</td>
                                     <td data-label="Alteração" th:text="|R$ ${#numbers.formatDecimal(ajuste.valorAnterior, 1, 'POINT', 2, 'COMMA')} → R$ ${#numbers.formatDecimal(ajuste.valorNovo, 1, 'POINT', 2, 'COMMA')}|">R$ 20,00 → R$ 22,00</td>
                                     <td data-label="Observações" class="celula-quebra">

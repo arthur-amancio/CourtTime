@@ -8,6 +8,7 @@ import br.com.courttime.entity.VinculoParticipante;
 import br.com.courttime.security.UsuarioAtual;
 import br.com.courttime.service.ParticipanteReservaService;
 import br.com.courttime.service.ReservaService;
+import br.com.courttime.service.ResumoParticipantes;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -45,7 +46,11 @@ public class ParticipanteReservaController {
         Reserva reserva = reservaService.obterSolicitacaoDoUsuario(reservaId, usuario);
         model.addAttribute("solicitacao", reserva);
         model.addAttribute("participantes", participanteService.listar(reservaId, usuario));
-        model.addAttribute("resumo", participanteService.resumir(reservaId, usuario));
+        ResumoParticipantes resumo = participanteService.resumir(reservaId, usuario);
+        int minimo = ParticipanteReservaService.MINIMO_DE_PARTICIPANTES;
+        model.addAttribute("resumo", resumo);
+        model.addAttribute("minimo", minimo);
+        model.addAttribute("faltam", Math.max(0, minimo - resumo.total()));
         model.addAttribute(
                 "edicaoPermitida",
                 participanteService.podeAlterar(reservaId, usuario));
