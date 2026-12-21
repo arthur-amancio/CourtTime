@@ -1,0 +1,39 @@
+name: Continuidade do banco entre banca e candidata
+on:
+  push:
+    branches: [codex/banca-candidata-restore]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: c7e6c51b68d4f04781bf9daacb213ce1a9392f0e
+          path: banca
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: af8de3c17addca8b39aa1cf212c22fcfe1b2825b
+          path: candidata
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar somente os dois JARs
+        run: |
+          for checkout in banca candidata; do
+            (cd "$checkout" && bash mvnw -B -Dmaven.test.skip=true package)
+          done
+      - name: Ensaiar a restauração no PostgreSQL descartável
+        run: |
+          bash -n scripts/qa/verify-banca-candidata.sh
+          docker pull postgres:16-alpine
+          time bash scripts/qa/verify-banca-candidata.sh banca candidata
