@@ -24,7 +24,7 @@
                 <h1>Minhas solicitações</h1>
                 <p>Acompanhe somente as solicitações registradas por você.</p>
             </div>
-            <div class="cabecalho-pagina__acoes">
+            <div class="cabecalho-pagina__acoes" th:unless="${#lists.isEmpty(solicitacoes)}">
                 <a class="botao" th:href="@{/solicitacoes/nova}">
                     <svg th:replace="~{fragments/icones :: icone('mais')}"></svg><span>Nova solicitação</span>
                 </a>
