@@ -41,6 +41,7 @@ import java.util.Optional;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -111,6 +112,9 @@ class AdminSolicitacaoControllerTest {
         mockMvc.perform(get("/admin/solicitacoes")
                         .with(user("usuario@escola.test").roles(perfil)))
                 .andExpect(status().isForbidden());
+        mockMvc.perform(get("/admin/solicitacoes/historico")
+                        .with(user("usuario@escola.test").roles(perfil)))
+                .andExpect(status().isForbidden());
         mockMvc.perform(post("/admin/solicitacoes/20/aprovar")
                         .with(user("usuario@escola.test").roles(perfil))
                         .with(csrf()))
@@ -132,7 +136,12 @@ class AdminSolicitacaoControllerTest {
                 .andExpect(content().string(containsString("Análise de solicitações")))
                 .andExpect(content().string(containsString("Ana Aluna")))
                 .andExpect(content().string(containsString("Treino da turma")))
-                .andExpect(content().string(containsString("Reservas autorizadas")));
+                .andExpect(content().string(containsString("Reservas autorizadas")))
+                .andExpect(content().string(containsString("href=\"/admin/solicitacoes/historico\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        containsString("Rejeitadas e canceladas"))));
+
+        verify(analiseService, never()).listarEncerradas(administrador);
 
         mockMvc.perform(get("/admin/solicitacoes/20")
                         .with(user(administrador.getEmail()).roles("ADMINISTRADOR")))
@@ -258,7 +267,7 @@ class AdminSolicitacaoControllerTest {
     }
 
     @Test
-    void filaMostraRejeitadasECanceladasParaConsulta() throws Exception {
+    void verHistoricoMostraRejeitadasECanceladasParaConsulta() throws Exception {
         prepararAdministrador();
         Reserva rejeitada = novaReservaAutorizada();
         rejeitada.setId(22L);
@@ -269,12 +278,15 @@ class AdminSolicitacaoControllerTest {
         when(analiseService.listarEncerradas(administrador))
                 .thenReturn(List.of(rejeitada, cancelada));
 
-        mockMvc.perform(get("/admin/solicitacoes")
+        mockMvc.perform(get("/admin/solicitacoes/historico")
                         .with(user(administrador.getEmail()).roles("ADMINISTRADOR")))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Histórico de solicitações")))
                 .andExpect(content().string(containsString("Rejeitadas e canceladas")))
                 .andExpect(content().string(containsString("href=\"/admin/solicitacoes/22\"")))
                 .andExpect(content().string(containsString("href=\"/admin/solicitacoes/23\"")));
+
+        verify(analiseService).listarEncerradas(administrador);
     }
 
     @Test

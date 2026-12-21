@@ -448,6 +448,13 @@ async function semRolagemHorizontal(page, rotulo, url) {
     check(corpo.includes('Motivo fictício de rejeição da auditoria.'), 'detalhe administrativo mostra o motivo da rejeição');
     await admin.goto(`${BASE}/admin/solicitacoes`);
     corpo = await admin.locator('body').innerText();
+    check(corpo.includes('Ver histórico'), 'fila administrativa oferece acesso ao histórico');
+    await Promise.all([
+      admin.waitForURL(url => url.pathname === '/admin/solicitacoes/historico'),
+      admin.getByRole('link', { name: 'Ver histórico' }).click(),
+    ]);
+    corpo = await admin.locator('body').innerText();
+    check(corpo.includes('Rejeitadas e canceladas'), 'histórico administrativo abre a seção de decisões encerradas');
     const linksDecididas = await admin.locator('a[href^="/admin/solicitacoes/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
     check(linksDecididas.includes(`/admin/solicitacoes/${ids.r5}`) && linksDecididas.includes(`/admin/solicitacoes/${ids.r1}`), 'administração encontra rejeitadas e canceladas', JSON.stringify(linksDecididas.slice(0, 8)));
     await semRolagemHorizontal(admin, 'admin-solicitacoes', `${BASE}/admin/solicitacoes`);
