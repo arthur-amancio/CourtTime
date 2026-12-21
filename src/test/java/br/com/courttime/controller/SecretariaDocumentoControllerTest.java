@@ -114,6 +114,8 @@ class SecretariaDocumentoControllerTest {
                 .andExpect(content().string(containsString(
                         "Histórico de conferências documentais")))
                 .andExpect(content().string(containsString("Devolvido para correção")))
+                .andExpect(content().string(containsString("18/10/2026 07:00")))
+                .andExpect(content().string(containsString("18/10/2026 08:00")))
                 .andExpect(content().string(containsString("Secretaria da escola")));
     }
 
@@ -129,6 +131,7 @@ class SecretariaDocumentoControllerTest {
                         .with(user(secretaria.getEmail()).roles("SECRETARIA")))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Conferir documento")))
+                .andExpect(content().string(containsString("Enviado em 18/10/2026 07:00")))
                 .andExpect(content().string(containsString("não altera o PDF original")))
                 .andExpect(content().string(containsString(
                         "não aprova a utilização da quadra")))

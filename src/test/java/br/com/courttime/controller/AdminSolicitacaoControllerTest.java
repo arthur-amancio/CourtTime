@@ -290,6 +290,8 @@ class AdminSolicitacaoControllerTest {
                         .with(user(administrador.getEmail()).roles("ADMINISTRADOR")))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Decisão registrada")))
+                .andExpect(content().string(containsString("19/10/2026 10:00")))
+                .andExpect(content().string(containsString("08:00 – 09:00")))
                 .andExpect(content().string(containsString("Período reservado para evento da escola")))
                 .andExpect(content().string(containsString("Administrador")))
                 .andExpect(content().string(org.hamcrest.Matchers.not(
