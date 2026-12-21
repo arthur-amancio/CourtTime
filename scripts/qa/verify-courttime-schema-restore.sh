@@ -22,7 +22,8 @@ trap cleanup EXIT
 # The workflow creates this database first and initializes its schema via JPA.
 test "$(psql -X -d "$SRC" -Atc 'select current_database()')" = "$SRC"
 psql -X -v ON_ERROR_STOP=1 -d "$SRC" -c \
-  "insert into quadras (nome, descricao, ativa) values ('Quadra fictícia de ensaio', 'Amostra sintética CI; sem vínculo institucional real', true);"
+  "update quadras set nome='Quadra fictícia de ensaio', descricao='Amostra sintética CI; sem vínculo institucional real' where id=(select min(id) from quadras);"
+test "$(psql -X -d "$SRC" -Atc "select count(*) from quadras where nome='Quadra fictícia de ensaio'")" = 1
 
 # Reuse the repository's synthetic demo seed. The placeholder is replaced only
 # in a private temporary copy because popular-demo.sql guards its demo password.

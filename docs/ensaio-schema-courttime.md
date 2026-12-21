@@ -2,9 +2,10 @@
 
 O workflow `Amostra de restauração do schema CourtTime` cria um PostgreSQL 16
 efêmero no runner GitHub Actions. Inicia o CourtTime com
-`spring.jpa.hibernate.ddl-auto=create` em `courttime_demo`, insere uma quadra
-marcada como fictícia e reutiliza `scripts/popular-demo.sql` para semear dados
-sintéticos. Depois faz `pg_dump` e restaura em `courttime_restore_demo`.
+`spring.jpa.hibernate.ddl-auto=create` em `courttime_demo`, marca a quadra
+inicializada pela aplicação como fictícia e reutiliza
+`scripts/popular-demo.sql` para semear dados sintéticos. Depois faz `pg_dump` e
+restaura em `courttime_restore_demo`.
 
 O verificador confirma os nomes dos dois bancos e compara, antes/depois, uma
 reserva `[DEMO]` que tenha dez participantes com `RM-DEMO-`. A comparação cobre
