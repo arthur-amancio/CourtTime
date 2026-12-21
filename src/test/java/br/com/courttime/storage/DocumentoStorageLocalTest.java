@@ -30,6 +30,20 @@ class DocumentoStorageLocalTest {
     }
 
     @Test
+    void recuperaPdfSinteticoEmOutroDiretorioPreservandoOsBytes() throws Exception {
+        Path diretorioOrigem = Files.createDirectory(diretorio.resolve("backup-origem"));
+        Path diretorioDestino = Files.createDirectory(diretorio.resolve("restauracao-destino"));
+        DocumentoStorageLocal origem = new DocumentoStorageLocal(diretorioOrigem.toString());
+        byte[] conteudo = "%PDF-1.7\nfixture sintética de recuperação\n%%EOF\n".getBytes();
+
+        origem.armazenar(CHAVE, conteudo);
+        Files.copy(diretorioOrigem.resolve(CHAVE), diretorioDestino.resolve(CHAVE));
+
+        DocumentoStorageLocal restaurado = new DocumentoStorageLocal(diretorioDestino.toString());
+        assertArrayEquals(conteudo, restaurado.carregar(CHAVE).getInputStream().readAllBytes());
+    }
+
+    @Test
     void recusaTraversalChaveArbitrariaESobrescrita() {
         DocumentoStorageLocal storage = new DocumentoStorageLocal(diretorio.toString());
         byte[] conteudo = "%PDF-1.7".getBytes();
