@@ -28,7 +28,7 @@ psql -X -v ON_ERROR_STOP=1 -d "$SRC" -c \
 # in a private temporary copy because popular-demo.sql guards its demo password.
 test "$(grep -Fc "SET LOCAL courttime.demo_password = 'TROQUE_A_SENHA_DEMO_AQUI';" scripts/popular-demo.sql)" = 1
 test "$(grep -Fc "current_database() <> 'courttime_demo'" scripts/popular-demo.sql)" = 1
-sed "s/TROQUE_A_SENHA_DEMO_AQUI/senha-sintetica-ci-apenas/" \
+sed "s/SET LOCAL courttime.demo_password = 'TROQUE_A_SENHA_DEMO_AQUI';/SET LOCAL courttime.demo_password = 'senha-sintetica-ci-apenas';/" \
   scripts/popular-demo.sql > "$SEED_FILE"
 psql -X -v ON_ERROR_STOP=1 -d "$SRC" -f "$SEED_FILE" >/dev/null
 
