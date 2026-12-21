@@ -199,6 +199,8 @@ class AdminUsuarioControllerTest {
                         .param("senha", "segredo-privado")
                         .param("confirmacaoSenha", "senha-diferente"))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("value=\"SEGURANCA\"")))
+                .andExpect(content().string(containsString(">Vigilante</option>")))
                 .andExpect(content().string(containsString("A confirmação deve ser igual")))
                 .andExpect(content().string(not(containsString("segredo-privado"))))
                 .andExpect(content().string(containsString("role=\"alert\"")))

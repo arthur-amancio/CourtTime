@@ -4,7 +4,7 @@ public enum Perfil {
     ALUNO("Aluno"),
     ADMINISTRADOR("Administrador"),
     SECRETARIA("Secretaria"),
-    SEGURANCA("Segurança");
+    SEGURANCA("Vigilante");
 
     private final String descricao;
 
