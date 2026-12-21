@@ -138,7 +138,7 @@
                                     <span th:text="${repasse.reserva.solicitante.nome}">Ana Souza</span>
                                     <span class="tabela__secundario" th:text="|Solicitação #${repasse.reserva.id}|">Solicitação #20</span>
                                 </th>
-                                <td data-label="Recebido por" th:text="|${repasse.registradoPor.nome}, ${#temporals.format(repasse.registradoEm, 'dd/MM/yyyy HH:mm')}|">Segurança, 22/10/2026 08:00</td>
+                                <td data-label="Recebido por" th:text="|${repasse.registradoPor.nome}, ${#temporals.format(repasse.registradoEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}|">Segurança, 22/10/2026 08:00</td>
                                 <td data-label="Valor" th:text="|R$ ${#numbers.formatDecimal(repasse.valor, 1, 'POINT', 2, 'COMMA')}|">R$ 4,00</td>
                                 <td class="acoes-celula">
                                     <form method="post" class="acoes-tabela"
@@ -178,7 +178,7 @@
                                 <th scope="row" data-label="Solicitação" th:text="|#${contribuicao.reserva.id}|">#20</th>
                                 <td data-label="Valor atual" th:text="|R$ ${#numbers.formatDecimal(contribuicao.valor, 1, 'POINT', 2, 'COMMA')}|">R$ 20,00</td>
                                 <td data-label="Registrado por" th:text="${contribuicao.registradaPor.nome}">Secretaria</td>
-                                <td data-label="Data" th:text="${#temporals.format(contribuicao.registradaEm, 'dd/MM/yyyy HH:mm')}">18/10/2026 10:00</td>
+                                <td data-label="Data" th:text="${#temporals.format(contribuicao.registradaEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}">18/10/2026 10:00</td>
                                 <td class="acoes-celula">
                                     <div class="acoes-tabela">
                                         <a class="botao botao--secundario botao--sm" th:href="@{/secretaria/contribuicoes/solicitacoes/{id}(id=${contribuicao.reserva.id})}">Consultar<span class="visually-hidden" th:text="| a contribuição da solicitação #${contribuicao.reserva.id}|"></span></a>

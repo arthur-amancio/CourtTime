@@ -54,7 +54,7 @@
                             <span class="arquivo-pdf__icone" aria-hidden="true">PDF</span>
                             <div class="arquivo-pdf__dados">
                                 <strong class="celula-quebra" th:text="|v${documento.versao} — ${documento.nomeOriginal}|">v1 — termo.pdf</strong>
-                                <span th:text="|Enviado em ${#temporals.format(documento.enviadoEm, 'dd/MM/yyyy HH:mm')}|">Enviado em 18/10/2026 10:00</span>
+                                <span th:text="|Enviado em ${#temporals.format(documento.enviadoEm, 'dd/MM/yyyy HH:mm', 'America/Sao_Paulo')}|">Enviado em 18/10/2026 10:00</span>
                             </div>
                             <a class="botao botao--secundario botao--sm"
                                th:href="@{/secretaria/documentos/{id}/baixar(id=${documento.id})}">
