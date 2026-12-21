@@ -47,12 +47,31 @@ jobs:
           SPRING_JPA_HIBERNATE_DDL_AUTO: create
           COURTTIME_DOCUMENT_STORAGE: local
           COURTTIME_DOCUMENT_STORAGE_PATH: /tmp/courttime-schema-restore-documents
+          SERVER_ADDRESS: 127.0.0.1
+          SERVER_PORT: '18083'
         run: |
           set -euo pipefail
           docker run --rm --network host -e PGPASSWORD=rehearsal-only postgres:16-alpine \
             createdb --host=127.0.0.1 --port=5433 --username=rehearsal courttime_demo
-          java -jar target/courttime-0.0.1-SNAPSHOT.jar \
-            --spring.main.web-application-type=none
+          java -jar target/courttime-0.0.1-SNAPSHOT.jar > "$RUNNER_TEMP/schema-app.log" 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for i in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:18083/login >/dev/null; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            tail -100 "$RUNNER_TEMP/schema-app.log"
+            exit 1
+          fi
+          kill "$app_pid"
+          wait "$app_pid" 2>/dev/null || true
+          trap - EXIT
       - name: Validar sintaxe do verificador
         run: bash -n scripts/qa/verify-courttime-schema-restore.sh
       - name: Restaurar uma reserva da fixture sintética do repo
