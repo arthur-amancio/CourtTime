@@ -48,35 +48,20 @@
         </header>
 
         <div class="pilha">
-            <section aria-labelledby="resumo-title">
-                <h2 id="resumo-title" class="titulo-secao">Resumo da lista</h2>
-                <div class="indicadores">
-                    <div class="indicador">
-                        <strong class="indicador__valor" th:text="${resumo.quantidadeAlunos}">0</strong>
-                        <span class="indicador__rotulo">Alunos</span>
-                    </div>
-                    <div class="indicador">
-                        <strong class="indicador__valor" th:text="${resumo.quantidadeOutros}">0</strong>
-                        <span class="indicador__rotulo">Demais participantes</span>
-                    </div>
-                    <div class="indicador">
-                        <strong class="indicador__valor" th:text="${resumo.total}">0</strong>
-                        <span class="indicador__rotulo">Total</span>
-                    </div>
+            <section class="painel" aria-labelledby="resumo-title">
+                <div class="painel__cabecalho">
+                    <h2 id="resumo-title"
+                        th:text="${resumo.minimoDeParticipantesAtendido} ? |${resumo.total} participantes| : |${resumo.total} de ${minimo} participantes|">7 de 10 participantes</h2>
+                </div>
+                <div class="painel__corpo pilha pilha--compacta">
+                    <p th:if="${resumo.minimoDeParticipantesAtendido}"><strong>Mínimo de participantes atendido.</strong></p>
+                    <p th:if="${not resumo.minimoDeParticipantesAtendido and edicaoPermitida}"
+                       th:text="${faltam == 1} ? 'Falta 1 participante para avançar para a documentação.' : |Faltam ${faltam} participantes para avançar para a documentação.|">Faltam 3 participantes para avançar para a documentação.</p>
+                    <p th:if="${not resumo.minimoDeParticipantesAtendido and not edicaoPermitida}">O mínimo para avançar para a documentação não foi atingido nesta lista.</p>
+                    <p class="campo__ajuda"
+                       th:text="|${resumo.quantidadeAlunos} na categoria Aluno · ${resumo.quantidadeOutros} na categoria Outro. As duas contam para o mínimo.|">5 na categoria Aluno · 2 na categoria Outro. As duas contam para o mínimo.</p>
                 </div>
             </section>
-
-            <div class="alerta alerta--sucesso" th:if="${resumo.minimoDeParticipantesAtendido}">
-                <svg th:replace="~{fragments/icones :: icone('check-circulo')}"></svg>
-                <div>
-                    <p><strong>Mínimo de participantes atendido</strong></p>
-                    <p>A lista possui ao menos dez participantes, contando as categorias Aluno e Outro.</p>
-                </div>
-            </div>
-            <div class="alerta alerta--aviso" th:unless="${resumo.minimoDeParticipantesAtendido}">
-                <svg th:replace="~{fragments/icones :: icone('alerta')}"></svg>
-                <p>A lista ainda precisa atingir o mínimo exigido de dez participantes, de qualquer categoria, antes da etapa documental.</p>
-            </div>
 
             <section class="painel" aria-labelledby="lista-title">
                 <div class="painel__cabecalho">

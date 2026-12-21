@@ -125,6 +125,9 @@ class ParticipanteReservaControllerTest {
                 .andExpect(content().string(containsString("Beatriz Almeida")))
                 .andExpect(content().string(containsString("RM-1234")))
                 .andExpect(content().string(containsString("Demais participantes")))
+                .andExpect(content().string(containsString("12 participantes")))
+                .andExpect(content().string(containsString("2 na categoria Outro")))
+                .andExpect(content().string(not(containsString("12 de 10 participantes"))))
                 .andExpect(content().string(containsString("Mínimo de participantes atendido")))
                 .andExpect(content().string(containsString("Não há limite máximo de participantes")));
     }
@@ -273,6 +276,21 @@ class ParticipanteReservaControllerTest {
                 .andExpect(redirectedUrl("/solicitacoes/20/participantes"));
 
         verify(participanteService).remover(20L, 30L, aluno);
+    }
+
+    @Test
+    void listaMostraQuantoFaltaSemMudarOMinimoInstitucional() throws Exception {
+        prepararAlunoEReserva();
+        when(participanteService.podeAlterar(20L, aluno)).thenReturn(true);
+        when(participanteService.listar(20L, aluno)).thenReturn(List.of(participante));
+        when(participanteService.resumir(20L, aluno))
+                .thenReturn(new ResumoParticipantes(5, 2, 7, false));
+
+        mockMvc.perform(get("/solicitacoes/20/participantes").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("7 de 10 participantes")))
+                .andExpect(content().string(containsString("Faltam 3 participantes para avançar")))
+                .andExpect(content().string(containsString("5 na categoria Aluno · 2 na categoria Outro")));
     }
 
     @Test
