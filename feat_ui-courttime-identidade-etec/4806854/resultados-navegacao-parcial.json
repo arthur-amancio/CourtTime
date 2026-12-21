@@ -1,0 +1,27 @@
+{
+  "suite": "Contratos de navegacao dos quatro perfis",
+  "sha": "48068549ba8b208b462c2a46e9d928db11a96c0d",
+  "contagem": {
+    "pass": 1,
+    "fail": 2,
+    "pending": 0
+  },
+  "resultados": [
+    {
+      "status": "PASS",
+      "nome": "ALUNO: navegacao /quadra",
+      "detalhe": "link /Acessar|Quadra|Calend/i"
+    },
+    {
+      "status": "FAIL",
+      "nome": "ALUNO: navegacao /solicitacoes/nova",
+      "detalhe": "link /Solicitar|Nova/i"
+    },
+    {
+      "status": "FAIL",
+      "nome": "Execucao interrompida",
+      "detalhe": "ALUNO: navegacao /solicitacoes/nova: link /Solicitar|Nova/i"
+    }
+  ],
+  "erro": "Error: ALUNO: navegacao /solicitacoes/nova: link /Solicitar|Nova/i\n    at Relatorio.verificar (/home/runner/work/CourtTime/CourtTime/qa/playwright/suporte/relatorio.cjs:20:13)\n    at verificarLink (/home/runner/work/CourtTime/CourtTime/qa/playwright/navegacao-quatro-perfis.cjs:24:13)\n    at async /home/runner/work/CourtTime/CourtTime/qa/playwright/navegacao-quatro-perfis.cjs:73:5"
+}
