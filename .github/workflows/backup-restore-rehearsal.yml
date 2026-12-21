@@ -36,11 +36,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Instalar cliente PostgreSQL
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq postgresql-client
       - name: Validar sintaxe do verificador
         run: bash -n scripts/qa/verify-backup-restore.sh
       - name: Executar backup e restauração da fixture fictícia
-        run: bash scripts/qa/verify-backup-restore.sh
+        run: >-
+          docker run --rm --network host
+          --mount type=bind,src="$GITHUB_WORKSPACE",dst=/work,readonly
+          --mount type=bind,src="$RUNNER_TEMP",dst=/tmp/runner-temp
+          --workdir /work
+          -e PGHOST=127.0.0.1 -e PGPORT=5433
+          -e PGUSER=rehearsal -e PGPASSWORD=rehearsal-only
+          -e RUNNER_TEMP=/tmp/runner-temp
+          postgres:16-alpine bash scripts/qa/verify-backup-restore.sh
