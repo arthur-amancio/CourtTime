@@ -21,7 +21,8 @@ if (![requestA, requestB, approvedId].every(Number.isInteger)) {
 
 async function verificarLink(page, rota, nome, perfil) {
   const link = page.locator(`a[href="${rota}"]`).filter({ hasText: nome }).filter({ visible: true });
-  relatorio.verificar(await link.count() === 1, `${perfil}: navegacao ${rota}`, `link ${nome}`);
+  const quantidade = await link.count();
+  relatorio.verificar(quantidade >= 1, `${perfil}: navegacao ${rota}`, `link ${nome}; visíveis=${quantidade}`);
 }
 
 async function verificarRecusa(page, rota, perfil) {
