@@ -342,6 +342,15 @@ class SolicitacaoReservaControllerTest {
                 .andExpect(content().string(containsString("21/10/2030 · 08:00 – 09:00")))
                 .andExpect(content().string(containsString("Ver orientações do PDF")))
                 .andExpect(content().string(containsString("/solicitacoes/30/documentos")))
+                .andExpect(result -> {
+                    String bloco = blocoParticipantesEDocumentos(
+                            result.getResponse().getContentAsString());
+                    assertTrue(bloco.contains("Participantes e documentos"));
+                    assertTrue(bloco.contains("Revisar participantes"));
+                    assertTrue(bloco.contains("botao botao--secundario botao--bloco"));
+                    assertTrue(!bloco.contains("Documentos enviados"),
+                            "o atalho de documentos não duplica a ação principal de orientação do PDF");
+                })
                 .andExpect(result -> assertEquals(1,
                         result.getResponse().getContentAsString().split("data-proxima-acao=", -1).length - 1));
     }
@@ -359,6 +368,13 @@ class SolicitacaoReservaControllerTest {
                 .andExpect(content().string(containsString("Motivo da devolução:")))
                 .andExpect(content().string(containsString("Falta a última página.")))
                 .andExpect(content().string(containsString("Ver correção do PDF")))
+                .andExpect(result -> {
+                    String bloco = blocoParticipantesEDocumentos(
+                            result.getResponse().getContentAsString());
+                    assertTrue(bloco.contains("Ver participantes"));
+                    assertTrue(!bloco.contains("Documentos enviados"),
+                            "na devolução, o atalho não duplica a ação principal de correção");
+                })
                 .andExpect(result -> assertEquals(1,
                         result.getResponse().getContentAsString().split("data-proxima-acao=", -1).length - 1));
     }
@@ -375,6 +391,15 @@ class SolicitacaoReservaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Aguarda decisão da administração.")))
                 .andExpect(content().string(containsString("Documentos enviados")))
+                .andExpect(result -> {
+                    String bloco = blocoParticipantesEDocumentos(
+                            result.getResponse().getContentAsString());
+                    assertTrue(bloco.contains("Ver participantes"));
+                    assertTrue(bloco.contains("Documentos enviados"));
+                    assertTrue(bloco.contains("/solicitacoes/30/participantes"));
+                    assertTrue(bloco.contains("/solicitacoes/30/documentos"));
+                    assertTrue(bloco.contains("botao botao--secundario botao--bloco"));
+                })
                 .andExpect(content().string(not(containsString("data-proxima-acao="))));
     }
 
@@ -561,6 +586,13 @@ class SolicitacaoReservaControllerTest {
                 .thenReturn(DATA);
         when(calendarioDisponibilidadeService.consultar(quadra, DATA))
                 .thenReturn(new ConsultaDisponibilidade(DATA, true, List.of(horario)));
+    }
+
+    private static String blocoParticipantesEDocumentos(String html) {
+        int inicio = html.indexOf("id=\"acoes-titulo\"");
+        int fim = html.indexOf("</section>", inicio);
+        assertTrue(inicio >= 0 && fim > inicio, "bloco de participantes e documentos renderizado");
+        return html.substring(inicio, fim);
     }
 
     private Reserva reservaCancelada(Long id, Usuario solicitante) {

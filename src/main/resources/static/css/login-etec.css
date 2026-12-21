@@ -1,41 +1,40 @@
-/* Identidade ETEC do login, isolada do shell autenticado. */
+/* Login CourtTime + ETEC: quadra em verde, detalhe institucional vinho. */
 .pagina-login .login__institucional {
-    background: #35131f;
+    background: #082a1b;
+    border-top: 4px solid #7a1734;
 }
 .pagina-login .login__institucional::after {
-    background: linear-gradient(155deg, rgba(53, 19, 31, .94) 0%, rgba(76, 16, 35, .86) 58%, rgba(95, 16, 40, .72) 100%);
+    background: linear-gradient(155deg, rgba(8, 42, 27, .95) 0%, rgba(12, 58, 38, .87) 58%, rgba(17, 75, 49, .76) 100%);
 }
 .pagina-login .marca--clara .marca__simbolo {
     background: #fff;
-    color: #5f1028;
+    color: #114b31;
 }
 .pagina-login .marca--clara .marca__nome { color: #fff; }
-.pagina-login .marca--clara .marca__escola { color: #f2dce4; }
-.pagina-login .login__frase p + p { color: #f2dce4; }
-.pagina-login .login__local { color: #f2dce4; }
+.pagina-login .marca--clara .marca__escola { color: #dcece2; }
+.pagina-login .login__frase p + p { color: #dcece2; }
+.pagina-login .login__local { color: #dcece2; }
 .pagina-login .login__formulario { min-width: 0; }
 .pagina-login .login__caixa { min-width: 0; }
 .pagina-login .login__form { display: grid; gap: 0; }
 .pagina-login .login__form .campo + .campo { margin-top: 1rem; }
 .pagina-login .login__form input { border-color: #777178; }
 .pagina-login .login__form input:focus-visible {
-    border-color: #7a1734;
+    border-color: #17633f;
     outline-color: #875c00;
 }
 .pagina-login .login__entrar { min-height: 48px; }
 .pagina-login .login__ajuda { color: #4b474d; }
 .pagina-login .login__voltar a { text-underline-offset: .2em; }
-.pagina-login .login__institucional :focus-visible {
-    outline-color: #f2c14e;
-}
+.pagina-login .login__institucional :focus-visible { outline-color: #f2c14e; }
 @media (max-width: 860px) {
     .pagina-login .login__institucional {
         min-height: 68px;
         padding-inline: 1rem;
-        background: #35131f;
+        background: #082a1b;
     }
     .pagina-login .login__institucional::after {
-        background: linear-gradient(100deg, rgba(53, 19, 31, .96), rgba(76, 16, 35, .88));
+        background: linear-gradient(100deg, rgba(8, 42, 27, .97), rgba(12, 58, 38, .9));
     }
     .pagina-login .login__caixa { width: min(100%, 28rem); }
     .pagina-login .login__formulario { padding-inline: 1rem; }
