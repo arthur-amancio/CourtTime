@@ -138,7 +138,7 @@
                                     <span th:text="${repasse.reserva.solicitante.nome}">Ana Souza</span>
                                     <span class="tabela__secundario" th:text="|Solicitação #${repasse.reserva.id}|">Solicitação #20</span>
                                 </th>
-                                <td data-label="Recebido por" th:text="|${repasse.registradoPor.nome}, ${#temporals.format(repasse.registradoEm, 'dd/MM/yyyy HH:mm')}|">Segurança, 22/10/2026 08:00</td>
+                                <td data-label="Recebido por" th:text="|${repasse.registradoPor.nome}, ${#temporals.format(repasse.registradoEm, 'dd/MM/yyyy HH:mm')}|">Vigilante, 22/10/2026 08:00</td>
                                 <td data-label="Valor" th:text="|R$ ${#numbers.formatDecimal(repasse.valor, 1, 'POINT', 2, 'COMMA')}|">R$ 4,00</td>
                                 <td class="acoes-celula">
                                     <form method="post" class="acoes-tabela"
