@@ -72,6 +72,24 @@ class InicioControllerTest {
     }
 
     @Test
+    void studentSummaryDoesNotRenderIdentityFieldsOrSyntheticCpf() throws Exception {
+        Usuario aluno = usuario(10L, "aluno@teste.local", Perfil.ALUNO);
+        Reserva reserva = reserva(32L);
+        when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
+                .thenReturn(Optional.of(aluno));
+        when(reservaService.listarSolicitacoesDoUsuario(aluno)).thenReturn(List.of(reserva));
+        when(situacaoSolicitacaoService.descrever(reserva)).thenReturn(new SituacaoSolicitacao(
+                "Pendente de documentação", "Próximo passo: conferir a reserva.", false));
+
+        mockMvc.perform(get("/inicio").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("RM ou RG"))))
+                .andExpect(content().string(not(containsString("rmOuRg"))))
+                .andExpect(content().string(not(containsString("123.456.789-09"))))
+                .andExpect(content().string(not(containsString("CPF"))));
+    }
+
+    @Test
     void studentWithoutRequestsDoesNotSeeThePanel() throws Exception {
         Usuario aluno = usuario(10L, "aluno@teste.local", Perfil.ALUNO);
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
