@@ -1,6 +1,8 @@
 # CourtTime
 
-Sistema Web de Gerenciamento e Agendamento de Quadras Esportivas. Trabalho de Conclusão de Curso do Técnico em Informática para Internet da ETEC Professor Armando José Farinazzo, Fernandópolis/SP, 2026.
+Sistema de agendamento e gestão de reservas de quadras para o ambiente escolar.
+
+O CourtTime nasceu como Trabalho de Conclusão de Curso na ETEC Prof. Armando José Farinazzo. Hoje, o projeto evolui para apoiar o agendamento e a gestão de quadras no ambiente escolar.
 
 O sistema possui uma página pública e autenticação por sessão com Spring Security. Usuários ativos armazenados no PostgreSQL podem entrar com email e senha, consultar a quadra da ETEC e visualizar sua disponibilidade por data quando os horários semanais estiverem cadastrados. Alunos ativos também podem registrar uma solicitação preliminar e acompanhar somente as próprias solicitações.
 
