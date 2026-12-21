@@ -91,8 +91,8 @@ class PaginasPublicasTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Ana")))
                 .andExpect(content().string(containsString("Aluno")))
-                .andExpect(content().string(containsString("Acesso rápido")))
-                .andExpect(content().string(containsString("Consultar horários")));
+                .andExpect(content().string(containsString("Consultar quadra")))
+                .andExpect(content().string(containsString("/solicitacoes/nova")));
     }
 
     @Test
@@ -121,7 +121,7 @@ class PaginasPublicasTest {
         mockMvc.perform(get("/inicio")
                         .with(user(usuario.getEmail()).roles("SEGURANCA")))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Reservas autorizadas")))
+                .andExpect(content().string(containsString("Abrir agenda de reservas")))
                 .andExpect(content().string(containsString("/seguranca/reservas")));
     }
 
