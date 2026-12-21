@@ -1,0 +1,72 @@
+name: Amostra de restauração do schema CourtTime
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/schema-restore-sample
+
+permissions:
+  contents: read
+
+jobs:
+  schema-restore:
+    name: PostgreSQL 16 descartável e reserva fictícia
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: rehearsal
+          POSTGRES_PASSWORD: rehearsal-only
+        ports:
+          - 127.0.0.1:5433:5432
+        options: >-
+          --health-cmd "pg_isready -U rehearsal -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Configurar Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compilar aplicação sem executar a suíte completa
+        run: ./mvnw -DskipTests package
+      - name: Criar schema CourtTime do zero no banco de origem
+        env:
+          COURTTIME_DB_URL: jdbc:postgresql://127.0.0.1:5433/courttime_demo
+          COURTTIME_DB_USERNAME: rehearsal
+          COURTTIME_DB_PASSWORD: rehearsal-only
+          COURTTIME_POSTGRES_TEST: 'false'
+          SPRING_JPA_HIBERNATE_DDL_AUTO: create
+          COURTTIME_DOCUMENT_STORAGE: local
+          COURTTIME_DOCUMENT_STORAGE_PATH: /tmp/courttime-schema-restore-documents
+        run: |
+          set -euo pipefail
+          docker run --rm --network host -e PGPASSWORD=rehearsal-only postgres:16-alpine \
+            createdb --host=127.0.0.1 --port=5433 --username=rehearsal courttime_demo
+          java -jar target/courttime-0.0.1-SNAPSHOT.jar \
+            --spring.main.web-application-type=none
+      - name: Validar sintaxe do verificador
+        run: bash -n scripts/qa/verify-courttime-schema-restore.sh
+      - name: Restaurar uma reserva da fixture sintética do repo
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5433'
+          PGUSER: rehearsal
+          PGPASSWORD: rehearsal-only
+        run: >-
+          docker run --rm --network host
+          --mount type=bind,src="$GITHUB_WORKSPACE",dst=/work,readonly
+          --mount type=bind,src="$RUNNER_TEMP",dst=/tmp/runner-temp
+          --workdir /work
+          -e PGHOST=127.0.0.1 -e PGPORT=5433
+          -e PGUSER=rehearsal -e PGPASSWORD=rehearsal-only
+          -e RUNNER_TEMP=/tmp/runner-temp
+          postgres:16-alpine bash scripts/qa/verify-courttime-schema-restore.sh
