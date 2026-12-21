@@ -506,6 +506,8 @@ async function responsiveAudit(page, label, url) {
     let securityBody = await seguranca.locator('body').innerText();
     const securityLinks = await seguranca.getByRole('link', { name: 'Conferir' }).evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert(securityLinks.includes(`/seguranca/reservas/${approvedId}`) && !securityLinks.includes(`/seguranca/reservas/${refusedId}`), 'segurança vê somente reserva autorizada');
+    const futuras = seguranca.getByRole('region', { name: 'Próximas datas' });
+    assert(await futuras.getByRole('link', { name: 'Conferir' }).getAttribute('href') === `/seguranca/reservas/${approvedId}`, 'portaria mantém futuras acessíveis em seção separada');
     await seguranca.getByRole('link', { name: 'Conferir' }).click();
     securityBody = await seguranca.locator('body').innerText();
     assert(securityBody.includes('Identificação dos participantes') && securityBody.includes('RM-'), 'segurança consulta identificação dos participantes');
@@ -519,7 +521,18 @@ async function responsiveAudit(page, label, url) {
     // A data é deslocada somente no PostgreSQL descartável, sem cadastrar
     // horários institucionais fictícios nem afetar outros ambientes.
     definirDataDeDemonstracaoHoje(approvedId);
-    await seguranca.goto(`${BASE}/seguranca/reservas/${approvedId}`);
+    await seguranca.setViewportSize({ width: 390, height: 844 });
+    await seguranca.goto(`${BASE}/seguranca/reservas`);
+    const reservaHoje = seguranca.getByRole('region', { name: /^Hoje/ }).getByRole('link', { name: 'Conferir' });
+    assert(await reservaHoje.getAttribute('href') === `/seguranca/reservas/${approvedId}`, 'portaria destaca a reserva do dia');
+    const caixaConferir = await reservaHoje.boundingBox();
+    assert(caixaConferir && caixaConferir.height >= 44, 'ação de conferir possui área de toque de pelo menos 44px');
+    assert(await seguranca.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'portaria hoje sem rolagem horizontal em 390px');
+    await Promise.all([
+      seguranca.waitForURL(url => url.pathname === `/seguranca/reservas/${approvedId}`),
+      reservaHoje.click(),
+    ]);
+    await seguranca.setViewportSize({ width: 1440, height: 1000 });
     const ausentes = await seguranca.locator('input[type="radio"][name^="presenca-"][value="AUSENTE"]').evaluateAll(inputs => inputs.slice(0, 2).map(input => input.name));
     const nomesPresenca = await seguranca.locator('input[type="radio"][name^="presenca-"][value="PRESENTE"]').evaluateAll(inputs => inputs.map(input => input.name));
     for (const name of nomesPresenca) {
