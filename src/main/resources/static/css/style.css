@@ -1,12 +1,12 @@
 :root {
-    --page: #f4f6f4;
+    --page: #f5f5f6;
     --surface: #ffffff;
-    --text: #1d2d25;
-    --muted: #526158;
-    --accent: #17633f;
-    --accent-dark: #114b31;
-    --accent-soft: #eaf3ed;
-    --border: #ccd7d0;
+    --text: #262528;
+    --muted: #555158;
+    --accent: #7a1734;
+    --accent-dark: #5f1028;
+    --accent-soft: #f6e9ee;
+    --border: #d7d3d5;
     --danger: #8b2e2e;
     --danger-soft: #f8eaea;
     --success: #255f3d;
@@ -198,11 +198,11 @@ textarea {
     --verde-50: #eef6f1;
     --verde-100: #dcece2;
     --verde-200: #b7d8c3;
-    --verde-500: #2a7d52;
-    --verde-600: #17633f;
-    --verde-700: #114b31;
-    --verde-800: #0c3a26;
-    --verde-900: #082a1b;
+    --verde-500: #96334f;
+    --verde-600: #7a1734;
+    --verde-700: #5f1028;
+    --verde-800: #4c1023;
+    --verde-900: #35131f;
     --ouro-100: #fbf1d9;
     --ouro-500: #c08a1e;
     --ouro-700: #875c00;
@@ -331,6 +331,15 @@ textarea {
     cursor: not-allowed;
 }
 .botao:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+button:not(.topo-app__menu):not(.lateral__fechar):not(.lateral__sair):not(.botao-icone) {
+    min-height: 44px; padding: .625rem 1rem; border: 1px solid var(--cor-primaria); border-radius: var(--raio-sm);
+    background: var(--cor-primaria); color: #fff; font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer;
+}
+button:not(.topo-app__menu):not(.lateral__fechar):not(.lateral__sair):not(.botao-icone):hover:not(:disabled) {
+    background: var(--cor-primaria-escura); border-color: var(--cor-primaria-escura);
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: .62; cursor: not-allowed; }
+input[type="checkbox"], input[type="radio"] { width: auto; min-height: 1.1rem; accent-color: var(--cor-primaria); }
 
 /* Nomes do prototipo, preservando input, labels e validacao HTML nativos. */
 .campo { display: grid; gap: .4rem; min-width: 0; }
@@ -457,17 +466,21 @@ textarea {
 .marca--clara .marca__escola { color: var(--verde-200); }
 .marca:hover { color: inherit; }
 
-body.app-autenticado {
-    display: grid;
-    grid-template-columns: var(--largura-lateral) minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    grid-template-areas:
-        "lateral principal"
-        "lateral rodape";
-    min-height: 100vh;
-    background: linear-gradient(to right, var(--verde-900) var(--largura-lateral), var(--page) var(--largura-lateral));
-}
-.app-autenticado > .topo-app { display: none; }
+body.app-autenticado { display: flex; flex-direction: column; min-height: 100vh; background: var(--page); }
+.app-autenticado > .topo-app { order: 0; }
+.app-autenticado > .lateral { order: 1; }
+.app-autenticado > main { order: 2; }
+.app-autenticado > .rodape-app { order: 3; }
+.topo-app { min-height: 76px; display: flex; align-items: center; gap: 2rem; padding: .75rem clamp(1rem, 4vw, 3rem); background: #fff; color: var(--text); border-bottom: 3px solid var(--accent); box-shadow: 0 1px 3px rgba(30,20,24,.06); }
+.topo-app .marca__simbolo { background: var(--accent); color: #fff; }
+.topo-app .marca__nome { color: var(--text); }
+.topo-app .marca__escola { color: var(--muted); }
+.topo-app__navegacao { display: flex; align-items: center; gap: .35rem; min-width: 0; flex: 1; }
+.topo-app__navegacao a { min-height: 44px; display: inline-flex; align-items: center; padding: .5rem .75rem; border-radius: 6px; color: var(--text); font-weight: 650; text-decoration: none; }
+.topo-app__navegacao a:hover { color: var(--accent); background: var(--accent-soft); }
+.topo-app__navegacao a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 -2px var(--accent); }
+.topo-app__menu--mobile { display: none; }
+.topo-app__sair-form { margin: 0; }
 .app-autenticado > main { grid-area: principal; min-width: 0; }
 .app-autenticado > main.container {
     width: 100%;
@@ -487,10 +500,12 @@ body.app-autenticado {
     flex-direction: column;
     gap: var(--esp-6);
     padding: var(--esp-6) var(--esp-4);
-    background: var(--verde-900);
-    color: #e6f1ea;
+    display: none;
+    background: #fff;
+    color: var(--text);
 }
 .lateral__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--esp-2); }
+.lateral__topo { display: none; }
 .lateral__navegacao { display: flex; flex-direction: column; gap: 2px; }
 .lateral__titulo {
     margin: 0;
@@ -499,7 +514,7 @@ body.app-autenticado {
     font-weight: 750;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: #9cc5ad;
+    color: var(--muted);
 }
 .lateral__link {
     display: flex;
@@ -508,29 +523,29 @@ body.app-autenticado {
     min-height: 44px;
     padding: var(--esp-2) var(--esp-3);
     border-radius: var(--raio-sm);
-    color: #dcebe2;
+    color: var(--text);
     font-size: var(--texto-sm);
     font-weight: 600;
     text-decoration: none;
 }
-.lateral__link:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.lateral__link:hover { background: var(--accent-soft); color: var(--accent); }
 .lateral__link[aria-current="page"] {
-    background: rgba(255, 255, 255, .12);
-    box-shadow: inset 3px 0 0 #8fd1a9;
-    color: #fff;
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+    color: var(--accent);
 }
 .lateral :focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
 .lateral__usuario {
     margin-top: auto;
     padding: var(--esp-4) var(--esp-3) 0;
-    border-top: 1px solid rgba(255, 255, 255, .12);
+    border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: var(--esp-3);
 }
 .lateral__pessoa { margin: 0; display: flex; flex-direction: column; font-size: var(--texto-sm); line-height: 1.4; }
-.lateral__pessoa strong { color: #fff; overflow-wrap: anywhere; }
-.lateral__pessoa > span { color: #a9cbb7; font-size: var(--texto-xs); }
+.lateral__pessoa strong { color: var(--text); overflow-wrap: anywhere; }
+.lateral__pessoa > span { color: var(--muted); font-size: var(--texto-xs); }
 .lateral__sair-form { margin: 0; }
 .lateral__sair {
     display: inline-flex;
@@ -538,16 +553,16 @@ body.app-autenticado {
     gap: var(--esp-2);
     min-height: 40px;
     padding: 6px 14px;
-    border: 1px solid rgba(255, 255, 255, .3);
+    border: 1px solid var(--border);
     border-radius: var(--raio-sm);
     background: transparent;
-    color: #fff;
+    color: var(--accent);
     font: inherit;
     font-size: var(--texto-sm);
     font-weight: 650;
     cursor: pointer;
 }
-.lateral__sair:hover { background: rgba(255, 255, 255, .08); }
+.lateral__sair:hover { background: var(--accent-soft); }
 .lateral__sair .icone { width: 1rem; height: 1rem; }
 .lateral__fechar {
     width: 44px;
@@ -555,10 +570,10 @@ body.app-autenticado {
     display: none;
     place-items: center;
     flex: none;
-    border: 1px solid rgba(255, 255, 255, .3);
+    border: 1px solid var(--border);
     border-radius: var(--raio-sm);
     background: transparent;
-    color: #fff;
+    color: var(--accent);
     cursor: pointer;
 }
 
@@ -593,7 +608,7 @@ body.app-autenticado {
     text-decoration: none;
     cursor: pointer;
 }
-.topo-app__menu:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.topo-app__menu:hover { color: var(--accent); background: var(--accent-soft); }
 .topo-app :focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
 .topo-app__menu[hidden], .lateral__fechar[hidden] { display: none !important; }
 
@@ -619,12 +634,15 @@ body.app-autenticado {
         gap: var(--esp-3);
         min-height: 64px;
         padding: 0 var(--esp-4);
-        background: var(--verde-900);
-        color: #fff;
+        background: #fff;
+        color: var(--text);
+        border-bottom: 3px solid var(--accent);
     }
+    .topo-app__navegacao { gap: 0; overflow-x: auto; scrollbar-width: thin; }
+    .topo-app__menu--mobile { display: inline-flex; color: var(--accent); border-color: var(--border); }
     .app-autenticado > main.container { padding-top: var(--esp-6); }
     /* Sem JavaScript: menu completo abaixo do conteudo, alcancado pelo link Menu. */
-    .lateral { position: static; height: auto; }
+    .lateral { position: static; height: auto; display: flex; }
     .lateral .lateral__usuario { margin-top: 0; }
 
     /* Com JavaScript: painel deslizante sobre a pagina. */
@@ -646,9 +664,20 @@ body.app-autenticado {
     }
     html.js .lateral .lateral__usuario { margin-top: auto; }
     html.js .lateral__fechar { display: grid; }
-    .lateral-sombra { position: fixed; inset: 0; z-index: 40; background: rgba(8, 42, 27, .45); }
+    html.js .lateral__topo { display: flex; }
+    .topo-app__sair-form { display: none; }
+    .lateral-sombra { position: fixed; inset: 0; z-index: 40; background: rgba(25, 14, 19, .45); }
     .lateral-sombra[hidden] { display: none; }
     html.menu-aberto, html.menu-aberto body { overflow: hidden; }
+}
+@media (min-width: 621px) and (max-width: 1024px) {
+    .topo-app__navegacao { display: flex; }
+    .topo-app__menu--mobile { display: none; }
+}
+@media (max-width: 620px) {
+    .topo-app { gap: .5rem; padding-inline: .75rem !important; }
+    .topo-app__navegacao { display: none; }
+    .app-autenticado > main.container { padding-inline: 1rem; }
 }
 @media (max-width: 1024px) and (max-height: 560px) {
     .app-autenticado > .topo-app { position: static; }

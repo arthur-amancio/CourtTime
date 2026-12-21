@@ -17,7 +17,7 @@
             <div class="cabecalho-pagina__texto">
                 <p class="sobretitulo" th:text="|Perfil: ${perfil.descricao}|">Perfil: Aluno</p>
                 <h1 id="page-title">Início</h1>
-                <p>Olá, <span th:text="${nome}">Usuário</span>. Escolha uma das ações disponíveis para sua conta.</p>
+                <p>Olá, <span th:text="${nome}">Usuário</span>. Consulte a quadra e acompanhe as tarefas da sua conta.</p>
             </div>
         </header>
 
@@ -39,12 +39,15 @@
                         Revise os participantes e envie o PDF assinado pelo gov.br até o dia anterior ao uso.
                     </p>
                 </div>
-                <div class="painel__rodape grupo-botoes">
+                <div class="painel__rodape grupo-botoes" th:if="${perfil.name() != 'ALUNO'}">
                     <a class="botao" th:href="@{/solicitacoes/{id}(id=${solicitacao.id})}">Abrir solicitação</a>
+                </div>
+                <div class="painel__rodape grupo-botoes" th:if="${perfil.name() == 'ALUNO'}">
+                    <a class="botao" th:href="@{/solicitacoes}">Minhas solicitações</a>
                 </div>
             </section>
 
-            <section aria-labelledby="quick-access-title">
+            <section aria-labelledby="quick-access-title" th:if="${perfil.name() != 'ALUNO'}">
                 <h2 id="quick-access-title" class="titulo-secao">Acesso rápido</h2>
                 <div class="acoes-rapidas">
                     <a class="acao-rapida acao-rapida--primaria" th:if="${perfil.name() == 'ALUNO'}" th:href="@{/solicitacoes/nova}">
@@ -76,6 +79,15 @@
                         <span><strong>Consultar horários</strong><span>Veja o funcionamento e a situação da quadra em uma data.</span></span>
                     </a>
                 </div>
+            </section>
+            <section class="inicio-aluno" th:if="${perfil.name() == 'ALUNO'}" aria-label="Ação principal">
+                <a class="botao botao--lg" th:if="${ultimaSolicitacao == null}" th:href="@{/solicitacoes/nova}">
+                    <svg th:replace="~{fragments/icones :: icone('calendario-mais')}"></svg> Nova solicitação
+                </a>
+                <a class="botao botao--lg" th:if="${ultimaSolicitacao != null}" th:href="@{/solicitacoes/{id}(id=${ultimaSolicitacao.solicitacao.id})}">
+                    Abrir solicitação
+                </a>
+                <p th:if="${ultimaSolicitacao != null}"><a class="inicio-aluno__secundario" th:href="@{/solicitacoes/nova}">Criar outra solicitação</a></p>
             </section>
         </div>
     </main>
