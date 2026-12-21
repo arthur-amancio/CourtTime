@@ -489,6 +489,9 @@ body.app-autenticado { display: flex; flex-direction: column; min-height: 100vh;
     padding: var(--esp-8) clamp(1rem, 3vw, 2.5rem) var(--esp-12);
 }
 .app-autenticado > main.app-main--narrow { max-width: 58rem; }
+.inicio-aluno { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .25rem; }
+.inicio-aluno p { margin: 0; }
+.inicio-aluno__secundario { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); font-weight: 650; }
 
 .lateral {
     grid-area: lateral;
@@ -678,6 +681,8 @@ body.app-autenticado { display: flex; flex-direction: column; min-height: 100vh;
     .topo-app { gap: .5rem; padding-inline: .75rem !important; }
     .topo-app__navegacao { display: none; }
     .app-autenticado > main.container { padding-inline: 1rem; }
+    .inicio-aluno { align-items: stretch; flex-direction: column; }
+    .inicio-aluno > .botao { width: 100%; }
 }
 @media (max-width: 1024px) and (max-height: 560px) {
     .app-autenticado > .topo-app { position: static; }

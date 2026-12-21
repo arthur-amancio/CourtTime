@@ -47,38 +47,11 @@
                 </div>
             </section>
 
-            <section aria-labelledby="quick-access-title" th:if="${perfil.name() != 'ALUNO'}">
-                <h2 id="quick-access-title" class="titulo-secao">Acesso rápido</h2>
-                <div class="acoes-rapidas">
-                    <a class="acao-rapida acao-rapida--primaria" th:if="${perfil.name() == 'ALUNO'}" th:href="@{/solicitacoes/nova}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('calendario-mais')}"></svg></span>
-                        <span><strong>Nova solicitação</strong><span>Selecione um período disponível e registre uma solicitação preliminar.</span></span>
-                    </a>
-                    <a class="acao-rapida" th:if="${perfil.name() == 'ALUNO'}" th:href="@{/solicitacoes}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('lista')}"></svg></span>
-                        <span><strong>Minhas solicitações</strong><span>Acompanhe as solicitações registradas pela sua conta.</span></span>
-                    </a>
-                    <a class="acao-rapida acao-rapida--primaria" th:if="${perfil.name() == 'ADMINISTRADOR'}" th:href="@{/admin}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('grade')}"></svg></span>
-                        <span><strong>Painel administrativo</strong><span>Analise solicitações e gerencie usuários, horários e bloqueios.</span></span>
-                    </a>
-                    <a class="acao-rapida acao-rapida--primaria" th:if="${perfil.name() == 'SECRETARIA'}" th:href="@{/secretaria/documentos}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('documento-check')}"></svg></span>
-                        <span><strong>Conferir documentos</strong><span>Consulte os PDFs enviados e registre a conferência de cada versão.</span></span>
-                    </a>
-                    <a class="acao-rapida" th:if="${perfil.name() == 'SECRETARIA'}" th:href="@{/secretaria/contribuicoes}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('recibo')}"></svg></span>
-                        <span><strong>Contribuições presenciais</strong><span>Registre recebimentos somente após a validação da versão documental mais recente.</span></span>
-                    </a>
-                    <a class="acao-rapida acao-rapida--primaria" th:if="${perfil.name() == 'SEGURANCA'}" th:href="@{/seguranca/reservas}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('escudo')}"></svg></span>
-                        <span><strong>Reservas autorizadas</strong><span>Consulte as reservas liberadas e os participantes para a conferência de entrada.</span></span>
-                    </a>
-                    <a class="acao-rapida" th:href="@{/quadra}">
-                        <span class="acao-rapida__icone"><svg th:replace="~{fragments/icones :: icone('calendario')}"></svg></span>
-                        <span><strong>Consultar horários</strong><span>Veja o funcionamento e a situação da quadra em uma data.</span></span>
-                    </a>
-                </div>
+            <section class="inicio-aluno inicio-equipe" th:if="${perfil.name() == 'ADMINISTRADOR' || perfil.name() == 'SECRETARIA' || perfil.name() == 'SEGURANCA'}" aria-label="Fila principal">
+                <a class="botao botao--lg" th:if="${perfil.name() == 'ADMINISTRADOR'}" th:href="@{/admin/solicitacoes}">Abrir solicitações e agenda</a>
+                <a class="botao botao--lg" th:if="${perfil.name() == 'SECRETARIA'}" th:href="@{/secretaria/documentos}">Conferir documentos</a>
+                <a class="botao botao--lg" th:if="${perfil.name() == 'SEGURANCA'}" th:href="@{/seguranca/reservas}">Abrir agenda de reservas</a>
+                <a class="inicio-aluno__secundario" th:if="${perfil.name() == 'SECRETARIA'}" th:href="@{/secretaria/contribuicoes}">Contribuições presenciais</a>
             </section>
             <section class="inicio-aluno" th:if="${perfil.name() == 'ALUNO'}" aria-label="Ação principal">
                 <a class="botao botao--lg" th:if="${ultimaSolicitacao == null}" th:href="@{/solicitacoes/nova}">
