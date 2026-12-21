@@ -160,8 +160,13 @@ class SegurancaReservaControllerTest {
     @Test
     void agendaSemReservasHojeMantemProximasDatasAcessiveis() throws Exception {
         prepararSeguranca();
+        LocalDate dataFutura = LocalDate.now(CalendarioDisponibilidadeService.FUSO_HORARIO)
+                .plusDays(1);
+        ReservaAutorizadaResumo reservaFutura = new ReservaAutorizadaResumo(
+                20L, dataFutura, LocalTime.of(8, 0), LocalTime.of(9, 0),
+                "Quadra Poliesportiva", "Ana Aluna", 1);
         when(consultaSegurancaService.listarAutorizadas(seguranca))
-                .thenReturn(List.of(resumo));
+                .thenReturn(List.of(reservaFutura));
 
         mockMvc.perform(get("/seguranca/reservas")
                         .with(user(seguranca.getEmail()).roles("SEGURANCA")))
