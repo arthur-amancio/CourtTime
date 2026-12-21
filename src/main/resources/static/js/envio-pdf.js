@@ -25,6 +25,7 @@
         var erro = caixa.querySelector("[data-upload-erro]");
         var rotulo = caixa.querySelector("[data-upload-rotulo]");
         var area = caixa.querySelector("[data-upload-caixa]");
+        var formulario = caixa.closest("form");
         if (!input || !estado || !erro || !rotulo || !area) { return; }
         caixa.classList.add("upload--js");
 
@@ -59,6 +60,38 @@
         // O envio nunca e bloqueado aqui: o servidor valida tipo, conteudo e tamanho.
         input.addEventListener("change", atualizar);
         atualizar();
+
+        if (formulario) {
+            var botaoEnviar = formulario.querySelector('button[type="submit"]');
+            var textoOriginal = botaoEnviar ? botaoEnviar.textContent : "";
+            var enviando = false;
+
+            function restaurarEnvio() {
+                enviando = false;
+                formulario.removeAttribute("aria-busy");
+                if (botaoEnviar) {
+                    botaoEnviar.disabled = false;
+                    botaoEnviar.textContent = textoOriginal;
+                }
+            }
+
+            formulario.addEventListener("submit", function (evento) {
+                if (enviando) {
+                    evento.preventDefault();
+                    return;
+                }
+                enviando = true;
+                formulario.setAttribute("aria-busy", "true");
+                if (botaoEnviar) {
+                    botaoEnviar.disabled = true;
+                    botaoEnviar.textContent = "Enviando PDF…";
+                }
+                estado.textContent = "Enviando PDF…";
+            });
+
+            // Navegadores podem restaurar a página do cache de navegação com os controles desabilitados.
+            window.addEventListener("pageshow", restaurarEnvio);
+        }
     }
 
     document.addEventListener("DOMContentLoaded", function () {
