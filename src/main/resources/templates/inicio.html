@@ -39,11 +39,9 @@
                         Revise os participantes e envie o PDF assinado pelo gov.br até o dia anterior ao uso.
                     </p>
                 </div>
-                <div class="painel__rodape grupo-botoes" th:if="${perfil.name() != 'ALUNO'}">
-                    <a class="botao" th:href="@{/solicitacoes/{id}(id=${solicitacao.id})}">Abrir solicitação</a>
-                </div>
                 <div class="painel__rodape grupo-botoes" th:if="${perfil.name() == 'ALUNO'}">
-                    <a class="botao" th:href="@{/solicitacoes}">Minhas solicitações</a>
+                    <a class="botao" th:href="@{/solicitacoes/{id}(id=${solicitacao.id})}">Abrir solicitação</a>
+                    <a class="inicio-aluno__secundario" th:href="@{/solicitacoes/nova}">Criar outra solicitação</a>
                 </div>
             </section>
 
@@ -57,10 +55,6 @@
                 <a class="botao botao--lg" th:if="${ultimaSolicitacao == null}" th:href="@{/solicitacoes/nova}">
                     <svg th:replace="~{fragments/icones :: icone('calendario-mais')}"></svg> Nova solicitação
                 </a>
-                <a class="botao botao--lg" th:if="${ultimaSolicitacao != null}" th:href="@{/solicitacoes/{id}(id=${ultimaSolicitacao.solicitacao.id})}">
-                    Abrir solicitação
-                </a>
-                <p th:if="${ultimaSolicitacao != null}"><a class="inicio-aluno__secundario" th:href="@{/solicitacoes/nova}">Criar outra solicitação</a></p>
             </section>
         </div>
     </main>

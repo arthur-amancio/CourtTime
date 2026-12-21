@@ -331,11 +331,11 @@ textarea {
     cursor: not-allowed;
 }
 .botao:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
-button:not(.topo-app__menu):not(.lateral__fechar):not(.lateral__sair):not(.botao-icone) {
+button:not(.botao):not(.topo-app__menu):not(.lateral__fechar):not(.lateral__sair):not(.botao-icone) {
     min-height: 44px; padding: .625rem 1rem; border: 1px solid var(--cor-primaria); border-radius: var(--raio-sm);
     background: var(--cor-primaria); color: #fff; font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer;
 }
-button:not(.topo-app__menu):not(.lateral__fechar):not(.lateral__sair):not(.botao-icone):hover:not(:disabled) {
+button:not(.botao):not(.topo-app__menu):not(.lateral__fechar):not(.lateral__sair):not(.botao-icone):hover:not(:disabled) {
     background: var(--cor-primaria-escura); border-color: var(--cor-primaria-escura);
 }
 button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: .62; cursor: not-allowed; }
@@ -668,7 +668,6 @@ body.app-autenticado { display: flex; flex-direction: column; min-height: 100vh;
     html.js .lateral .lateral__usuario { margin-top: auto; }
     html.js .lateral__fechar { display: grid; }
     html.js .lateral__topo { display: flex; }
-    .topo-app__sair-form { display: none; }
     .lateral-sombra { position: fixed; inset: 0; z-index: 40; background: rgba(25, 14, 19, .45); }
     .lateral-sombra[hidden] { display: none; }
     html.menu-aberto, html.menu-aberto body { overflow: hidden; }
@@ -683,6 +682,14 @@ body.app-autenticado { display: flex; flex-direction: column; min-height: 100vh;
     .app-autenticado > main.container { padding-inline: 1rem; }
     .inicio-aluno { align-items: stretch; flex-direction: column; }
     .inicio-aluno > .botao { width: 100%; }
+}
+@media (min-width: 621px) and (max-width: 1024px) {
+    .topo-app { flex-wrap: wrap; }
+    .topo-app__navegacao { flex: 1 0 100%; order: 2; flex-wrap: wrap; overflow: visible; }
+    .topo-app__navegacao a { white-space: normal; }
+}
+@media (min-width: 1025px) {
+    .topo-app__menu--mobile { display: none !important; }
 }
 @media (max-width: 1024px) and (max-height: 560px) {
     .app-autenticado > .topo-app { position: static; }

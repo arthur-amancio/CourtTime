@@ -97,13 +97,14 @@ class LayoutNavegacaoTest {
     void layoutShowsNameAndProfileAndLogsOutWithPostAndCsrf() throws Exception {
         String html = pagina(Perfil.ALUNO);
 
-        String lateral = trecho(html, "<aside", "</aside>");
+        String lateral = html;
         assertTrue(lateral.contains("Pessoa Aluno"));
         assertTrue(lateral.contains("Perfil: <span>Aluno</span>"));
-        Matcher logout = Pattern.compile("<form[^>]*action=\"/logout\"[^>]*method=\"post\"[^>]*>(.*?)</form>",
+        Matcher logout = Pattern.compile("<form(?=[^>]*action=\"/logout\")(?=[^>]*method=\"post\")[^>]*>(.*?)</form>",
                 Pattern.DOTALL).matcher(lateral);
-        assertTrue(logout.find(), "logout continua sendo formulário POST");
+        assertTrue(logout.find(), "logout continua sendo formulário POST na barra superior visível");
         assertTrue(logout.group(1).contains("name=\"_csrf\""), "logout inclui o token CSRF");
+        assertTrue(!logout.find(), "há um único formulário de logout");
         assertTrue(!html.contains("href=\"/logout\""), "logout não vira link GET");
     }
 

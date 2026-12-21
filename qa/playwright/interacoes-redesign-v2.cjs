@@ -22,6 +22,7 @@ const telas = [
   { perfil: null, nome: 'pagina-publica', rota: '/' },
   { perfil: null, nome: 'login', rota: '/login' },
   { perfil: 'alunoA', nome: 'aluno-calendario', rota: `/quadra?data=${dataControlada}` },
+  { perfil: 'alunoA', nome: 'aluno-inicio', rota: '/inicio' },
   { perfil: 'alunoA', nome: 'aluno-nova-solicitacao', rota: `/solicitacoes/nova?data=${dataControlada}` },
   { perfil: 'admin', nome: 'administrador-painel', rota: '/admin' },
   { perfil: 'secretaria', nome: 'secretaria-documentos', rota: '/secretaria/documentos' },
@@ -31,6 +32,8 @@ const viewports = [
   { nome: '390', width: 390, height: 844, tipo: 'viewport' },
   { nome: '430', width: 430, height: 932, tipo: 'viewport' },
   { nome: '768', width: 768, height: 1024, tipo: 'viewport' },
+  { nome: '800', width: 800, height: 900, tipo: 'viewport' },
+  { nome: '1365', width: 1365, height: 900, tipo: 'viewport' },
   { nome: '1440', width: 1440, height: 1000, tipo: 'viewport' },
   { nome: 'zoom-200', width: 720, height: 500, tipo: 'reflow equivalente a 200% sobre 1440px' },
   { nome: 'zoom-400', width: 360, height: 500, tipo: 'reflow equivalente a 400% sobre 1440px' },
@@ -93,6 +96,80 @@ async function auditarMenu(page, tela) {
   await page.keyboard.press('Escape');
   relatorio.conferir(await botao.getAttribute('aria-expanded') === 'false', `Escape fecha menu: ${tela.nome}`);
   relatorio.conferir(await botao.evaluate(elemento => elemento === document.activeElement), `Foco restaurado ao botao Menu: ${tela.nome}`);
+}
+
+async function auditarCascaResponsiva(page, tela, viewport) {
+  if (!tela.perfil) return;
+  const resultado = await page.evaluate(() => {
+    const logout = [...document.querySelectorAll('form[action$="/logout"]')];
+    const sair = logout[0]?.querySelector('button[type="submit"]');
+    const menu = document.querySelector('[data-menu-botao]');
+    const topo = document.querySelector('.topo-app__navegacao');
+    return {
+      logoutCount: logout.length,
+      logoutVisible: !!sair && getComputedStyle(sair).display !== 'none' && sair.getBoundingClientRect().width > 0,
+      toggleVisible: !!menu && getComputedStyle(menu).display !== 'none' && menu.getBoundingClientRect().width > 0,
+      navVisible: !!topo && getComputedStyle(topo).display !== 'none',
+      navHrefs: topo ? [...topo.querySelectorAll('a')].map(a => a.getAttribute('href')) : [],
+      inert: document.querySelectorAll('[inert]').length,
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    };
+  });
+  const suffix = `${tela.nome} ${viewport.nome}px`;
+  relatorio.conferir(resultado.logoutCount === 1 && resultado.logoutVisible, `Um Sair acessível: ${suffix}`, JSON.stringify(resultado));
+  relatorio.conferir(!resultado.overflow, `Casca sem overflow: ${suffix}`);
+  if (viewport.width >= 621) {
+    relatorio.conferir(!resultado.toggleVisible && resultado.inert === 0, `Sem toggle nem fundo inerte em desktop/tablet: ${suffix}`);
+    relatorio.conferir(resultado.navVisible, `Navegação visível em desktop/tablet: ${suffix}`);
+  }
+  if (tela.perfil === 'admin' && viewport.width === 800) {
+    const destinos = ['/admin', '/admin/solicitacoes', '/quadra', '/admin/horarios', '/admin/bloqueios', '/admin/usuarios'];
+    relatorio.conferir(destinos.every(destino => resultado.navHrefs.includes(destino)),
+      `Todos os destinos administrativos alcançáveis em 800px: ${suffix}`, JSON.stringify(resultado.navHrefs));
+  }
+  if (tela.nome === 'aluno-inicio' && viewport.width >= 621) {
+    const acoes = await page.getByRole('link', { name: /^(Abrir solicitação|Nova solicitação)$/ }).count();
+    const minhas = await page.getByRole('link', { name: 'Minhas solicitações', exact: true }).count();
+    relatorio.conferir(acoes === 1, `Uma ação principal contextual do aluno: ${suffix}`, `acoes=${acoes}`);
+    relatorio.conferir(minhas === 1, `Minhas solicitações aparece uma vez na navegação: ${suffix}`, `links=${minhas}`);
+  }
+  if (viewport.width === 390) {
+    const controle = page.locator('[data-menu-botao]');
+    await controle.focus();
+    await page.keyboard.press('Enter');
+    const abriu = await controle.getAttribute('aria-expanded') === 'true' && await page.locator('#menu-principal').isVisible();
+    await page.setViewportSize({ width: 1365, height: 900 });
+    await page.waitForTimeout(50);
+    const resize = await page.evaluate(() => ({
+      expanded: document.querySelector('[data-menu-botao]')?.getAttribute('aria-expanded'),
+      inert: document.querySelectorAll('[inert]').length,
+      focusedInsideDrawer: !!document.querySelector('#menu-principal')?.contains(document.activeElement),
+    }));
+    relatorio.conferir(abriu, `Menu abre em 390px: ${tela.nome}`);
+    relatorio.conferir(resize.expanded === 'false' && resize.inert === 0 && !resize.focusedInsideDrawer,
+      `Resize fecha menu e restaura foco: ${tela.nome}`, JSON.stringify(resize));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${configuracao.baseUrl}${tela.rota}`);
+  }
+}
+
+async function auditarClassesDeBotao(page) {
+  const css = fs.readFileSync(require('path').join(__dirname, '../../src/main/resources/static/css/style.css'), 'utf8');
+  await page.setContent(`<style>${css}</style><button class="botao">Primário</button><button class="botao botao--secundario">Secundário</button><button class="botao botao--perigo-contorno">Ação de risco</button><button class="botao botao--secundario botao--sm">Compacto</button>`);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const estilos = await page.locator('button').evaluateAll(items => items.map(item => {
+    const css = getComputedStyle(item);
+    return { background: css.backgroundColor, border: css.borderColor, minHeight: parseFloat(css.minHeight), color: css.color };
+  }));
+  relatorio.conferir(estilos[0].background !== estilos[1].background, 'Botão secundário preserva fundo próprio', JSON.stringify(estilos));
+  relatorio.conferir(estilos.every(estilo => estilo.minHeight >= 44), 'Botões mantêm alvo de toque de 44px no celular', JSON.stringify(estilos));
+  relatorio.conferir(estilos[2].background !== estilos[0].background, 'Botão de risco contornado preserva variante', JSON.stringify(estilos));
+  await page.locator('button').nth(1).hover();
+  const secundarioHover = await page.locator('button').nth(1).evaluate(item => getComputedStyle(item).backgroundColor);
+  await page.locator('button').nth(3).hover();
+  const compactoHover = await page.locator('button').nth(3).evaluate(item => getComputedStyle(item).backgroundColor);
+  relatorio.conferir(secundarioHover === compactoHover && secundarioHover !== estilos[0].background,
+    'Hover e variante compacta preservam estilo secundário', JSON.stringify({ secundarioHover, compactoHover, primario: estilos[0].background }));
 }
 
 async function auditarSequenciaDeFoco(page, tela) {
@@ -230,6 +307,7 @@ async function auditarCalendario(page, tela, permitirDatasPassadas) {
           path: caminhoEvidencia(configuracao, `${tela.nome}-${viewport.nome}.png`),
           fullPage: true,
         });
+        await auditarCascaResponsiva(page, tela, viewport);
       }
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`${configuracao.baseUrl}${tela.rota}`);
@@ -240,6 +318,9 @@ async function auditarCalendario(page, tela, permitirDatasPassadas) {
       }
       await context.close();
     }
+    const estilosPage = await browser.newPage();
+    await auditarClassesDeBotao(estilosPage);
+    await estilosPage.close();
     const contagem = relatorio.salvar(caminhoEvidencia(configuracao, 'resultados-redesign-v2.json'), {
       notaZoom: 'Zoom avaliado pelo equivalente de reflow WCAG: viewport CSS de 720px (200%) e 360px (400%) sobre referencia de 1440px.',
     });
