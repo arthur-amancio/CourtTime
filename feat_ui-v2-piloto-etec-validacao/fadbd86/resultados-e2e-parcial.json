@@ -1,0 +1,741 @@
+{
+  "sha": "fadbd864aaa2f4d10cc26b799ad171bdb3b40513",
+  "error": "Error: mínimo inicial conta dez pessoas de categorias diferentes: solicitação #2\n    at fail (/home/runner/work/CourtTime/CourtTime/qa/playwright/jornada-quatro-perfis.cjs:31:9)\n    at assert (/home/runner/work/CourtTime/CourtTime/qa/playwright/jornada-quatro-perfis.cjs:34:19)\n    at addTenParticipants (/home/runner/work/CourtTime/CourtTime/qa/playwright/jornada-quatro-perfis.cjs:158:3)\n    at async /home/runner/work/CourtTime/CourtTime/qa/playwright/jornada-quatro-perfis.cjs:316:5",
+  "results": [
+    {
+      "status": "PASS",
+      "name": "PDF sintético tecnicamente válido",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade login 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos login 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco login 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura login 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade login 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos login 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco login 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura login 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade login 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos login 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco login 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura login 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade login 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos login 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco login 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura login 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "login admin",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "CSRF rejeita POST administrativo sem token",
+      "detail": "HTTP 403"
+    },
+    {
+      "status": "PASS",
+      "name": "cadastro ALUNO",
+      "detail": "aluno.a.qa50714930926@e2e.invalid"
+    },
+    {
+      "status": "PASS",
+      "name": "cadastro ALUNO",
+      "detail": "aluno.b.qa50714930926@e2e.invalid"
+    },
+    {
+      "status": "PASS",
+      "name": "cadastro SECRETARIA",
+      "detail": "secretaria.qa50714930926@e2e.invalid"
+    },
+    {
+      "status": "PASS",
+      "name": "cadastro SEGURANCA",
+      "detail": "seguranca.qa50714930926@e2e.invalid"
+    },
+    {
+      "status": "PASS",
+      "name": "grade SEGUNDA",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade TERCA",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade QUARTA",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade QUINTA",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade controlada contem Segunda-feira",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade controlada contem Terça-feira",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade controlada contem Quarta-feira",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "grade controlada contem Quinta-feira",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-painel 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-painel 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-painel 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-painel 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-painel 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-painel 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-painel 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-painel 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-painel 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-painel 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-painel 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-painel 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-painel 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-painel 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-painel 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-painel 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-usuarios 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-usuarios 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-usuarios 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-usuarios 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-usuarios 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-usuarios 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-usuarios 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-usuarios 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-usuarios 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-usuarios 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-usuarios 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-usuarios 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-usuarios 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-usuarios 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-usuarios 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-usuarios 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-horarios 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-horarios 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-horarios 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-horarios 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-horarios 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-horarios 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-horarios 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-horarios 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-horarios 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-horarios 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-horarios 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-horarios 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-horarios 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-horarios 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-horarios 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-horarios 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "cadastro de bloqueio futuro",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "bloqueio inativo preservado sem impedir a grade",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-bloqueios 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-bloqueios 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-bloqueios 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-bloqueios 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-bloqueios 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-bloqueios 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-bloqueios 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-bloqueios 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-bloqueios 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-bloqueios 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-bloqueios 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-bloqueios 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade admin-bloqueios 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos admin-bloqueios 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco admin-bloqueios 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura admin-bloqueios 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "login alunoA",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "login alunoB",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-quadra 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-quadra 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-quadra 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-quadra 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-quadra 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-quadra 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-quadra 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-quadra 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-quadra 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-quadra 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-quadra 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-quadra 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-quadra 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-quadra 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-quadra 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-quadra 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-solicitacoes 390px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-solicitacoes 390px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-solicitacoes 390px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-solicitacoes 390px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-solicitacoes 430px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-solicitacoes 430px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-solicitacoes 430px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-solicitacoes 430px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-solicitacoes 768px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-solicitacoes 768px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-solicitacoes 768px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-solicitacoes 768px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "responsividade aluno-solicitacoes 1440px",
+      "detail": "sem rolagem horizontal global"
+    },
+    {
+      "status": "PASS",
+      "name": "rótulos aluno-solicitacoes 1440px",
+      "detail": "[]"
+    },
+    {
+      "status": "PASS",
+      "name": "ordem de foco aluno-solicitacoes 1440px",
+      "detail": "sem tabindex positivo"
+    },
+    {
+      "status": "PASS",
+      "name": "estrutura aluno-solicitacoes 1440px",
+      "detail": "lang=pt-BR, h1=1"
+    },
+    {
+      "status": "PASS",
+      "name": "timezone America/Sao_Paulo e antecedência mínima",
+      "detail": "min=2026-12-21"
+    },
+    {
+      "status": "PASS",
+      "name": "servidor rejeita solicitação para data passada",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "servidor rejeita solicitação para hoje",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "servidor rejeita período fora da grade",
+      "detail": "HTTP 200:  CourtTime | Nova solicitação Pular para o conteúdo CourtTime Menu Menu CourtTime ETEC Prof. Armando José Farinazzo Fechar menu Aluno Início Consultar quadra Nova solicitação Minhas solicitações Aluna Sintética A Perfil: Aluno Sair Início / Solicitações / Nova Nova solicitação Quadra Poliesportiva — selecione uma data e um período disponível. Depois você cadastra os participantes e envia o PDF assinado. Revise os dados informados: O período selecionado não está disponível 1. Data A solicitação p"
+    },
+    {
+      "status": "PASS",
+      "name": "servidor rejeita período bloqueado",
+      "detail": "HTTP 200:  CourtTime | Nova solicitação Pular para o conteúdo CourtTime Menu Menu CourtTime ETEC Prof. Armando José Farinazzo Fechar menu Aluno Início Consultar quadra Nova solicitação Minhas solicitações Aluna Sintética A Perfil: Aluno Sair Início / Solicitações / Nova Nova solicitação Quadra Poliesportiva — selecione uma data e um período disponível. Depois você cadastra os participantes e envia o PDF assinado. Revise os dados informados: O período selecionado não está disponível 1. Data A solicitação p"
+    },
+    {
+      "status": "PASS",
+      "name": "bloqueio inativo não impede horário válido",
+      "detail": "09:00, 10:00, 11:00"
+    },
+    {
+      "status": "PASS",
+      "name": "login alunoA",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "backend define duração de uma hora sem campo horarioFim",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "criação não produz aprovação automática",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "criação do rascunho",
+      "detail": "#2"
+    },
+    {
+      "status": "PASS",
+      "name": "criação do rascunho",
+      "detail": "#3"
+    },
+    {
+      "status": "PASS",
+      "name": "IDOR de solicitação alheia",
+      "detail": "HTTP 404"
+    },
+    {
+      "status": "PASS",
+      "name": "pedido sem participantes permanece rascunho",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "rascunho não permite gerar nem enviar PDF",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "nove participantes não formalizam a solicitação",
+      "detail": ""
+    },
+    {
+      "status": "FAIL",
+      "name": "mínimo inicial conta dez pessoas de categorias diferentes",
+      "detail": "solicitação #2"
+    }
+  ]
+}
