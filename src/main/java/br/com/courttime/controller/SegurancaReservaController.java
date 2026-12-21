@@ -5,8 +5,10 @@ import br.com.courttime.entity.PresencaParticipante;
 import br.com.courttime.entity.Usuario;
 import br.com.courttime.entity.VinculoParticipante;
 import br.com.courttime.security.UsuarioAtual;
+import br.com.courttime.service.CalendarioDisponibilidadeService;
 import br.com.courttime.service.ConsultaSegurancaService;
 import br.com.courttime.service.PortariaService;
+import br.com.courttime.service.ReservaAutorizadaResumo;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -20,7 +22,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -49,10 +53,15 @@ public class SegurancaReservaController {
             Model model,
             HttpServletResponse response) {
         impedirCache(response);
-        model.addAttribute(
-                "reservas",
-                consultaSegurancaService.listarAutorizadas(
-                        seguranca));
+        List<ReservaAutorizadaResumo> reservas = consultaSegurancaService.listarAutorizadas(seguranca);
+        LocalDate hoje = LocalDate.now(CalendarioDisponibilidadeService.FUSO_HORARIO);
+        model.addAttribute("hoje", hoje);
+        model.addAttribute("reservasHoje", reservas.stream()
+                .filter(reserva -> reserva.dataUtilizacao().equals(hoje))
+                .toList());
+        model.addAttribute("reservasFuturas", reservas.stream()
+                .filter(reserva -> reserva.dataUtilizacao().isAfter(hoje))
+                .toList());
         return "seguranca/reservas/lista";
     }
 
