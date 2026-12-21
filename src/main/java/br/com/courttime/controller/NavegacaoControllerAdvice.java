@@ -60,7 +60,7 @@ public class NavegacaoControllerAdvice {
             }
             case ADMINISTRADOR -> {
                 itens.add(item("Painel administrativo", "/admin", "grade", caminho.equals("/admin")));
-                itens.add(item("Análise de solicitações", "/admin/solicitacoes", "bandeja",
+                itens.add(item("Solicitações e agenda", "/admin/solicitacoes", "bandeja",
                         comeca(caminho, "/admin/solicitacoes")));
                 itens.add(item("Consultar quadra", "/quadra", "calendario", comeca(caminho, "/quadra")));
                 itens.add(item("Horários semanais", "/admin/horarios", "relogio", comeca(caminho, "/admin/horarios")));
