@@ -124,7 +124,7 @@ class ParticipanteReservaControllerTest {
                 .andExpect(header().string("Cache-Control", containsString("no-store")))
                 .andExpect(content().string(containsString("Beatriz Almeida")))
                 .andExpect(content().string(containsString("RM-1234")))
-                .andExpect(content().string(containsString("Demais participantes")))
+                .andExpect(content().string(containsString("10 na categoria Aluno")))
                 .andExpect(content().string(containsString("12 participantes")))
                 .andExpect(content().string(containsString("2 na categoria Outro")))
                 .andExpect(content().string(not(containsString("12 de 10 participantes"))))
