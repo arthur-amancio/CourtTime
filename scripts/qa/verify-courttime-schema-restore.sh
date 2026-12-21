@@ -19,7 +19,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-createdb "$SRC"
+# The workflow creates this database first and initializes its schema via JPA.
 test "$(psql -X -d "$SRC" -Atc 'select current_database()')" = "$SRC"
 psql -X -v ON_ERROR_STOP=1 -d "$SRC" -c \
   "insert into quadras (nome, descricao, ativa) values ('Quadra fictícia de ensaio', 'Amostra sintética CI; sem vínculo institucional real', true);"
