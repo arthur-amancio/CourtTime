@@ -57,7 +57,7 @@
 
                 <div class="painel__corpo">
                     <p class="faixa-dias__instrucao">Mais dias: deslize horizontalmente ou percorra com Tab.</p>
-<nav class="faixa-dias" aria-label="Próximos dias">
+                    <nav class="faixa-dias" aria-label="Próximos dias">
                         <th:block th:each="dia : ${calendario.faixa}">
                             <a th:if="${dia.habilitada}" class="dia-chip"
                                th:classappend="${dia.funciona ? ' dia-chip--funciona' : ' dia-chip--fechado'} + ${dia.selecionada ? ' dia-chip--selecionado' : ''} + ${dia.hoje ? ' ui-v3-dia-hoje' : ''}"
