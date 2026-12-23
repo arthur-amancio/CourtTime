@@ -57,22 +57,24 @@
 
                 <div class="painel__corpo">
                     <nav class="faixa-dias" aria-label="Próximos dias">
-                                <th:block th:each="dia : ${calendario.faixa}">
-                                    <a th:if="${dia.habilitada}" class="dia-chip"
-                                       th:classappend="${dia.funciona ? ' dia-chip--funciona' : ' dia-chip--fechado'} + ${dia.selecionada ? ' dia-chip--selecionado' : ''} + ${dia.hoje ? ' ui-v3-dia-hoje' : ''}"
-                                       th:href="@{'/quadra'(data=${dia.data})}"
-                                       th:aria-current="${dia.selecionada} ? 'date'"
-                                       th:aria-label="${dia.rotuloAcessivel}">
-                                        <small aria-hidden="true" th:text="${dia.diaSemanaCurto}">qua</small>
-                                        <strong aria-hidden="true" th:text="${dia.dia}">21</strong>
-                                        <span aria-hidden="true">
-                                            <i class="dia-chip__ponto" th:if="${dia.funciona}"></i>
-                                            <th:block th:unless="${dia.funciona}">fechado</th:block>
-                                        </span>
-                                    </a>
-                                </th:block>
-                            </nav>
-                            <p class="campo__ajuda calendario__instrucao ui-v3-calendario__instrucao">Hoje aparece com contorno verde; a data selecionada aparece com fundo vinho. “Fechado” indica que não há funcionamento cadastrado.</p>
+                        <th:block th:each="dia : ${calendario.faixa}">
+                            <a th:if="${dia.habilitada}" class="dia-chip"
+                               th:classappend="${dia.funciona ? ' dia-chip--funciona' : ' dia-chip--fechado'} + ${dia.selecionada ? ' dia-chip--selecionado' : ''} + ${dia.hoje ? ' ui-v3-dia-hoje' : ''}"
+                               th:href="@{/quadra(data=${dia.data})}"
+                               th:aria-current="${dia.selecionada} ? 'date'"
+                               th:aria-label="${dia.rotuloAcessivel}">
+                                <small aria-hidden="true" th:text="${dia.diaSemanaCurto}">qua</small>
+                                <strong aria-hidden="true" th:text="${dia.dia}">21</strong>
+                                <span aria-hidden="true">
+                                    <i class="dia-chip__ponto" th:if="${dia.funciona}"></i>
+                                    <th:block th:unless="${dia.funciona}">fechado</th:block>
+                                </span>
+                            </a>
+                        </th:block>
+                    </nav>
+                    <p class="campo__ajuda calendario__instrucao ui-v3-calendario__instrucao">
+                        Hoje aparece com contorno verde; a data selecionada aparece com fundo vinho. “Fechado” indica que não há funcionamento cadastrado.
+                    </p>
 
                     <div class="navegacao-data">
                         <a class="botao botao--secundario botao--sm" th:href="@{/quadra(data=${dataAnterior})}">
