@@ -13,6 +13,7 @@ const cssLogin = fs.readFileSync(path.join(raiz, 'src/main/resources/static/css/
 const cssOpcional = [
   'src/main/resources/static/css/calendario.css',
   'src/main/resources/static/css/reservas.css',
+  'src/main/resources/static/css/ui-v3-calendario.css',
 ].flatMap(caminho => {
   const absoluto = path.join(raiz, caminho);
   return fs.existsSync(absoluto) ? [fs.readFileSync(absoluto, 'utf8')] : [];
@@ -35,7 +36,18 @@ const html = `<!doctype html>
 <a class="dia-chip" href="#data" aria-label="Terça-feira, 20 de outubro"><small>ter</small><strong>20</strong></a>
 <label class="slot--selecionavel"><input class="slot__radio" type="radio" name="horario"><span class="slot"><strong class="slot__hora">08:00–09:00</strong><span class="slot__estado">Livre</span></span></label>
 <div class="teste-movimento" aria-hidden="true"></div>
-</section></main></body></html>`;
+</section></main>
+<section class="ui-v3-calendario" aria-label="Calendário de teste">
+<p class="calendario__legenda">
+<span class="legenda-item"><span class="legenda-amostra legenda-amostra--selecionado" aria-hidden="true"></span>Data selecionada</span>
+<span class="legenda-item"><span class="legenda-amostra legenda-amostra--hoje" aria-hidden="true"></span>Hoje</span>
+</p>
+<div class="navegacao-data">
+<a class="botao botao--secundario botao--sm" href="#anterior">Dia anterior</a>
+<form class="data-form"><label for="data">Outra data</label><input id="data" type="date"><button class="botao botao--secundario botao--sm" type="button">Consultar</button></form>
+<a class="botao botao--secundario botao--sm" href="#seguinte">Dia seguinte</a>
+</div>
+</section></body></html>`;
 
 function duracoes(cssValue) {
   return cssValue.split(',').map(value => {
@@ -55,11 +67,52 @@ test('microinterações CSS mantêm durações curtas, foco visível e reduced m
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.setContent(html);
 
-  for (const width of [320, 390, 800, 1365]) {
+  for (const width of [320, 390, 800, 1365, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     assert.equal(overflow, false, `sem overflow horizontal em ${width}px`);
   }
+
+  const amostras = await page.evaluate(() => {
+    const selecionada = getComputedStyle(document.querySelector('.legenda-amostra--selecionado'));
+    const hoje = getComputedStyle(document.querySelector('.legenda-amostra--hoje'));
+    return {
+      selecionadaFill: selecionada.backgroundColor,
+      selecionadaBorder: selecionada.borderTopColor,
+      hojeBorder: hoje.borderTopColor,
+    };
+  });
+  assert.equal(amostras.selecionadaFill, 'rgb(122, 23, 52)', 'a legenda de seleção usa o vinho aplicado à data selecionada');
+  assert.equal(amostras.selecionadaBorder, 'rgb(122, 23, 52)');
+  assert.equal(amostras.hojeBorder, 'rgb(23, 99, 63)', 'a chave de hoje usa contorno verde');
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopAlinhamento = await page.evaluate(() => {
+    const anteriores = document.querySelector('.navegacao-data > a:first-of-type').getBoundingClientRect();
+    const data = document.querySelector('.navegacao-data .data-form input').getBoundingClientRect();
+    const consultar = document.querySelector('.navegacao-data .data-form button').getBoundingClientRect();
+    const seguintes = document.querySelector('.navegacao-data > a:last-of-type').getBoundingClientRect();
+    return { anteriorBottom: anteriores.bottom, dataBottom: data.bottom, consultarBottom: consultar.bottom, seguinteBottom: seguintes.bottom, consultarLargura: consultar.width };
+  });
+  assert.ok(Math.abs(desktopAlinhamento.anteriorBottom - desktopAlinhamento.consultarBottom) <= 4, JSON.stringify(desktopAlinhamento));
+  assert.ok(Math.abs(desktopAlinhamento.dataBottom - desktopAlinhamento.consultarBottom) <= 4, JSON.stringify(desktopAlinhamento));
+  assert.ok(Math.abs(desktopAlinhamento.seguinteBottom - desktopAlinhamento.consultarBottom) <= 4, JSON.stringify(desktopAlinhamento));
+  assert.ok(desktopAlinhamento.consultarLargura >= 100, JSON.stringify(desktopAlinhamento));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileReflow = await page.evaluate(() => {
+    const anterior = document.querySelector('.navegacao-data > a:first-of-type').getBoundingClientRect();
+    const formulario = document.querySelector('.navegacao-data .data-form').getBoundingClientRect();
+    const seguinte = document.querySelector('.navegacao-data > a:last-of-type').getBoundingClientRect();
+    const data = document.querySelector('.navegacao-data .data-form input').getBoundingClientRect();
+    const consultar = document.querySelector('.navegacao-data .data-form button').getBoundingClientRect();
+    return { anteriorX: anterior.x, anteriorY: anterior.y, seguinteX: seguinte.x, seguinteY: seguinte.y, formularioY: formulario.y, dataWidth: data.width, dataBottom: data.bottom, consultarWidth: consultar.width, consultarBottom: consultar.bottom };
+  });
+  assert.ok(mobileReflow.anteriorX < mobileReflow.seguinteX, JSON.stringify(mobileReflow));
+  assert.equal(mobileReflow.anteriorY, mobileReflow.seguinteY, JSON.stringify(mobileReflow));
+  assert.ok(mobileReflow.formularioY > mobileReflow.anteriorY, JSON.stringify(mobileReflow));
+  assert.ok(mobileReflow.dataWidth > 0 && mobileReflow.consultarWidth >= 100, JSON.stringify(mobileReflow));
+  assert.ok(Math.abs(mobileReflow.dataBottom - mobileReflow.consultarBottom) <= 4, JSON.stringify(mobileReflow));
 
   const seletores = ['.botao', '.login__voltar a', '.botao-icone', '.dia', '.dia-chip', '.slot--selecionavel', '.login__form input'];
   for (const seletor of seletores) {

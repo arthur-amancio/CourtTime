@@ -1,4 +1,14 @@
 /* Calendário do aluno: destaque distinto para hoje e para a data selecionada. */
+.ui-v3-calendario .legenda-amostra--selecionado {
+    background: #7a1734;
+    border-color: #7a1734;
+}
+
+.ui-v3-calendario .legenda-amostra--hoje {
+    border: 2px solid #17633f;
+    background: #fff;
+}
+
 .ui-v3-calendario .dia--hoje:not(.dia--selecionado) {
     border: 2px solid #17633f;
     color: #114b31;
@@ -38,6 +48,42 @@
     margin: 0 0 var(--esp-3);
 }
 
+.ui-v3-calendario .navegacao-data {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--esp-3);
+}
+
+.ui-v3-calendario .navegacao-data > a:first-of-type {
+    justify-self: start;
+}
+
+.ui-v3-calendario .navegacao-data > a:last-of-type {
+    justify-self: end;
+}
+
+.ui-v3-calendario .navegacao-data .data-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--esp-2);
+    min-width: 0;
+}
+
+.ui-v3-calendario .navegacao-data .data-form label {
+    grid-column: 1 / -1;
+}
+
+.ui-v3-calendario .navegacao-data .data-form input {
+    width: 100%;
+}
+
+.ui-v3-calendario .navegacao-data .data-form button {
+    min-width: 7rem;
+    justify-content: center;
+}
+
 @media (max-width: 860px) {
     .ui-v3-calendario .faixa-dias {
         padding: 3px 3px 10px;
@@ -49,22 +95,29 @@
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 860px) {
     .ui-v3-calendario .navegacao-data {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
     }
 
-    .ui-v3-calendario .navegacao-data > .botao {
-        flex: 1 1 7rem;
-        justify-content: center;
+    .ui-v3-calendario .navegacao-data > a:first-of-type {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .ui-v3-calendario .navegacao-data > a:last-of-type {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
     }
 
     .ui-v3-calendario .navegacao-data .data-form {
-        flex: 1 1 100%;
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 
     .ui-v3-calendario .navegacao-data .data-form input {
-        flex: 1 1 9rem;
         min-width: 0;
     }
 }
@@ -82,7 +135,7 @@
         flex-basis: 56px;
     }
 
-    .ui-v3-calendario .navegacao-data > .botao {
-        flex-basis: 100%;
+    .ui-v3-calendario .navegacao-data .data-form {
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 }
