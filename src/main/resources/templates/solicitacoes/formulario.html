@@ -90,7 +90,7 @@
                                     </a>
                                 </th:block>
                             </nav>
-                            <p class="campo__ajuda calendario__instrucao">Hoje aparece com contorno verde; a data selecionada aparece com fundo vinho. “Fechado” indica que não há funcionamento cadastrado.</p>
+                            <p class="campo__ajuda calendario__instrucao ui-v3-calendario__instrucao">Hoje aparece com contorno verde; a data selecionada aparece com fundo vinho. “Fechado” indica que não há funcionamento cadastrado.</p>
                             <form class="data-form" method="get" th:action="@{/solicitacoes/nova}">
                                 <input type="hidden" name="origem" th:if="${reservaCancelada}" th:value="${reservaCancelada.id}">
                                 <label for="data-consulta">Outra data</label>
