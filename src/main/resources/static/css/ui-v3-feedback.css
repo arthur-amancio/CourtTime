@@ -1,0 +1,25 @@
+/* Feedback e próximo passo exclusivos das telas de login e detalhe da reserva. */
+.feedback-proximo-passo {
+    margin-top: var(--esp-4);
+    padding: var(--esp-3) var(--esp-4);
+    border-inline-start: 4px solid var(--cor-primaria);
+    border-radius: var(--raio-md);
+    background: var(--cor-primaria-suave);
+}
+
+.feedback-proximo-passo__rotulo {
+    margin: 0 0 var(--esp-2);
+    color: var(--cor-texto-suave);
+    font-size: var(--texto-sm);
+    font-weight: 750;
+}
+
+.feedback-proximo-passo .botao {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .feedback-proximo-passo .botao {
+        width: 100%;
+    }
+}
