@@ -15,12 +15,12 @@
 }
 
 .ui-v3-calendario .dia--hoje.dia--selecionado,
-.ui-v3-calendario .dia-chip--hoje.dia-chip--selecionado {
-    outline: 2px solid #17633f;
-    outline-offset: 2px;
+.ui-v3-calendario .dia--hoje.dia--selecionado,
+.ui-v3-calendario .ui-v3-dia-hoje.dia-chip--selecionado {
+    box-shadow: 0 0 0 2px #17633f;
 }
 
-.ui-v3-calendario .dia-chip--hoje:not(.dia-chip--selecionado) {
+.ui-v3-calendario .ui-v3-dia-hoje:not(.dia-chip--selecionado) {
     border: 2px solid #17633f;
     color: #114b31;
 }
