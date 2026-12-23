@@ -47,6 +47,7 @@
             <section class="painel" aria-labelledby="pendentes-title">
                 <div class="painel__cabecalho">
                     <h2 id="pendentes-title">Aguardando registro</h2>
+                    <span class="badge badge--documentacao" th:text="${#lists.size(pendentes)} == 1 ? '1 solicitação' : |${#lists.size(pendentes)} solicitações|">2 solicitações</span>
                 </div>
                 <div class="vazio" th:if="${#lists.isEmpty(pendentes)}">
                     <span class="vazio__icone"><svg th:replace="~{fragments/icones :: icone('recibo')}"></svg></span>
