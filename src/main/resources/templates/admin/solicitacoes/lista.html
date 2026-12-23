@@ -35,8 +35,10 @@
                 <h1>Análise de solicitações</h1>
                 <p>Fila de solicitações com documento conferido, participantes válidos e contribuição registrada.</p>
             </div>
+            <div class="cabecalho-pagina__acoes">
+                <a class="botao botao--secundario" th:href="@{/admin/solicitacoes/historico}">Ver histórico</a>
+            </div>
         </header>
-        <p><a class="botao botao--secundario" th:href="@{/admin/solicitacoes/historico}">Ver histórico</a></p>
 
         <div class="pilha">
             <section class="painel" aria-labelledby="fila-title">
@@ -87,6 +89,7 @@
             <section class="painel" aria-labelledby="autorizadas-title">
                 <div class="painel__cabecalho">
                     <h2 id="autorizadas-title">Agenda de reservas autorizadas</h2>
+                    <span class="badge badge--aprovada" th:text="${#lists.size(reservasAutorizadas)} == 1 ? '1 reserva' : |${#lists.size(reservasAutorizadas)} reservas|">2 reservas</span>
                     <p class="campo__ajuda">Reservas de hoje em diante que ainda autorizam a utilização da quadra. Uma reserva aprovada pode ser cancelada com motivo institucional.</p>
                 </div>
                 <div class="vazio" th:if="${#lists.isEmpty(reservasAutorizadas)}">
