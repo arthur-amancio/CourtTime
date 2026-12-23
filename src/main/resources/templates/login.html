@@ -50,13 +50,15 @@
                 <form class="login__form" th:action="@{/login}" method="post">
                     <div class="campo">
                         <label for="email">Email</label>
-                        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required autofocus
-                               th:attr="aria-invalid=${param.erro != null} ? 'true' : _,aria-describedby=${param.erro != null} ? 'erro-login' : _">
+                        <input th:if="${param.erro}" id="email" name="email" type="email" autocomplete="username" inputmode="email" required autofocus
+                               aria-invalid="true" aria-describedby="erro-login">
+                        <input th:unless="${param.erro}" id="email" name="email" type="email" autocomplete="username" inputmode="email" required autofocus>
                     </div>
                     <div class="campo">
                         <label for="senha">Senha</label>
-                        <input id="senha" name="password" type="password" autocomplete="current-password" required
-                               th:attr="aria-invalid=${param.erro != null} ? 'true' : _,aria-describedby=${param.erro != null} ? 'erro-login' : _">
+                        <input th:if="${param.erro}" id="senha" name="password" type="password" autocomplete="current-password" required
+                               aria-invalid="true" aria-describedby="erro-login">
+                        <input th:unless="${param.erro}" id="senha" name="password" type="password" autocomplete="current-password" required>
                     </div>
                     <button class="botao botao--lg botao--bloco login__entrar" type="submit">Entrar</button>
                 </form>
