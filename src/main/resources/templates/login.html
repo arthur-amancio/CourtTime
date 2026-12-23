@@ -33,7 +33,7 @@
                 <h1 class="login__titulo">Entrar</h1>
                 <p class="login__subtitulo">Informe o email e a senha da sua conta autorizada.</p>
 
-                <div class="alerta alerta--perigo" role="alert" th:if="${param.erro}">
+                <div id="erro-login" class="alerta alerta--perigo" role="alert" aria-atomic="true" th:if="${param.erro}">
                     <svg th:replace="~{fragments/icones :: icone('x-circulo')}"></svg>
                     <p>Email ou senha inválidos.</p>
                 </div>
@@ -50,11 +50,13 @@
                 <form class="login__form" th:action="@{/login}" method="post">
                     <div class="campo">
                         <label for="email">Email</label>
-                        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required autofocus>
+                        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required autofocus
+                               th:attr="aria-invalid=${param.erro != null} ? 'true' : _,aria-describedby=${param.erro != null} ? 'erro-login' : _">
                     </div>
                     <div class="campo">
                         <label for="senha">Senha</label>
-                        <input id="senha" name="password" type="password" autocomplete="current-password" required>
+                        <input id="senha" name="password" type="password" autocomplete="current-password" required
+                               th:attr="aria-invalid=${param.erro != null} ? 'true' : _,aria-describedby=${param.erro != null} ? 'erro-login' : _">
                     </div>
                     <button class="botao botao--lg botao--bloco login__entrar" type="submit">Entrar</button>
                 </form>
