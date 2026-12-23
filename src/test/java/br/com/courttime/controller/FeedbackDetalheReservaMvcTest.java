@@ -115,7 +115,7 @@ class FeedbackDetalheReservaMvcTest {
                         .flashAttr("mensagemSucesso", "Participante atualizado."))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Participante atualizado.")))
-                .andExpect(content().string(containsString("alerta--sucesso bloco" role="status" aria-atomic="true"")));
+                .andExpect(content().string(containsString("alerta--sucesso bloco\" role=\"status\" aria-atomic=\"true\"")));
     }
 
     @Test
@@ -128,7 +128,7 @@ class FeedbackDetalheReservaMvcTest {
                         .flashAttr("mensagemErro", "Não foi possível atualizar."))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Não foi possível atualizar.")))
-                .andExpect(content().string(containsString("alerta--perigo bloco" role="alert" aria-atomic="true"")));
+                .andExpect(content().string(containsString("alerta--perigo bloco\" role=\"alert\" aria-atomic=\"true\"")));
     }
 
     @Test
