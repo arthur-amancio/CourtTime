@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CourtTime | Detalhes da solicitação</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/ui-v3-feedback.css}" href="/css/ui-v3-feedback.css">
     <script th:replace="~{fragments/layout :: script}"></script>
 </head>
 <body class="app-autenticado">
@@ -22,12 +23,12 @@
             <span aria-current="page">Detalhes</span>
         </nav>
 
-        <div class="alerta alerta--sucesso bloco" role="status" th:if="${mensagemSucesso}">
+        <div class="alerta alerta--sucesso bloco" role="status" aria-atomic="true" th:if="${mensagemSucesso}">
             <svg th:replace="~{fragments/icones :: icone('check-circulo')}"></svg>
             <p th:text="${mensagemSucesso}">Solicitação registrada.</p>
         </div>
 
-        <div class="alerta alerta--perigo bloco" role="alert" th:if="${mensagemErro}">
+        <div class="alerta alerta--perigo bloco" role="alert" aria-atomic="true" th:if="${mensagemErro}">
             <svg th:replace="~{fragments/icones :: icone('x-circulo')}"></svg>
             <p th:text="${mensagemErro}">Não foi possível concluir.</p>
         </div>
@@ -52,7 +53,7 @@
         </header>
 
         <!-- Situação apresentada: texto calculado pelo SituacaoSolicitacaoService. -->
-        <div class="alerta bloco"
+        <div class="alerta bloco" role="status" aria-atomic="true"
              th:classappend="${status == 'APROVADA'} ? ' alerta--sucesso' : (${status == 'REJEITADA'} ? ' alerta--perigo' : (${status == 'CANCELADA'} ? ' alerta--neutro' : (${status == 'PENDENTE_ANALISE'} ? ' alerta--info' : ' alerta--aviso')))">
             <svg th:replace="~{fragments/icones :: icone('info')}"></svg>
             <div>
@@ -63,13 +64,16 @@
                     <strong>Motivo da devolução:</strong>
                     <span th:text="${situacao.motivoDevolucao}">Motivo informado pela Secretaria.</span>
                 </p>
-                <p class="bloco-texto" th:if="${acao == 'PARTICIPANTES'}">
+                <div class="feedback-proximo-passo" th:if="${acao == 'PARTICIPANTES'}">
+                    <p class="feedback-proximo-passo__rotulo">Próximo passo</p>
                     <a class="botao" data-proxima-acao="participantes" th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">Cadastrar participantes</a>
-                </p>
-                <p class="bloco-texto" th:if="${acao == 'ORIENTACOES_PDF' or acao == 'CONFERIR_DEVOLUCAO'}">
+                </div>
+                <div class="feedback-proximo-passo"
+                     th:if="${acao == 'ORIENTACOES_PDF' or acao == 'CONFERIR_DEVOLUCAO'}">
+                    <p class="feedback-proximo-passo__rotulo">Próximo passo</p>
                     <a class="botao" data-proxima-acao="documentos" th:href="@{/solicitacoes/{id}/documentos(id=${solicitacao.id})}"
                        th:text="${acao == 'CONFERIR_DEVOLUCAO'} ? 'Ver correção do PDF' : 'Ver orientações do PDF'">Ver orientações do PDF</a>
-                </p>
+                </div>
                 <p class="bloco-texto" th:if="${status == 'REJEITADA' and solicitacao.motivoRejeicao != null}">
                     <strong>Motivo informado:</strong> <span th:text="${solicitacao.motivoRejeicao}">Motivo informado pela instituição.</span>
                 </p>
@@ -78,7 +82,10 @@
                         <span th:text="${solicitacao.motivoCancelamentoInstitucional}">Motivo informado pela instituição.</span></p>
                     <th:block th:if="${remarcacao == null}">
                         <p>Se quiser, solicite outro horário. A nova solicitação passa por todas as etapas de novo: participantes, PDF assinado, conferência, contribuição e aprovação.</p>
-                        <p><a class="botao" data-proxima-acao="remarcar" th:href="@{/solicitacoes/nova(origem=${solicitacao.id})}">Solicitar outro horário</a></p>
+                        <div class="feedback-proximo-passo">
+                            <p class="feedback-proximo-passo__rotulo">Próximo passo</p>
+                            <a class="botao" data-proxima-acao="remarcar" th:href="@{/solicitacoes/nova(origem=${solicitacao.id})}">Solicitar outro horário</a>
+                        </div>
                     </th:block>
                     <p th:if="${remarcacao != null}">
                         Outro horário já foi solicitado a partir desta reserva:
