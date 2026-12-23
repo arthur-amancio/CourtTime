@@ -78,7 +78,7 @@
                                 <th:block th:each="dia : ${calendario.faixa}">
                                     <a th:if="${dia.habilitada}" class="dia-chip"
                                        th:classappend="${dia.funciona ? ' dia-chip--funciona' : ' dia-chip--fechado'} + ${dia.selecionada ? ' dia-chip--selecionado' : ''} + ${dia.hoje ? ' ui-v3-dia-hoje' : ''}"
-                                       th:href="@{${${rotaCalendario}}(data=${dia.data})}"
+                                       th:href="@{${rotaCalendario}(data=${dia.data})}"
                                        th:aria-current="${dia.selecionada} ? 'date'"
                                        th:aria-label="${dia.rotuloAcessivel}">
                                         <small aria-hidden="true" th:text="${dia.diaSemanaCurto}">qua</small>
