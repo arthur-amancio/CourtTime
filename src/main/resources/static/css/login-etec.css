@@ -18,7 +18,7 @@
 .pagina-login .login__caixa { min-width: 0; }
 .pagina-login .login__form { display: grid; gap: 0; }
 .pagina-login .login__form .campo + .campo { margin-top: 1rem; }
-.pagina-login .login__form input { border-color: #777178; }
+.pagina-login .login__form input { border-color: #777178; transition: border-color 150ms ease; }
 .pagina-login .login__form input:focus-visible {
     border-color: #17633f;
     outline-color: #875c00;
