@@ -1,0 +1,84 @@
+/* Calendário do aluno: destaque distinto para hoje e para a data selecionada. */
+.ui-v3-calendario .dia--hoje:not(.dia--selecionado) {
+    border: 2px solid #17633f;
+    color: #114b31;
+    font-weight: 800;
+}
+
+.ui-v3-calendario .dia--selecionado,
+.ui-v3-calendario a.dia--selecionado:hover,
+.ui-v3-calendario .dia-chip--selecionado,
+.ui-v3-calendario .dia-chip--selecionado:hover {
+    background: #7a1734;
+    border-color: #7a1734;
+    color: #fff;
+}
+
+.ui-v3-calendario .dia--hoje.dia--selecionado,
+.ui-v3-calendario .dia-chip--hoje.dia-chip--selecionado {
+    outline: 2px solid #17633f;
+    outline-offset: 2px;
+}
+
+.ui-v3-calendario .dia-chip--hoje:not(.dia-chip--selecionado) {
+    border: 2px solid #17633f;
+    color: #114b31;
+}
+
+.ui-v3-calendario .dia-chip--selecionado small,
+.ui-v3-calendario .dia-chip--selecionado span {
+    color: #f8e9ee;
+}
+
+.ui-v3-calendario .calendario__instrucao {
+    margin: 0 0 var(--esp-3);
+}
+
+@media (max-width: 860px) {
+    .ui-v3-calendario .faixa-dias {
+        padding: 3px 3px 10px;
+        scrollbar-width: thin;
+    }
+
+    .ui-v3-calendario .dia-chip {
+        min-height: 76px;
+    }
+}
+
+@media (max-width: 640px) {
+    .ui-v3-calendario .navegacao-data {
+        align-items: stretch;
+    }
+
+    .ui-v3-calendario .navegacao-data > .botao {
+        flex: 1 1 7rem;
+        justify-content: center;
+    }
+
+    .ui-v3-calendario .navegacao-data .data-form {
+        flex: 1 1 100%;
+    }
+
+    .ui-v3-calendario .navegacao-data .data-form input {
+        flex: 1 1 9rem;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .ui-v3-calendario .calendario {
+        padding: var(--esp-4);
+    }
+
+    .ui-v3-calendario .faixa-dias {
+        gap: var(--esp-1);
+    }
+
+    .ui-v3-calendario .dia-chip {
+        flex-basis: 56px;
+    }
+
+    .ui-v3-calendario .navegacao-data > .botao {
+        flex-basis: 100%;
+    }
+}
