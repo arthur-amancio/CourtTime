@@ -42,9 +42,8 @@ class FeedbackLoginMvcTest {
                 .andExpect(content().string(containsString("role=\"alert\"")))
                 .andExpect(content().string(containsString("aria-atomic=\"true\"")))
                 .andExpect(content().string(containsString("Email ou senha inválidos.")))
-                .andExpect(content().string(containsString("id=\"email\" name=\"email\"")))
-                .andExpect(content().string(containsString("aria-describedby=\"erro-login\"")))
-                .andExpect(content().string(containsString("aria-invalid=\"true\"")));
+                .andExpect(content().string(containsString("id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" inputmode=\"email\" required autofocus aria-invalid=\"true\" aria-describedby=\"erro-login\"")))
+                .andExpect(content().string(containsString("id=\"senha\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required aria-invalid=\"true\" aria-describedby=\"erro-login\"")));
     }
 
     @Test
