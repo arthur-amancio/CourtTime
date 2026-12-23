@@ -30,7 +30,12 @@
     color: #f8e9ee;
 }
 
-.ui-v3-calendario .calendario__instrucao {
+.ui-v3-calendario__instrucao {
+    display: none;
+}
+
+.ui-v3-calendario .ui-v3-calendario__instrucao {
+    display: block;
     margin: 0 0 var(--esp-3);
 }
 
