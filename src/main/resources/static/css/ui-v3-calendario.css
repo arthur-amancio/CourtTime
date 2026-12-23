@@ -15,7 +15,6 @@
 }
 
 .ui-v3-calendario .dia--hoje.dia--selecionado,
-.ui-v3-calendario .dia--hoje.dia--selecionado,
 .ui-v3-calendario .ui-v3-dia-hoje.dia-chip--selecionado {
     box-shadow: 0 0 0 2px #17633f;
 }
