@@ -1,0 +1,12 @@
+{
+  "sha": "e807c98a3f1351341849941a95f2aa8ddb2120fe",
+  "ids": {},
+  "error": "page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:18081/login\nCall log:\n  - navigating to \"http://127.0.0.1:18081/login\", waiting until \"load\"\n\n    at autenticar (/home/runner/work/CourtTime/CourtTime/qa/playwright/suporte/sessoes.cjs:6:14)\n    at entrar (/home/runner/work/CourtTime/CourtTime/qa/playwright/auditoria-finalizacao.cjs:78:11)\n    at async /home/runner/work/CourtTime/CourtTime/qa/playwright/auditoria-finalizacao.cjs:205:19",
+  "results": [
+    {
+      "status": "FAIL",
+      "name": "execução interrompida",
+      "detail": "page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:18081/login Call log:   - navigating to \"http://127.0.0.1:18081/login\", waiting until \"load\""
+    }
+  ]
+}

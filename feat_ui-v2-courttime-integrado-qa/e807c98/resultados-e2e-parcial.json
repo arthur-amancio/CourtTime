@@ -1,0 +1,11 @@
+{
+  "sha": "e807c98a3f1351341849941a95f2aa8ddb2120fe",
+  "error": "page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:18081/login\nCall log:\n  - navigating to \"http://127.0.0.1:18081/login\", waiting until \"load\"\n\n    at responsiveAudit (/home/runner/work/CourtTime/CourtTime/qa/playwright/jornada-quatro-perfis.cjs:214:16)\n    at async /home/runner/work/CourtTime/CourtTime/qa/playwright/jornada-quatro-perfis.cjs:257:5",
+  "results": [
+    {
+      "status": "PASS",
+      "name": "PDF sintético tecnicamente válido",
+      "detail": ""
+    }
+  ]
+}
