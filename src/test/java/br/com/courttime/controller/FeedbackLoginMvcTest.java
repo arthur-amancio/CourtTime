@@ -13,6 +13,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -42,8 +43,8 @@ class FeedbackLoginMvcTest {
                 .andExpect(content().string(containsString("role=\"alert\"")))
                 .andExpect(content().string(containsString("aria-atomic=\"true\"")))
                 .andExpect(content().string(containsString("Email ou senha inválidos.")))
-                .andExpect(content().string(containsString("id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" inputmode=\"email\" required autofocus aria-invalid=\"true\" aria-describedby=\"erro-login\"")))
-                .andExpect(content().string(containsString("id=\"senha\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required aria-invalid=\"true\" aria-describedby=\"erro-login\"")));
+                .andExpect(content().string(matchesPattern("(?s).*<input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" inputmode=\"email\" required autofocus\\s+aria-invalid=\"true\" aria-describedby=\"erro-login\">.*")))
+                .andExpect(content().string(matchesPattern("(?s).*<input id=\"senha\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required\\s+aria-invalid=\"true\" aria-describedby=\"erro-login\">.*")));
     }
 
     @Test
