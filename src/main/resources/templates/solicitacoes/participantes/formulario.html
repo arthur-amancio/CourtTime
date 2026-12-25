@@ -31,15 +31,17 @@
             </div>
         </header>
 
-        <div class="alerta alerta--perigo bloco" role="alert" th:if="${#fields.hasAnyErrors()}">
-            <svg th:replace="~{fragments/icones :: icone('x-circulo')}"></svg>
-            <div>
-                <p><strong>Revise os dados informados:</strong></p>
-                <ul>
-                    <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}">Erro de validação</li>
-                </ul>
+        <th:block th:object="${form}">
+            <div class="alerta alerta--perigo bloco" role="alert" th:if="${#fields.hasAnyErrors()}">
+                <svg th:replace="~{fragments/icones :: icone('x-circulo')}"></svg>
+                <div>
+                    <p><strong>Revise os dados informados:</strong></p>
+                    <ul>
+                        <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}">Erro de validação</li>
+                    </ul>
+                </div>
             </div>
-        </div>
+        </th:block>
 
         <form class="painel" th:action="${acaoFormulario}" method="post" th:object="${form}">
             <div class="painel__corpo">
@@ -59,7 +61,7 @@
                            maxlength="30" autocomplete="off" required
                            aria-describedby="rmOuRg-ajuda"
                            th:attrappend="aria-describedby=${#fields.hasErrors('rmOuRg')} ? ' rmOuRg-erro' : '',aria-invalid=${#fields.hasErrors('rmOuRg')}">
-                    <p id="rmOuRg-ajuda" class="campo__ajuda">Informe o RM do aluno ou o RG do demais participante, conforme aplicável. Um mesmo RM ou RG não pode se repetir na solicitação.</p>
+                    <p id="rmOuRg-ajuda" class="campo__ajuda">Informe o RM quando a categoria for Aluno ou o RG quando for Outro participante. O mesmo RM ou RG não pode se repetir na solicitação.</p>
                     <p id="rmOuRg-erro" class="campo__erro"
                        th:if="${#fields.hasErrors('rmOuRg')}"
                        th:errors="*{rmOuRg}">Informe o RM ou RG.</p>
@@ -101,7 +103,7 @@
             <div class="painel__rodape grupo-botoes">
                 <button class="botao" type="submit">Salvar participante</button>
                 <a class="botao botao--fantasma"
-                   th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">Cancelar</a>
+                   th:href="@{/solicitacoes/{id}/participantes(id=${solicitacao.id})}">Voltar à lista de participantes</a>
             </div>
         </form>
     </main>

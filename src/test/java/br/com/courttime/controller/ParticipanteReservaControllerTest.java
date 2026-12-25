@@ -124,7 +124,10 @@ class ParticipanteReservaControllerTest {
                 .andExpect(header().string("Cache-Control", containsString("no-store")))
                 .andExpect(content().string(containsString("Beatriz Almeida")))
                 .andExpect(content().string(containsString("RM-1234")))
-                .andExpect(content().string(containsString("Demais participantes")))
+                .andExpect(content().string(containsString("10 na categoria Aluno")))
+                .andExpect(content().string(containsString("12 participantes")))
+                .andExpect(content().string(containsString("2 na categoria Outro")))
+                .andExpect(content().string(not(containsString("12 de 10 participantes"))))
                 .andExpect(content().string(containsString("Mínimo de participantes atendido")))
                 .andExpect(content().string(containsString("Não há limite máximo de participantes")));
     }
@@ -276,6 +279,21 @@ class ParticipanteReservaControllerTest {
     }
 
     @Test
+    void listaMostraQuantoFaltaSemMudarOMinimoInstitucional() throws Exception {
+        prepararAlunoEReserva();
+        when(participanteService.podeAlterar(20L, aluno)).thenReturn(true);
+        when(participanteService.listar(20L, aluno)).thenReturn(List.of(participante));
+        when(participanteService.resumir(20L, aluno))
+                .thenReturn(new ResumoParticipantes(5, 2, 7, false));
+
+        mockMvc.perform(get("/solicitacoes/20/participantes").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("7 de 10 participantes")))
+                .andExpect(content().string(containsString("Faltam 3 participantes para avançar")))
+                .andExpect(content().string(containsString("5 na categoria Aluno · 2 na categoria Outro")));
+    }
+
+    @Test
     void solicitacaoQueAvancouFicaSomenteParaConsulta() throws Exception {
         reserva.setStatus(StatusReserva.PENDENTE_ANALISE);
         prepararAlunoEReserva();
@@ -313,6 +331,29 @@ class ParticipanteReservaControllerTest {
                 .andExpect(content().string(containsString(
                         "Alterações voltam a ser permitidas se a secretaria devolver")))
                 .andExpect(content().string(not(containsString("Adicionar participante"))));
+    }
+
+    @Test
+    void duplicidadeMostraMotivoEPreservaDadosDigitados() throws Exception {
+        prepararAlunoEReserva();
+        when(participanteService.adicionar(
+                20L, aluno, "Beatriz Almeida", "RM-1234", CategoriaParticipante.ALUNO, null))
+                .thenThrow(new IllegalArgumentException(
+                        "Já existe um participante com este RM ou RG na solicitação"));
+
+        mockMvc.perform(post("/solicitacoes/20/participantes")
+                        .with(user(aluno.getEmail()).roles("ALUNO"))
+                        .with(csrf())
+                        .param("nomeCompleto", "Beatriz Almeida")
+                        .param("rmOuRg", "RM-1234")
+                        .param("categoria", "ALUNO"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(
+                        "Já existe um participante com este RM ou RG na solicitação")))
+                .andExpect(content().string(containsString("value=\"Beatriz Almeida\"")))
+                .andExpect(content().string(containsString("value=\"RM-1234\"")))
+                .andExpect(content().string(containsString("value=\"ALUNO\" selected=\"selected\"")))
+                .andExpect(content().string(not(containsString("Participante adicionado à solicitação."))));
     }
 
     @Test

@@ -1,0 +1,17 @@
+<ol xmlns:th="http://www.thymeleaf.org" th:fragment="lista(reservas, doDia)" class="portaria-agenda" role="list">
+    <li class="portaria-agenda__reserva" th:each="reserva : ${reservas}">
+        <div class="portaria-agenda__horario">
+            <span class="portaria-agenda__data"
+                  th:text="${#temporals.format(reserva.dataUtilizacao, 'dd/MM/yyyy')}">19/10/2026</span>
+            <strong th:text="|${#temporals.format(reserva.horarioInicio, 'HH:mm')} - ${#temporals.format(reserva.horarioFim, 'HH:mm')}|">08:00 - 09:00</strong>
+        </div>
+        <div class="portaria-agenda__dados">
+            <strong th:text="${reserva.quadra}">Quadra Poliesportiva</strong>
+            <span th:text="|Solicitante: ${reserva.solicitante}|">Solicitante: Ana Souza</span>
+            <span th:text="${reserva.quantidadeParticipantes == 1} ? '1 participante' : |${reserva.quantidadeParticipantes} participantes|">10 participantes</span>
+        </div>
+        <a class="botao" th:classappend="${!doDia} ? 'botao--secundario'"
+           th:href="@{/seguranca/reservas/{id}(id=${reserva.id})}">Conferir<span class="visually-hidden"
+           th:text="| a reserva de ${#temporals.format(reserva.dataUtilizacao, 'dd/MM/yyyy')}, ${#temporals.format(reserva.horarioInicio, 'HH:mm')}, ${reserva.quadra}|"></span></a>
+    </li>
+</ol>

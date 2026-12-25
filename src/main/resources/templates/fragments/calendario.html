@@ -58,10 +58,13 @@
     <p class="calendario__legenda">
         <span class="legenda-item"><span class="legenda-amostra legenda-amostra--ponto" aria-hidden="true"></span>Dia com funcionamento cadastrado</span>
         <span class="legenda-item"><span class="legenda-amostra legenda-amostra--selecionado" aria-hidden="true"></span>Data selecionada</span>
+        <span class="legenda-item"><span class="legenda-amostra legenda-amostra--hoje" aria-hidden="true"></span>Hoje</span>
     </p>
 </section>
 
-<nav th:fragment="faixa(calendario, rota)" th:if="${calendario != null}" class="faixa-dias" aria-label="Próximos dias">
+<th:block th:fragment="faixa(calendario, rota)" th:if="${calendario != null}">
+    <p class="faixa-dias__instrucao">Mais dias: deslize horizontalmente ou percorra com Tab.</p>
+    <nav class="faixa-dias" aria-label="Próximos dias">
     <th:block th:each="dia : ${calendario.faixa}">
         <a th:if="${dia.habilitada}" class="dia-chip"
            th:classappend="${dia.funciona ? ' dia-chip--funciona' : ' dia-chip--fechado'} + ${dia.selecionada ? ' dia-chip--selecionado' : ''}"
@@ -76,6 +79,7 @@
             </span>
         </a>
     </th:block>
-</nav>
+    </nav>
+</th:block>
 </body>
 </html>

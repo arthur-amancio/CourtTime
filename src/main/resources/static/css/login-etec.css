@@ -1,0 +1,45 @@
+/* Login CourtTime + ETEC: quadra em verde, detalhe institucional vinho. */
+.pagina-login .login__institucional {
+    background: #082a1b;
+    border-top: 4px solid #7a1734;
+}
+.pagina-login .login__institucional::after {
+    background: linear-gradient(155deg, rgba(8, 42, 27, .95) 0%, rgba(12, 58, 38, .87) 58%, rgba(17, 75, 49, .76) 100%);
+}
+.pagina-login .marca--clara .marca__simbolo {
+    background: #fff;
+    color: #114b31;
+}
+.pagina-login .marca--clara .marca__nome { color: #fff; }
+.pagina-login .marca--clara .marca__escola { color: #dcece2; }
+.pagina-login .login__frase p + p { color: #dcece2; }
+.pagina-login .login__local { color: #dcece2; }
+.pagina-login .login__formulario { min-width: 0; }
+.pagina-login .login__caixa { min-width: 0; }
+.pagina-login .login__form { display: grid; gap: 0; }
+.pagina-login .login__form .campo + .campo { margin-top: 1rem; }
+.pagina-login .login__form input { border-color: #777178; transition: border-color 150ms ease; }
+.pagina-login .login__form input:focus-visible {
+    border-color: #17633f;
+    outline-color: #875c00;
+}
+.pagina-login .login__entrar { min-height: 48px; }
+.pagina-login .login__ajuda { color: #4b474d; }
+.pagina-login .login__voltar a { text-underline-offset: .2em; }
+.pagina-login .login__institucional :focus-visible { outline-color: #f2c14e; }
+@media (max-width: 860px) {
+    .pagina-login .login__institucional {
+        min-height: 68px;
+        padding-inline: 1rem;
+        background: #082a1b;
+    }
+    .pagina-login .login__institucional::after {
+        background: linear-gradient(100deg, rgba(8, 42, 27, .97), rgba(12, 58, 38, .9));
+    }
+    .pagina-login .login__caixa { width: min(100%, 28rem); }
+    .pagina-login .login__formulario { padding-inline: 1rem; }
+}
+@media (max-width: 390px) {
+    .pagina-login .marca__escola { font-size: .72rem; }
+    .pagina-login .login__formulario { padding-inline: .875rem; }
+}

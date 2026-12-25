@@ -350,6 +350,22 @@ class ReservaPostgreSqlIntegrationTest {
     }
 
     @Test
+    void concurrentApprovalsForAdjacentPeriodsBothSucceed() throws Exception {
+        Reserva primeira = reservaPendente(aluno, INICIO, FIM);
+        Usuario outroAluno = novoUsuario("outro.adjacente@teste.local", Perfil.ALUNO);
+        Reserva segunda = reservaPendente(outroAluno, FIM, FIM.plusHours(1));
+
+        List<Boolean> resultados = executarConcorrentemente(
+                () -> tentarAprovar(primeira.getId()),
+                () -> tentarAprovar(segunda.getId()));
+
+        assertEquals(2L, resultados.stream().filter(Boolean::booleanValue).count());
+        assertEquals(2L, reservaRepository
+                .findByQuadraAndDataUtilizacaoAndStatusOrderByHorarioInicio(
+                        quadra, DATA, StatusReserva.APROVADA).size());
+    }
+
+    @Test
     void approvalAndConflictingBlockAreSerializedByCourtLock() throws Exception {
         Reserva pendente = reservaPendente(aluno, INICIO, FIM);
 

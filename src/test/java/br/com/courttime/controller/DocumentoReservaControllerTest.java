@@ -114,6 +114,7 @@ class DocumentoReservaControllerTest {
     void alunoVisualizaHistoricoSemAlegacaoDeAssinaturaValidada() throws Exception {
         prepararAlunoEReserva();
         DocumentoReserva documento = documento(30L, 1, "termo externo.pdf");
+        ReflectionTestUtils.setField(documento, "enviadoEm", Instant.parse("2026-12-21T01:15:00Z"));
         when(documentoService.listar(20L, aluno)).thenReturn(List.of(documento));
 
         mockMvc.perform(get("/solicitacoes/20/documentos")
@@ -121,11 +122,15 @@ class DocumentoReservaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Cache-Control", containsString("no-store")))
                 .andExpect(content().string(containsString("termo externo.pdf")))
+                .andExpect(content().string(containsString("Enviado em 20/12/2026 22:15")))
                 .andExpect(content().string(containsString("Aguardando conferência")))
                 .andExpect(content().string(containsString(
                         "não comprova nem valida a assinatura")))
                 .andExpect(content().string(containsString(
                         "Use o formulário oficial da ETEC")))
+                .andExpect(content().string(containsString("Orientações para emissão do formulário")))
+                .andExpect(content().string(containsString("Confira se a lista contém pelo menos dez participantes")))
+                .andExpect(content().string(not(containsString("Em caso de divergência, consulte a Secretaria"))))
                 .andExpect(content().string(not(containsString("Assinatura validada"))));
     }
 

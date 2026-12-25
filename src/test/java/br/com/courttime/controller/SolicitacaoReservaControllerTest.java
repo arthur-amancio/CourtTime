@@ -14,6 +14,7 @@ import br.com.courttime.service.QuadraService;
 import br.com.courttime.service.ReservaService;
 import br.com.courttime.service.SolicitacaoAluno;
 import br.com.courttime.service.SituacaoSolicitacao;
+import br.com.courttime.service.SituacaoSolicitacao.ProximaAcao;
 import br.com.courttime.service.SituacaoSolicitacaoService;
 import br.com.courttime.service.SituacaoHorario;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,6 +34,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -97,7 +100,7 @@ class SolicitacaoReservaControllerTest {
                 new SituacaoSolicitacao(
                         "Pendente de documentação",
                         "Revise os participantes e envie o PDF.",
-                        false));
+                        false, ProximaAcao.ORIENTACOES_PDF, null));
         // O @UsuarioAtual busca o usuário da sessão em toda requisição autenticada.
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
                 .thenReturn(Optional.of(aluno));
@@ -217,8 +220,13 @@ class SolicitacaoReservaControllerTest {
     }
 
     @Test
-    void unavailablePeriodReturnsClearError() throws Exception {
+    void horarioOcupadoMantemDiaEFinalidadeEOfereceOutroHorario() throws Exception {
         prepararFormularioDisponivel();
+        HorarioDisponibilidade reservado = new HorarioDisponibilidade(INICIO, FIM, SituacaoHorario.RESERVADO);
+        HorarioDisponibilidade alternativa = new HorarioDisponibilidade(
+                FIM, FIM.plusHours(1), SituacaoHorario.DISPONIVEL);
+        when(calendarioDisponibilidadeService.consultar(quadra, DATA))
+                .thenReturn(new ConsultaDisponibilidade(DATA, true, List.of(reservado, alternativa)));
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
                 .thenReturn(Optional.of(aluno));
         when(reservaService.criarSolicitacao(any(), any(), any(), any(), any(), any()))
@@ -232,7 +240,12 @@ class SolicitacaoReservaControllerTest {
                         .param("finalidade", "Treino"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString(
-                        "O período selecionado não está disponível")));
+                        "O período selecionado não está disponível")))
+                .andExpect(content().string(containsString("value=\"" + DATA + "\"")))
+                .andExpect(content().string(containsString(">Treino</textarea>")))
+                .andExpect(content().string(containsString(">Reservado<")))
+                .andExpect(content().string(not(containsString("id=\"horarioInicio-0800\""))))
+                .andExpect(content().string(containsString("id=\"horarioInicio-0900\"")));
     }
 
     @Test
@@ -279,6 +292,27 @@ class SolicitacaoReservaControllerTest {
     }
 
     @Test
+    void emptyStudentRequestListShowsExactlyOneCreateLink() throws Exception {
+        when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
+                .thenReturn(Optional.of(aluno));
+        when(reservaService.listarSolicitacoesDoUsuario(aluno)).thenReturn(List.of());
+        when(situacaoService.descrever(List.of())).thenReturn(List.of());
+
+        mockMvc.perform(get("/solicitacoes")
+                        .with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Nenhuma solicitação")))
+                .andExpect(result -> {
+                    String html = result.getResponse().getContentAsString();
+                    int inicioConteudo = html.indexOf("<main id=\"conteudo\"");
+                    int fimConteudo = html.indexOf("</main>", inicioConteudo);
+                    assertTrue(inicioConteudo >= 0 && fimConteudo > inicioConteudo);
+                    String conteudoDaPagina = html.substring(inicioConteudo, fimConteudo);
+                    assertEquals(1, conteudoDaPagina.split("href=\"/solicitacoes/nova\"", -1).length - 1);
+                });
+    }
+
+    @Test
     void studentCannotAccessAnotherStudentsRequest() throws Exception {
         when(usuarioRepository.findByEmailIgnoreCase(aluno.getEmail()))
                 .thenReturn(Optional.of(aluno));
@@ -305,9 +339,68 @@ class SolicitacaoReservaControllerTest {
                 .andExpect(content().string(containsString("Revisar participantes")))
                 .andExpect(content().string(containsString(
                         "/solicitacoes/30/participantes")))
+                .andExpect(content().string(containsString("21/10/2030 · 08:00 – 09:00")))
+                .andExpect(content().string(containsString("Ver orientações do PDF")))
+                .andExpect(content().string(containsString("/solicitacoes/30/documentos")))
+                .andExpect(result -> {
+                    String bloco = blocoParticipantesEDocumentos(
+                            result.getResponse().getContentAsString());
+                    assertTrue(bloco.contains("Participantes e documentos"));
+                    assertTrue(bloco.contains("Revisar participantes"));
+                    assertTrue(bloco.contains("botao botao--secundario botao--bloco"));
+                    assertTrue(!bloco.contains("Documentos enviados"),
+                            "o atalho de documentos não duplica a ação principal de orientação do PDF");
+                })
+                .andExpect(result -> assertEquals(1,
+                        result.getResponse().getContentAsString().split("data-proxima-acao=", -1).length - 1));
+    }
+
+    @Test
+    void alunoVeUmaAcaoEOMotivoDaDevolucaoNoDetalhe() throws Exception {
+        Reserva devolvida = reserva(30L, aluno);
+        when(reservaService.obterSolicitacaoDoUsuario(30L, aluno)).thenReturn(devolvida);
+        when(situacaoService.descrever(devolvida)).thenReturn(new SituacaoSolicitacao(
+                "Documento devolvido para correção", "Consulte a justificativa e o prazo.",
+                false, ProximaAcao.CONFERIR_DEVOLUCAO, "Falta a última página."));
+
+        mockMvc.perform(get("/solicitacoes/30").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Motivo da devolução:")))
+                .andExpect(content().string(containsString("Falta a última página.")))
+                .andExpect(content().string(containsString("Ver correção do PDF")))
+                .andExpect(result -> {
+                    String bloco = blocoParticipantesEDocumentos(
+                            result.getResponse().getContentAsString());
+                    assertTrue(bloco.contains("Ver participantes"));
+                    assertTrue(!bloco.contains("Documentos enviados"),
+                            "na devolução, o atalho não duplica a ação principal de correção");
+                })
+                .andExpect(result -> assertEquals(1,
+                        result.getResponse().getContentAsString().split("data-proxima-acao=", -1).length - 1));
+    }
+
+    @Test
+    void alunoAguardandoAnaliseNaoRecebeAcaoArtificial() throws Exception {
+        Reserva aguardando = reserva(30L, aluno);
+        aguardando.setStatus(StatusReserva.PENDENTE_ANALISE);
+        when(reservaService.obterSolicitacaoDoUsuario(30L, aluno)).thenReturn(aguardando);
+        when(situacaoService.descrever(aguardando)).thenReturn(new SituacaoSolicitacao(
+                "Pronta para análise administrativa", "Aguarda decisão da administração.", false));
+
+        mockMvc.perform(get("/solicitacoes/30").with(user(aluno.getEmail()).roles("ALUNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Aguarda decisão da administração.")))
                 .andExpect(content().string(containsString("Documentos enviados")))
-                .andExpect(content().string(containsString(
-                        "/solicitacoes/30/documentos")));
+                .andExpect(result -> {
+                    String bloco = blocoParticipantesEDocumentos(
+                            result.getResponse().getContentAsString());
+                    assertTrue(bloco.contains("Ver participantes"));
+                    assertTrue(bloco.contains("Documentos enviados"));
+                    assertTrue(bloco.contains("/solicitacoes/30/participantes"));
+                    assertTrue(bloco.contains("/solicitacoes/30/documentos"));
+                    assertTrue(bloco.contains("botao botao--secundario botao--bloco"));
+                })
+                .andExpect(content().string(not(containsString("data-proxima-acao="))));
     }
 
     @Test
@@ -493,6 +586,13 @@ class SolicitacaoReservaControllerTest {
                 .thenReturn(DATA);
         when(calendarioDisponibilidadeService.consultar(quadra, DATA))
                 .thenReturn(new ConsultaDisponibilidade(DATA, true, List.of(horario)));
+    }
+
+    private static String blocoParticipantesEDocumentos(String html) {
+        int inicio = html.indexOf("id=\"acoes-titulo\"");
+        int fim = html.indexOf("</section>", inicio);
+        assertTrue(inicio >= 0 && fim > inicio, "bloco de participantes e documentos renderizado");
+        return html.substring(inicio, fim);
     }
 
     private Reserva reservaCancelada(Long id, Usuario solicitante) {

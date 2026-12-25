@@ -155,7 +155,7 @@ async function addTenParticipants(page, requestId, prefix) {
     }
   }
   const body = await page.locator('body').innerText();
-  assert(body.includes('Mínimo de participantes atendido') && body.includes('8\nAlunos') && body.includes('2\nDemais participantes'), 'mínimo inicial conta dez pessoas de categorias diferentes', `solicitação #${requestId}`);
+  assert(body.includes('Mínimo de participantes atendido') && body.includes('10 participantes') && body.includes('8 na categoria Aluno · 2 na categoria Outro'), 'mínimo inicial conta dez pessoas de categorias diferentes', `solicitação #${requestId}`);
   await page.goto(`${BASE}/solicitacoes/${requestId}`);
   assert((await page.locator('body').innerText()).includes('Pendente de documentação'), 'dez participantes formalizam a solicitação');
 }
@@ -168,6 +168,43 @@ async function upload(page, requestId, name, buffer, mime = 'application/pdf') {
     page.getByRole('button', { name: 'Enviar nova versão' }).click(),
   ]);
   return page.locator('body').innerText();
+}
+
+async function auditDetailShortcuts(page, requestId) {
+  for (const width of [390, 1365]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${BASE}/solicitacoes/${requestId}`);
+    const painel = page.locator('section[aria-labelledby="acoes-titulo"]');
+    assert((await painel.getByRole('heading').innerText()) === 'Participantes e documentos',
+      'título plural do bloco de atalhos');
+    const participantes = painel.getByRole('link', { name: 'Ver participantes', exact: true });
+    const documentos = painel.getByRole('link', { name: 'Documentos enviados', exact: true });
+    assert(await participantes.isVisible() && await documentos.isVisible(),
+      'estado sem ação principal: os dois atalhos secundários estão visíveis');
+    for (const link of [participantes, documentos]) {
+      const medidas = await link.evaluate(el => {
+        const estilo = getComputedStyle(el);
+        const caixa = el.getBoundingClientRect();
+        return { height: caixa.height, width: caixa.width, display: estilo.display,
+          textDecoration: estilo.textDecorationLine, background: estilo.backgroundColor,
+          classes: el.className };
+      });
+      assert(medidas.height >= 44 && medidas.width >= 200, 'atalho é fácil de tocar e ocupa a largura do painel', JSON.stringify({ width, medidas }));
+      assert(medidas.classes.includes('botao--secundario') && medidas.classes.includes('botao--bloco'),
+        'atalho usa o padrão secundário existente', JSON.stringify({ width, medidas }));
+      assert(medidas.textDecoration === 'none', 'atalho não aparece como link solto sublinhado', JSON.stringify({ width, medidas }));
+    }
+    await Promise.all([
+      page.waitForURL(url => url.pathname === `/solicitacoes/${requestId}/participantes`),
+      participantes.click(),
+    ]);
+    await page.goto(`${BASE}/solicitacoes/${requestId}`);
+    const painelRetorno = page.locator('section[aria-labelledby="acoes-titulo"]');
+    await Promise.all([
+      page.waitForURL(url => url.pathname === `/solicitacoes/${requestId}/documentos`),
+      painelRetorno.getByRole('link', { name: 'Documentos enviados', exact: true }).click(),
+    ]);
+  }
 }
 
 async function responsiveAudit(page, label, url) {
@@ -345,6 +382,7 @@ async function responsiveAudit(page, label, url) {
 
     body = await upload(alunoA, requestA, 'documento-sintetico-nao-oficial-v1.pdf', syntheticPdf);
     assert(body.includes('PDF enviado como nova versão') && body.includes('v1'), 'upload válido preserva versão 1');
+    await auditDetailShortcuts(alunoA, requestA);
     await responsiveAudit(alunoA, 'aluno-documentos', `${BASE}/solicitacoes/${requestA}/documentos`);
     const downloadHrefA = await alunoA.getByRole('link', { name: 'Baixar original' }).first().getAttribute('href');
     const documentA1 = Number(downloadHrefA.match(/documentos\/(\d+)\/baixar/)[1]);
@@ -506,6 +544,8 @@ async function responsiveAudit(page, label, url) {
     let securityBody = await seguranca.locator('body').innerText();
     const securityLinks = await seguranca.getByRole('link', { name: 'Conferir' }).evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert(securityLinks.includes(`/seguranca/reservas/${approvedId}`) && !securityLinks.includes(`/seguranca/reservas/${refusedId}`), 'segurança vê somente reserva autorizada');
+    const futuras = seguranca.getByRole('region', { name: 'Próximas datas' });
+    assert(await futuras.getByRole('link', { name: 'Conferir' }).getAttribute('href') === `/seguranca/reservas/${approvedId}`, 'portaria mantém futuras acessíveis em seção separada');
     await seguranca.getByRole('link', { name: 'Conferir' }).click();
     securityBody = await seguranca.locator('body').innerText();
     assert(securityBody.includes('Identificação dos participantes') && securityBody.includes('RM-'), 'segurança consulta identificação dos participantes');
@@ -519,7 +559,18 @@ async function responsiveAudit(page, label, url) {
     // A data é deslocada somente no PostgreSQL descartável, sem cadastrar
     // horários institucionais fictícios nem afetar outros ambientes.
     definirDataDeDemonstracaoHoje(approvedId);
-    await seguranca.goto(`${BASE}/seguranca/reservas/${approvedId}`);
+    await seguranca.setViewportSize({ width: 390, height: 844 });
+    await seguranca.goto(`${BASE}/seguranca/reservas`);
+    const reservaHoje = seguranca.getByRole('region', { name: /^Hoje/ }).getByRole('link', { name: 'Conferir' });
+    assert(await reservaHoje.getAttribute('href') === `/seguranca/reservas/${approvedId}`, 'portaria destaca a reserva do dia');
+    const caixaConferir = await reservaHoje.boundingBox();
+    assert(caixaConferir && caixaConferir.height >= 44, 'ação de conferir possui área de toque de pelo menos 44px');
+    assert(await seguranca.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'portaria hoje sem rolagem horizontal em 390px');
+    await Promise.all([
+      seguranca.waitForURL(url => url.pathname === `/seguranca/reservas/${approvedId}`),
+      reservaHoje.click(),
+    ]);
+    await seguranca.setViewportSize({ width: 1440, height: 1000 });
     const ausentes = await seguranca.locator('input[type="radio"][name^="presenca-"][value="AUSENTE"]').evaluateAll(inputs => inputs.slice(0, 2).map(input => input.name));
     const nomesPresenca = await seguranca.locator('input[type="radio"][name^="presenca-"][value="PRESENTE"]').evaluateAll(inputs => inputs.map(input => input.name));
     for (const name of nomesPresenca) {

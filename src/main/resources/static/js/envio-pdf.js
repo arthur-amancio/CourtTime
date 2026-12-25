@@ -6,9 +6,9 @@
  * multipart), mas a interface mostra "Selecionar PDF", o nome e o tamanho do
  * arquivo escolhido e avisos em portugues.
  *
- * Os avisos abaixo sao so uma ajuda: o envio nunca e bloqueado pelo script,
- * e o servidor continua sendo quem valida o tipo, o conteudo e o limite de
- * 10 MB (as mensagens dele aparecem depois do envio).
+ * Os avisos abaixo sao so uma ajuda: a validacao do arquivo continua no
+ * servidor. O script apenas evita submits repetidos enquanto um envio esta
+ * em andamento; isso nao substitui a validacao nem garante idempotencia.
  */
 (function () {
     "use strict";
@@ -25,6 +25,7 @@
         var erro = caixa.querySelector("[data-upload-erro]");
         var rotulo = caixa.querySelector("[data-upload-rotulo]");
         var area = caixa.querySelector("[data-upload-caixa]");
+        var formulario = caixa.closest("form");
         if (!input || !estado || !erro || !rotulo || !area) { return; }
         caixa.classList.add("upload--js");
 
@@ -56,9 +57,42 @@
             }
         }
 
-        // O envio nunca e bloqueado aqui: o servidor valida tipo, conteudo e tamanho.
+        // A validacao fica no servidor; o handler abaixo bloqueia somente repeticao durante o envio.
         input.addEventListener("change", atualizar);
         atualizar();
+
+        if (formulario) {
+            var botaoEnviar = formulario.querySelector('button[type="submit"]');
+            var textoOriginal = botaoEnviar ? botaoEnviar.textContent : "";
+            var enviando = false;
+
+            function restaurarEnvio() {
+                enviando = false;
+                formulario.removeAttribute("aria-busy");
+                if (botaoEnviar) {
+                    botaoEnviar.disabled = false;
+                    botaoEnviar.textContent = textoOriginal;
+                }
+                atualizar();
+            }
+
+            formulario.addEventListener("submit", function (evento) {
+                if (enviando) {
+                    evento.preventDefault();
+                    return;
+                }
+                enviando = true;
+                formulario.setAttribute("aria-busy", "true");
+                if (botaoEnviar) {
+                    botaoEnviar.disabled = true;
+                    botaoEnviar.textContent = "Enviando PDF…";
+                }
+                estado.textContent = "Enviando PDF…";
+            });
+
+            // Navegadores podem restaurar a página do cache de navegação com os controles desabilitados.
+            window.addEventListener("pageshow", restaurarEnvio);
+        }
     }
 
     document.addEventListener("DOMContentLoaded", function () {

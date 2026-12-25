@@ -49,10 +49,15 @@ public class AdminSolicitacaoController {
         model.addAttribute(
                 "reservasAutorizadas",
                 analiseService.listarAutorizadasAtuais(administrador));
+        return "admin/solicitacoes/lista";
+    }
+
+    @GetMapping("/historico")
+    public String historico(@UsuarioAtual Usuario administrador, Model model) {
         model.addAttribute(
                 "solicitacoesEncerradas",
                 analiseService.listarEncerradas(administrador));
-        return "admin/solicitacoes/lista";
+        return "admin/solicitacoes/historico";
     }
 
     @GetMapping("/{id}")

@@ -62,8 +62,12 @@ class SituacaoSolicitacaoServiceTest {
 
         ConferenciaDocumento conferencia = conferencia(
                 ResultadoConferenciaDocumento.DEVOLVIDO_CORRECAO);
+        conferencia.setJustificativa("Falta a última página.");
         ReflectionTestUtils.setField(documento, "conferencia", conferencia);
-        assertEquals("Documento devolvido para correção", service.descrever(reserva).titulo());
+        SituacaoSolicitacao devolvida = service.descrever(reserva);
+        assertEquals("Documento devolvido para correção", devolvida.titulo());
+        assertEquals(SituacaoSolicitacao.ProximaAcao.CONFERIR_DEVOLUCAO, devolvida.proximaAcao());
+        assertEquals("Falta a última página.", devolvida.motivoDevolucao());
 
         conferencia.setResultado(ResultadoConferenciaDocumento.VALIDADO);
         when(contribuicaoRepository.obterPorReservaId(reserva.getId()))

@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CourtTime | Nova solicitação</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/ui-v3-calendario.css}" href="/css/ui-v3-calendario.css">
     <script th:replace="~{fragments/layout :: script}"></script>
     <script th:src="@{/js/solicitacao.js}" src="/js/solicitacao.js" defer></script>
 </head>
-<body class="app-autenticado">
+<body class="app-autenticado ui-v3-calendario">
     <a th:replace="~{fragments/layout :: pular}"></a>
     <header th:replace="~{fragments/layout :: topo}"></header>
     <aside th:replace="~{fragments/layout :: lateral}"></aside>
@@ -73,7 +74,26 @@
                             </div>
                         </div>
                         <div class="painel__corpo">
-                            <nav th:replace="~{fragments/calendario :: faixa(${calendario}, ${rotaCalendario})}"></nav>
+                            <p class="faixa-dias__instrucao">Mais dias: deslize horizontalmente ou percorra com Tab.</p>
+                            <nav class="faixa-dias" aria-label="Próximos dias">
+                                <th:block th:each="dia : ${calendario.faixa}">
+                                    <a th:if="${dia.habilitada}" class="dia-chip"
+                                       th:classappend="${dia.funciona ? ' dia-chip--funciona' : ' dia-chip--fechado'} + ${dia.selecionada ? ' dia-chip--selecionado' : ''} + ${dia.hoje ? ' ui-v3-dia-hoje' : ''}"
+                                       th:href="@{${rotaCalendario}(data=${dia.data})}"
+                                       th:aria-current="${dia.selecionada} ? 'date'"
+                                       th:aria-label="${dia.rotuloAcessivel}">
+                                        <small aria-hidden="true" th:text="${dia.diaSemanaCurto}">qua</small>
+                                        <strong aria-hidden="true" th:text="${dia.dia}">21</strong>
+                                        <span aria-hidden="true">
+                                            <i class="dia-chip__ponto" th:if="${dia.funciona}"></i>
+                                            <th:block th:unless="${dia.funciona}">fechado</th:block>
+                                        </span>
+                                    </a>
+                                </th:block>
+                            </nav>
+                            <p class="campo__ajuda calendario__instrucao ui-v3-calendario__instrucao">
+                                Hoje aparece com contorno verde; a data selecionada aparece com fundo vinho. “Fechado” indica que não há funcionamento cadastrado.
+                            </p>
                             <form class="data-form" method="get" th:action="@{/solicitacoes/nova}">
                                 <input type="hidden" name="origem" th:if="${reservaCancelada}" th:value="${reservaCancelada.id}">
                                 <label for="data-consulta">Outra data</label>
@@ -174,7 +194,7 @@
                     </p>
                     <div class="grupo-botoes">
                         <button class="botao" type="submit" aria-describedby="resumo-escolha">Salvar rascunho</button>
-                        <a class="botao botao--fantasma" th:href="@{/solicitacoes}">Cancelar</a>
+                        <a class="botao botao--fantasma" th:href="@{/solicitacoes}">Voltar às solicitações</a>
                     </div>
                 </div>
             </form>

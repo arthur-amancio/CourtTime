@@ -146,7 +146,7 @@
                         </div>
                     </div>
                     <p class="campo__ajuda" th:if="${portaria.liberada()}"
-                       th:text="|Liberada às ${#temporals.format(portaria.liberadaEm(), 'HH:mm')}.|">Liberada às 08:00.</p>
+                       th:text="|Liberada às ${#temporals.format(portaria.liberadaEm(), 'HH:mm', 'America/Sao_Paulo')}.|">Liberada às 08:00.</p>
                     <p class="campo__ajuda" th:if="${portaria.liberada()}">A liberação encerra a conferência de presença e de pessoas adicionais.</p>
 
                     <div class="grupo-botoes" th:if="${!portaria.liberada()}">
@@ -200,7 +200,7 @@
                         <p id="vinculo-ajuda" class="campo__ajuda">Na categoria Outro só entram ex-alunos, pai ou mãe e irmãos de alunos, e professores.</p>
                     </div>
                     <div class="grupo-botoes bloco-espaco">
-                        <button class="botao botao--secundario" type="submit">
+                        <button class="botao" type="submit">
                             <svg th:replace="~{fragments/icones :: icone('mais')}"></svg><span>Acrescentar pessoa</span>
                         </button>
                     </div>

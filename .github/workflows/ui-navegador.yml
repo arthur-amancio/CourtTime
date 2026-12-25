@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - 'feat/ui-v2-**'
+      - 'feat/ui-courttime-identidade-etec'
       - 'chore/ui-v2-**'
       - 'feat/portaria-liberacao-acrescimos'
       - 'test/qa-redesign-v2'

@@ -57,7 +57,13 @@ class PaginasPublicasTest {
                         "Consulta e solicitação de uso da quadra")))
                 .andExpect(content().string(containsString("/css/style.css")))
                 .andExpect(content().string(containsString("/img/etec-vista-aerea-960.jpg")))
-                .andExpect(content().string(containsString("/img/logos-etec-cps-governo-sp.png")));
+                .andExpect(content().string(containsString("/img/logos-etec-cps-governo-sp.png")))
+                .andExpect(content().string(containsString("Sistema de agendamento e gestão de reservas")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        containsString("Trabalho de Conclusão de Curso"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("homologado"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("adotado"))))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("implantado"))));
     }
 
     @Test
@@ -72,7 +78,9 @@ class PaginasPublicasTest {
         mockMvc.perform(get("/login"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Entrar")))
-                .andExpect(content().string(containsString("/img/etec-fachada-1200.jpg")));
+                .andExpect(content().string(containsString("/img/etec-fachada-1200.jpg")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        containsString("Trabalho de Conclusão de Curso"))));
     }
 
     @Test
@@ -91,8 +99,11 @@ class PaginasPublicasTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Ana")))
                 .andExpect(content().string(containsString("Aluno")))
-                .andExpect(content().string(containsString("Acesso rápido")))
-                .andExpect(content().string(containsString("Consultar horários")));
+                .andExpect(content().string(containsString("Consultar quadra")))
+                .andExpect(content().string(containsString("/solicitacoes/nova")))
+                .andExpect(content().string(containsString("Agendamento e gestão de reservas")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        containsString("Trabalho de Conclusão de Curso"))));
     }
 
     @Test
@@ -121,7 +132,7 @@ class PaginasPublicasTest {
         mockMvc.perform(get("/inicio")
                         .with(user(usuario.getEmail()).roles("SEGURANCA")))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Reservas autorizadas")))
+                .andExpect(content().string(containsString("Abrir agenda de reservas")))
                 .andExpect(content().string(containsString("/seguranca/reservas")));
     }
 
